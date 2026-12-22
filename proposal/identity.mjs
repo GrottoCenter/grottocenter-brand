@@ -15,14 +15,21 @@ export const signature = {
 }
 export const stackedSymbolFraction = .42 // B2 and D2, relative to name width
 
-// C2 aligns the baseline with the bottom of the blue bar. Allow the
+// C2 and E align the baseline with the bottom of the blue bar. Allow the
 // round letters to extend a little below that baseline in the viewBox.
-export function horizontalLogo(symbol, name, fraction = .80) {
+export function horizontalLogo(symbol, name, {fraction = .80, line} = {}) {
   const left = symbol.width + symbol.height * signature.gap
   const scale = symbol.height * fraction / name.height
   const y = symbol.height - name.baseline * scale
   const art = symbol.art + `<g transform="translate(${left} ${y}) scale(${scale})">${name.art}</g>`
-  return svg(left + scale * name.width, y + name.height * scale, art)
+  const width = left + scale * name.width
+  if (!line) return svg(width, y + name.height * scale, art)
+
+  // E adds a full-width slogan below the same artwork as C2.
+  const lineY = symbol.height * 1.24
+  const lineScale = width / line.width
+  const banner = art + `\n<g transform="translate(0 ${lineY}) scale(${lineScale})">${line.art}</g>`
+  return svg(width, lineY + line.height * lineScale, banner, 'Grottocenter — ' + slogan)
 }
 
 export const signatureVariables = [

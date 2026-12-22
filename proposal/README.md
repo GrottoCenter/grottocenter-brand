@@ -8,21 +8,24 @@ The shared signature leads with **Grottocenter** above **Partager, comprendre et
 
 [Compare six layouts](logo-options/index.html) · [One-page PDF](logo-options/logos.pdf) · [SVG and PNG pack](logo-options/grottocenter-logos.zip)
 
-A keeps the B2 signature. C is the existing horizontal logo. B, D, E and F are alternatives for review. The preview suggests a shorter version below 455 CSS pixels for A and 360 for B and E. These are working estimates for a slogan set at roughly 14 px. Check the artwork at its actual viewing size.
+B2 and D2 use the same centred symbol at 42% of the name width. For C2, the name measures 80% of the symbol height and its baseline aligns with the lower edge of the blue bar. These are the middle column of the [proportion study](logo-options/proportions.pdf). The [nine original trials](logo-options/proportions.zip) remain available for comparison.
 
-The [proportion study](logo-options/proportions.pdf) compares the original layouts with two larger symbol sizes for B and D, and two baseline alignments for C. The [nine trial files](logo-options/proportions.zip) are separate from the six original layouts. The middle column uses the same symbol width for both stacked logos, 42% of the name width. For C, the name sits on the lower edge of the blue bar and reaches 80% of the symbol height.
+The preview suggests C2 or D2 below 455 CSS pixels for A and 360 for B2 and E. These are working estimates for a slogan set at roughly 14 px. Check the artwork at its actual viewing size.
 
 All six layouts have transparent SVG and PNG versions for light backgrounds. F also has an ivory square for profile pictures and circular crops. Keep a light field behind the artwork on dark or busy backgrounds.
 
 | Use | Artwork |
 |---|---|
-| Posters, opening frames and covers with room for the French slogan | [Full signature · SVG](assets/signature-fr.svg) or [transparent PNG](assets/signature-fr.png) |
-| Small spaces and international materials | [Symbol and name · SVG](assets/grottocenter-horizontal.svg) or [transparent PNG](assets/grottocenter-horizontal.png) |
+| Posters and opening frames | [A · Horizontal with slogan · SVG](assets/signature-fr.svg) or [PNG](assets/signature-fr.png) |
+| Opening slides and covers | [B2 · Centred with slogan · SVG](logo-options/centred-fr.svg) or [PNG](logo-options/centred-fr.png) |
+| Navigation and partner lists | [C2 · Horizontal · SVG](assets/grottocenter-horizontal.svg) or [PNG](assets/grottocenter-horizontal.png) |
+| Narrow columns and square formats | [D2 · Stacked · SVG](logo-options/stacked.svg) or [PNG](logo-options/stacked.png) |
+| Banners and event signage | [E · C2 with full-width slogan · SVG](logo-options/banner-fr.svg) or [PNG](logo-options/banner-fr.png) |
 | Interior slides | [Name alone · SVG](assets/wordmark.svg) |
 
-Use the SVG for scalable artwork. Both PNGs are 2,400 pixels wide. All three SVGs use outlines and need no installed font. Keep a light background and leave at least half the symbol’s height clear around the signature. Switch to the shorter version when the slogan is hard to read.
+Use the SVG for scalable artwork. The five PNGs above are 2,400 pixels wide. All SVGs use outlines and need no installed font. Keep a light background and leave at least half the symbol’s height clear around the signature. Switch to the shorter version when the slogan is hard to read.
 
-**B2 spacing.** Leave a horizontal gap equal to one quarter of the symbol’s height between its right edge and the visible left edge of the G. Align the name and slogan on the left. The top of the G sits just below the top of the arch. The slogan baseline follows the lower edge of the blue bar, with room below for descenders. In the compact version without a slogan, centre the name vertically beside the symbol.
+**Horizontal spacing.** A, C2 and E leave a gap equal to one quarter of the symbol’s height between its right edge and the visible left edge of the G. In A, align the name and slogan on the left. The top of the G sits just below the top of the arch. The slogan baseline follows the lower edge of the blue bar, with room below for descenders. E uses C2 unchanged above a slogan that spans the full width of the symbol and name.
 
 At the A3 layout scale, a 79 px high symbol pairs with a 60 px name and a 22 px slogan. The visible gap is about 20 px. Scale the whole signature together.
 
@@ -87,4 +90,4 @@ npm run build
 
 Set `CHROME_PATH` to an existing Chromium executable to skip the browser download. Use `npm run build -- --still` to leave the MP4 untouched and skip FFmpeg. Fontsource supplies Figtree, Noto Sans and Oswald locally. Fontkit generates the letter outlines. The build uses no frontend checkout, remote artwork or image generation service.
 
-Run `node logo-options/build.mjs` from this directory to refresh the separate layout study and download pack after rebuilding the main artwork.
+Run `node logo-options/build.mjs` from this directory after rebuilding the main artwork to refresh the gallery, layout guide and download pack. Add `--study` to regenerate the historical comparison as well.

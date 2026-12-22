@@ -34,15 +34,8 @@ function stacked(withSlogan, symbolFraction = stackedSymbolFraction) {
   return svg(width,lineY + width*line.height/line.width,art+place(line,0,lineY,width/line.width),label)
 }
 
-// E retains the centred name from C1 above the full-width slogan.
 const horizontal = horizontalLogo(symbol,name)
-const h = symbol.height
-const left = symbol.width + h * signature.gap
-const centredScale = 80 / name.height
-const w = left + name.width * centredScale
-const art = symbol.art + '\n' + place(name,left,23.18,centredScale)
-const lineY = h * 1.24
-const banner = svg(w,lineY + w*line.height/line.width,art + place(line,0,lineY,w/line.width),label)
+const banner = horizontalLogo(symbol,name,{line})
 
 // F includes its own light field. A circular crop keeps all three colours.
 const size = 1024
@@ -79,10 +72,15 @@ try {
   await page.pdf({path:'logos.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
   await page.locator('main').screenshot({path:'logos.png'})
   if (process.argv.includes('--study')) {
+    // Keep the original centred C1 only in the historical comparison.
+    const left = symbol.width + symbol.height * signature.gap
+    const centredScale = 80 / name.height
+    const art = symbol.art + '\n' + place(name,left,23.18,centredScale)
+    const originalC = svg(left + name.width * centredScale,symbol.height,art)
     await compareLayouts(page, [
       [stacked(true,263/810), layouts['centred-fr'], stacked(true,.50)],
       [stacked(false,.376), layouts.stacked, stacked(false,.50)],
-      [svg(w,h,art), horizontal, horizontalLogo(symbol,name,.95)]
+      [originalC, horizontal, horizontalLogo(symbol,name,{fraction:.95})]
     ])
   }
 } finally {

@@ -10,10 +10,14 @@ The [communication palette](proposal/README.md#colour) uses the blue from the ba
 
 The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B`. The French slogan sits below the name. The association credit “Un projet de l’association Wikicaves” appears separately in the footer.
 
+[Logo gallery](proposal/logo-options/index.html) · [One-page layout guide](proposal/logo-options/logos.pdf) · [Download SVG and PNG artwork](proposal/logo-options/grottocenter-logos.zip)
+
 | Artwork for light backgrounds | Vector | Transparent image |
 |---|---|---|
-| Symbol and name | [SVG](proposal/assets/grottocenter-horizontal.svg) | [PNG](proposal/assets/grottocenter-horizontal.png) |
-| Symbol, name and French slogan | [SVG](proposal/assets/signature-fr.svg) | [PNG](proposal/assets/signature-fr.png) |
+| A · Horizontal with French slogan | [SVG](proposal/assets/signature-fr.svg) | [PNG](proposal/assets/signature-fr.png) |
+| B2 · Centred with French slogan | [SVG](proposal/logo-options/centred-fr.svg) | [PNG](proposal/logo-options/centred-fr.png) |
+| C2 · Horizontal | [SVG](proposal/assets/grottocenter-horizontal.svg) | [PNG](proposal/assets/grottocenter-horizontal.png) |
+| D2 · Stacked | [SVG](proposal/logo-options/stacked.svg) | [PNG](proposal/logo-options/stacked.png) |
 
 | Format | Samples |
 |---|---|
