@@ -2,6 +2,8 @@
 
 This repository holds communication materials for Grottocenter and the Wikicaves association. It builds independently of the web application. Documentation is in English and the sample campaign is in French.
 
+See the [roadmap to the first release](ROADMAP.md) for completed work, open decisions and template priorities.
+
 ## First proposal · 22 December 2026
 
 [Open the illustrated proposal](proposal/direction.pdf) · [Review the choices, sources and build instructions](proposal/README.md)
