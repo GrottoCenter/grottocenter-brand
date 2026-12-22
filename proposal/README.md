@@ -1,5 +1,7 @@
 # From cave to paper
 
+[Brand guide v1](brand-guide/grottocenter-brand-guide-v1.pdf) · [Guide sources and rebuild instructions](brand-guide/README.md) · For Wikicaves review
+
 [Five-page visual proposal](direction.pdf) · 22 December 2026 · Draft for review
 
 The [step 6 proof](visual-language/proof.pdf) compares the A3 poster and a new 16:9 workshop slide. See the [layout measurements, SVGs and build instructions](visual-language/README.md).

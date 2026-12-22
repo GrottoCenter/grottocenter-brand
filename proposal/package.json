@@ -4,7 +4,8 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "guide": "node brand-guide/build.mjs"
   },
   "dependencies": {
     "@fontsource/figtree": "5.3.1",

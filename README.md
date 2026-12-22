@@ -4,6 +4,12 @@ This repository holds communication materials for Grottocenter and the Wikicaves
 
 See the [roadmap to the first release](ROADMAP.md) for completed work, open decisions and template priorities.
 
+## Brand guide v1 · Step 7
+
+[Open the 16-page brand guide](proposal/brand-guide/grottocenter-brand-guide-v1.pdf) · [Preview four pages](proposal/brand-guide/preview.png) · [Review and rebuild](proposal/brand-guide/README.md)
+
+The A4 landscape guide is ready for Wikicaves review. Use the contents on page 2 to find a logo, prepare a poster or slide, read the example drawings or check credits before sharing.
+
 ## Visual language · Step 6
 
 The [orange thread of contribution](proposal/visual-language/README.md#the-orange-thread-of-contribution) connects exploration to sharing. On the [A3 poster](proposal/poster-descent.pdf), the rope leads to the site's “+” beside “Partagez votre travail”.

@@ -1,0 +1,128 @@
+@page { size:297mm 210mm; margin:0 }
+:root { --line:#5d403750; --muted:#73554a; --light:#e9edef }
+body { font:18px/1.44 Noto, sans-serif; background:white }
+main { width:297mm; height:793px; position:relative; overflow:hidden; break-after:page }
+main:last-child { break-after:auto }
+.page { padding:42px 60px 0 }
+.page > header,.page > footer,.stripe,.kicker { display:flex; align-items:center; justify-content:space-between }
+.page > header,.kicker { font:700 14px/1.3 Noto; text-transform:uppercase; letter-spacing:.13em }
+.kicker { justify-content:flex-start; gap:15px }
+.kicker:before { content:""; width:43px; height:5px; background:var(--orange) }
+.page > h2 { font-size:55px; margin:14px 0 29px; line-height:1.13 }
+.page > footer { position:absolute; bottom:25px; left:60px; right:60px; font-size:14px; padding-top:11px; border-top:1px solid var(--line); color:var(--brown) }
+.page > footer a { font-weight:700 }
+a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
+.content { position:relative; display:flow-root }
+.content h3 { font:bold 21px/1.24 Noto; margin-bottom:7px; letter-spacing:-.02em }
+.notes { display:flex; flex-direction:column; gap:22px }
+.notes .note + .note { border-top:1px solid var(--line); padding-top:19px }
+.caption,.footnote { font-size:16px; color:var(--brown) }
+.caption { margin-top:17px }
+.footnote { margin-top:25px; padding-top:17px; border-top:1px solid var(--line) }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:48px }
+.dark { background:var(--midnight); color:white }
+.light { background:white }
+.sheet { overflow:hidden; outline:1px solid var(--line); position:relative }
+.sheet > * { transform-origin:left top }
+.cover { display:grid; grid-template-columns:49% 51%; background:var(--paper) }
+.cover > div { padding:64px 60px; display:flex; flex-direction:column; justify-content:space-between }
+.cover > img { width:100%; height:793px }
+.cover > div > img { width:416px }
+.cover-title h1 { margin-top:19px; font-size:134px; line-height:.99; letter-spacing:-.04em }
+.cover-credit { font-size:20px }
+.cover-credit p+p { color:var(--brown); font-size:15px; margin-top:9px }
+.contents { display:grid; grid-template-columns:1fr 1fr; gap:54px }
+.contents a { display:flex; align-items:center; gap:16px; padding:12px 0; border-top:1px solid var(--line); font-size:18px; font-weight:700 }
+.contents b { font:700 23px/1.2 Oswald; color:var(--brown); min-width:30px }
+.start { display:flex; align-items:center; gap:53px; padding:32px 35px; margin-top:31px; background:var(--paper) }
+.start img { width:260px }
+.identity { display:grid; grid-template-columns:580px 1fr; gap:47px }
+.construction { background:var(--paper); height:340px; display:grid; place-items:center }
+.safe { padding:25.57px; position:relative; outline:1.5px dashed var(--blue); color:var(--blue); font-size:14px; font-weight:bold }
+.safe img { width:420px; outline:1px solid #05659860 }
+.safe span { position:absolute; left:47%; top:1px }
+.safe i { position:absolute; left:-31px; top:25.57px; height:51.14px; width:31px; border-block:1px solid var(--blue); font-style:normal; line-height:50px }
+.stripe { margin-top:24px; padding:20px 24px; background:var(--midnight); color:white; font-size:17px }
+.catalogue { display:grid; grid-template-columns:1fr 1fr; gap:0 40px }
+.option { display:grid; grid-template-columns:192px 1fr; gap:24px; align-items:center; height:135px; border-top:1px solid var(--line); font-size:16px }
+.option b { display:block; margin-top:5px; color:var(--brown) }
+.option .sample { display:grid; place-items:center }
+.option img { width:100%; max-height:87px; object-fit:contain }
+.option .logo-F img { width:98px }
+.small { font-size:16px; border-top:2px solid var(--ink); padding-top:19px; margin-top:13px }
+.small h3 { font-size:18px }
+.modes { display:grid; grid-template-columns:1fr 1fr; gap:24px 38px; font-size:16px }
+.artwell { display:flex; position:relative; height:135px; align-items:center; justify-content:center; margin-bottom:14px; overflow:hidden }
+.artwell.light { outline:1px solid var(--line) }
+.artwell img { width:310px; position:relative }
+.split { background:var(--paper); flex-direction:column; gap:22px }
+.split img { width:220px }
+.texture img:first-child { position:absolute; width:100%; height:100%; object-position:center 32% }
+.texture img:last-child { width:293px }
+.roles { display:grid; grid-template-columns:574px 1fr; gap:19px 36px; align-items:center; font-size:17px }
+.byline { background:var(--paper); display:flex; align-items:center; justify-content:space-between; height:147px; padding:0 32px; font-size:16px }
+.byline img { width:300px }
+.byline strong { display:block; font-size:21px }
+.byline.dark { background:var(--midnight); flex-direction:column; gap:18px; justify-content:center; text-align:center; font-size:14px }
+.byline.dark img { width:265px }
+.byline.dark strong { font-size:15px }
+.host { background:var(--light) }
+.host strong { font-size:22px }
+.host img { width:184px; margin-top:6px }
+.colour-page { display:grid; grid-template-columns:535px 1fr; gap:49px; align-items:center }
+.inks { display:grid; grid-template-columns:1fr 1fr }
+.inks > div { height:178px; padding:22px 24px; display:flex; flex-direction:column; color:white }
+.inks .orange { color:#212121 }
+.inks .paper { color:var(--ink) }
+.inks b { font-size:17px; letter-spacing:.06em }
+.inks span { margin-top:auto; font-size:16px }
+.specimens { display:grid; grid-template-columns:54% 1fr; gap:0 33px; align-items:center }
+.specimens > div { display:flex; flex-direction:column; justify-content:center; height:137px; border-top:1px solid var(--line) }
+.specimens .note { font-size:16.5px }
+.specimens .live { font:700 67px Figtree; color:var(--midnight); letter-spacing:-.02em }
+.specimens .headline { display:block; font:700 60px/137px Oswald; text-transform:uppercase; letter-spacing:-.035em }
+.specimens .bodytype { display:block; font-size:24px; padding-top:17px }
+.specimens .office { display:block; padding-top:26px; font:25px/1.32 Arial,sans-serif }
+.office b { font:700 33px/1.4 'Arial Narrow',Arial,sans-serif; text-transform:uppercase }
+
+.thread-page,.posters,.workshop,.rig-page,.plan-page,.media { display:grid; gap:35px }
+.thread-page { grid-template-columns:590px 1fr; font-size:17px }
+.detail-crop { width:590px; height:532px }
+.detail-crop .poster { transform:translateY(-302px) scale(.52585) }
+.thread-page .notes,.posters .notes { gap:15px }
+.thread-page .notes .note + .note,.posters .notes .note + .note { padding-top:14px }
+.posters { grid-template-columns:324px 324px 1fr; gap:24px; font-size:16px; background:var(--light); padding:22px; margin-inline:-20px }
+.mini { height:458.17px }
+.mini .poster { transform:scale(.28877) }
+.posters h3 { font-size:19px }
+.workshop,.rig-page { grid-template-columns:640px 1fr; font-size:17px; align-items:center }
+.checklist,.rig-example { width:640px; height:360px }
+.sheet .lesson { transform:scale(.4) }
+.symbols { display:grid; grid-template-columns:380px repeat(4,1fr); align-items:center; gap:14px; padding-top:24px; margin-top:34px; border-top:1px solid var(--line); font-size:16px }
+.symbols > div:not(:first-child) { text-align:center }
+.symbols img { margin:0 auto 6px }
+.plan-page { grid-template-columns:1fr 414px; gap:52px }
+.plan-page img { width:414px; height:auto }
+.lead { font-size:20px; margin-bottom:22px }
+.key-row { display:grid; grid-template-columns:75px 1fr; align-items:center; gap:20px; font-size:17px; border-top:1px solid var(--line); padding:16px 0 }
+.key-row h3 { font-size:19px }
+.rig-page { padding:32px 20px; background:var(--light); margin-inline:-20px }
+.rig-page .notes { gap:16px }
+.rig-page .note+.note { padding-top:15px }
+.media { grid-template-columns:1fr 1fr; font-size:16px; gap:41px }
+.media img { width:100%; height:208px; object-position:50% 54%; margin-bottom:20px }
+.media > div + div img { object-fit:contain; background:var(--light) }
+.media .note+.note { margin-top:14px }
+.photo { margin-top:20px; border-top:1px solid var(--line); padding-top:15px; font-size:16px }
+.media h3,.photo h3 { font-size:19px; margin-bottom:5px }
+.rules .note { display:grid; grid-template-columns:252px 1fr; gap:24px; padding:15px 0; border-top:1px solid var(--line); font-size:17px }
+.rules h3 { font-size:19px }
+.example-credit { font-size:16px; padding:21px 26px; background:var(--paper); margin-top:17px }
+.example-credit p+p { margin-top:12px }
+.last { font-size:17px; gap:41px }
+.last h3 { margin-bottom:16px }
+.last ol { padding-left:26px; margin:0 }
+.last li { padding-left:6px; margin-bottom:16px }
+.last li::marker { font-weight:700; color:var(--brown) }
+.sources { background:var(--paper); padding:24px 28px; font-size:16px }
+.sources p+p { margin-top:13px }
