@@ -97,25 +97,25 @@ function usage(logos) {
   </main>`
 }
 
-const partners = `<main class="options">${header('Proposals &nbsp; · &nbsp; Credits and partners')}
+const partners = `<main class="options">${header('Credits and partners')}
   <h1>Who is speaking?</h1>
   <p>Keep the project signature intact. Place the association and any supporting organisations outside its clear space.</p>
   <div class="row"><div class="sample standard" lang="fr"><img src="banner-fr.svg" alt="Grottocenter">
     <aside>Un projet de<br>l’association<b>Wikicaves</b></aside></div>
-    <div class="copy"><h2>01 &nbsp; Project credit</h2><p>For posters and standalone graphics. Use E and a separate Wikicaves credit. Where a footer already carries that credit, keep it there and avoid repeating it.</p></div></div>
+    <div class="copy"><h2>01 &nbsp; Project credit</h2><p>Use the Wikicaves credit in the footer by default. On a standalone graphic without a footer, place it beside E, outside the clear space.</p></div></div>
   <div class="row"><div class="sample support" lang="fr"><img src="variants/white/E.svg" alt="Grottocenter">
     <aside><span>${credit}</span><span>Avec le soutien de l’UIS et de la FSE</span></aside></div>
     <div class="copy"><h2>02 &nbsp; Acknowledging support</h2><p>For a closing slide or project report. Use this credit when both organisations support the activity. For an event, list only its actual supporters.</p></div></div>
   <div class="row"><div class="sample host" lang="fr"><div><b>Association Wikicaves</b><br>Assemblée générale</div>
     <aside>Projet présenté<img src="../assets/grottocenter-horizontal.svg" alt="Grottocenter"></aside></div>
     <div class="copy"><h2>03 &nbsp; Association first</h2><p>For a Wikicaves invitation or meeting. Lead with the association’s name. Use C2 once, as the project being presented.</p></div></div>
-  <footer>These are layout proposals. Partner names are set as text. Use official partner artwork and its own clear space if the brief calls for logos. The <a href="https://grottocenter.org/">Grottocenter homepage</a> and the <a href="https://www.uisic.uis-speleo.org/wikicaves/index.html">UIS–WikiCaves sub-commission</a> describe the project relationships.</footer>
+  <footer>These layouts use names in plain text. Check permission and spacing rules before using partner logos. The <a href="https://grottocenter.org/">Grottocenter homepage</a> and the <a href="https://www.uisic.uis-speleo.org/wikicaves/index.html">UIS–WikiCaves sub-commission</a> describe the project relationships.</footer>
 </main>`
 
 export async function makeGuides(page,logos) {
   for (const [file,title,content] of [
     ['usage','Grottocenter · Logo use and minimum sizes',usage(logos)],
-    ['partner-options','Grottocenter · Credit proposals',partners]
+    ['partner-options','Grottocenter · Credits and partners',partners]
   ]) {
     await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8">
       <base href="${new URL('./',import.meta.url).href}"><title>${title}</title><style>${css}</style></head>

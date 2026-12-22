@@ -43,9 +43,9 @@ The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.tx
 
 Place “Un projet de l’association Wikicaves” below the address on posters, video titles and opening and closing slides. The guide cover carries the credit above the date.
 
-The [three proposals for review](logo-options/partner-options.pdf) use typeset names and are kept outside the logo kit.
+The [three layouts](logo-options/partner-options.pdf) were approved for this proposal on 22 December 2026. They use typeset names and are kept outside the logo kit. Check permission separately for any partner logos.
 
-1. **Project credit** is the recommended default. Keep the existing footer. On a standalone graphic without a footer, place the Wikicaves credit beside E, outside its clear space.
+1. **Project credit** is the default. Keep the existing footer. On a standalone graphic without a footer, place the Wikicaves credit beside E, outside its clear space.
 2. **Acknowledging support** adds “Avec le soutien de l’UIS et de la FSE” on a closing slide or in a report when both organisations support the activity. Confirm the supporters for each event.
 3. **Association first** leads with Wikicaves for association meetings and invitations. Use C2 to identify Grottocenter as the project being presented.
 
@@ -86,7 +86,11 @@ The workshop slide shows a closer crop with larger symbols and a thicker line. K
 
 ## Artwork and review limits
 
-The [symbol](assets/grottocenter.svg) is a local copy of the [production artwork](https://grottocenter.org/images/logo.svg) recorded in the audit. Confirm the master, permitted uses and credits with Wikicaves before release. The [survey](assets/survey.svg) is a fictional drawing generated from [invented stations](survey.mjs). It contains no real cave coordinates. The [illustration](assets/descent.png) was generated with ImageGen. [Generation prompt and context](assets/illustration.md).
+Use the [site SVG](assets/grottocenter.svg) as the master for all new materials. It is the optimised web version of [Frederic Urien’s emblem](https://commons.wikimedia.org/wiki/File:Logo_Grottocenter_vectoriel.svg). The emblem, logo variants, [fictional survey](assets/survey.svg) and original creative materials use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), subject to third-party rights. Both ZIP files include the [logo credits](logo-options/CREDITS.txt).
+
+The fictional survey uses [invented stations](survey.mjs) and contains no real cave coordinates. For a survey from Grottocenter, keep the licence shown on its document page. The same rule applies to screenshots showing a document. Grottocenter screenshots without a visible document use CC BY-SA 4.0. See the [screenshot credits](../RIGHTS.md#site-surveys-and-screenshots).
+
+**AI imagery.** Only illustrative drawings and diagrams are allowed in Grottocenter communications. Never use photorealistic AI imagery in any medium. The [descent illustration](assets/descent.png) is a stylised drawing of a fictional cave. [Generation prompt and context](assets/illustration.md).
 
 Both A3 PDFs are screen proofs in RGB without bleed. The illustration supplies about 96 pixels per inch at full poster width. Request higher-resolution artwork and a physical proof for a close-view print run. The survey is vector artwork. Both QR codes and the final slide point to [grottocenter.org](https://grottocenter.org/).
 
@@ -104,4 +108,4 @@ npm run build
 
 Set `CHROME_PATH` to an existing Chromium executable to skip the browser download. Use `npm run build -- --still` to leave the MP4 untouched and skip FFmpeg. Fontsource supplies Figtree, Noto Sans and Oswald locally. Fontkit generates the letter outlines. The build uses no frontend checkout, remote artwork or image generation service.
 
-Run `node logo-options/build.mjs` from this directory after rebuilding the main artwork to refresh the [colour variants and sizes](logo-options/variants.mjs), [guides and credit proposals](logo-options/guides.mjs), gallery exports and download pack. Add `--study` to regenerate the historical comparison as well.
+Run `node logo-options/build.mjs` from this directory after rebuilding the main artwork to refresh the [colour variants and sizes](logo-options/variants.mjs), [logo and partner guides](logo-options/guides.mjs), gallery exports and download pack. Add `--study` to regenerate the historical comparison as well. Use this flag after updating `logo-options/CREDITS.txt` so both archives receive the new credit.

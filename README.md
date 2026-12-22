@@ -4,6 +4,15 @@ This repository holds communication materials for Grottocenter and the Wikicaves
 
 See the [roadmap to the first release](ROADMAP.md) for completed work, open decisions and template priorities.
 
+## Licences and image policy
+
+- The [repository code](LICENSE) is licensed under GNU AGPL v3.0.
+- Original texts, layouts, templates, permitted AI illustrations, the [emblem and logo variants](proposal/logo-options/CREDITS.txt), [fictional survey](proposal/assets/survey.svg) and Grottocenter screenshots without a visible document use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), subject to third-party rights.
+- Site surveys and screenshots showing a document follow that document’s licence. The [homepage survey and captures](RIGHTS.md#site-surveys-and-screenshots) use CC BY-SA 3.0.
+- Grottocenter only uses AI-generated imagery for illustrative drawings and diagrams. Photorealistic AI imagery is never allowed in communications.
+
+Use the [site SVG](proposal/assets/grottocenter.svg) as the master for new materials. See the [rights register](RIGHTS.md) for attribution, third-party material and release checks.
+
 ## First proposal · 22 December 2026
 
 [Open the illustrated proposal](proposal/direction.pdf) · [Review the choices, sources and build instructions](proposal/README.md)
@@ -14,7 +23,9 @@ The [communication palette](proposal/README.md#colour) uses the blue from the ba
 
 [Logo gallery](proposal/logo-options/index.html) · [One-page overview](proposal/logo-options/logos.pdf) · [Minimum sizes, clear space and A4 print proof](proposal/logo-options/usage.pdf) · [Download the logo kit](proposal/logo-options/grottocenter-logos.zip)
 
-The kit includes full colour, midnight blue, black and white artwork on transparent backgrounds, plus white artwork on a midnight blue panel. The [three credit and partner proposals](proposal/logo-options/partner-options.pdf) are separate and open for review.
+The kit includes full colour, midnight blue, black and white artwork on transparent backgrounds, plus white artwork on a midnight blue panel. Both logo archives include the [credits for Frederic Urien’s emblem and the new variants](proposal/logo-options/CREDITS.txt).
+
+The [three partner layouts](proposal/logo-options/partner-options.pdf) were approved for this proposal on 22 December 2026. Credit Wikicaves by default, name supporters when their involvement is confirmed and lead with Wikicaves for association business.
 
 | Artwork for light backgrounds | Vector | Transparent image |
 |---|---|---|

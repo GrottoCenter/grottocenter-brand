@@ -1,5 +1,9 @@
 # Descent illustration
 
+Grottocenter communications may use AI-generated imagery only for illustrative drawings and diagrams. Photorealistic AI imagery is prohibited in every format, including video and backgrounds.
+
+Grottocenter contributors share this illustration under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) to the extent they hold rights. See the [rights register](../../RIGHTS.md#asset-register) for the suggested credit.
+
 [descent.png](descent.png) is an original AI-generated concept for this proposal. It was generated with the built-in ImageGen tool on 22 December 2026. The fictional shaft and descending caver are illustrative. The picture does not document a real cave or teach rope technique.
 
 ## Generation prompt

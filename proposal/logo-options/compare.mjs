@@ -69,6 +69,7 @@ export async function compareLayouts(page, layouts) {
   await page.locator('main').screenshot({path:'proportions.png'})
 
   const zip = new JSZip()
+  zip.file('CREDITS.txt',await readFile('CREDITS.txt'))
   zip.file('proportions.pdf',await readFile('proportions.pdf'))
   for (const [i,row] of layouts.entries()) {
     for (const [j,source] of row.entries()) {

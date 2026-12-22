@@ -98,6 +98,7 @@ try {
 }
 
 const zip = new JSZip()
+zip.file('CREDITS.txt',await readFile('CREDITS.txt'))
 for (const {id,file} of logos) {
   for (const ext of ['svg','png']) {
     const variant = file.split('/').pop().replace(/^grottocenter-/, '')

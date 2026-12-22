@@ -1,0 +1,19 @@
+Grottocenter emblem and logo variants · CC BY-SA 4.0
+
+“Logo Grottocenter vectoriel” by Frederic Urien, 28 February 2015
+https://commons.wikimedia.org/wiki/File:Logo_Grottocenter_vectoriel.svg
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Grottocenter contributors release the logo variants in this archive under
+the same CC BY-SA 4.0 licence. The web project optimised the original SVG.
+The variants resize and position the emblem, pair it with lettering and,
+in some versions, change its colours or add a background.
+https://github.com/GrottoCenter/grottocenter-brand
+
+When sharing the emblem, retain the attribution, source, licence link and
+change history. Identify further changes. When sharing an adaptation under
+these terms, use CC BY-SA 4.0 or a compatible licence for your contributions
+to the adaptation.
+
+The licence grants no trademark rights and implies no endorsement.

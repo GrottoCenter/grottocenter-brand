@@ -63,6 +63,7 @@ export default function survey({ slide = false } = {}) {
   const viewBox = slide ? '102 172 416 494' : '0 0 640 760'
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760" viewBox="${viewBox}">
     <title>Plan fictif avec stations principales en triangles rouges</title>
+    <metadata>Topographie fictive · Grottocenter contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · https://github.com/GrottoCenter/grottocenter-brand</metadata>
     <defs>
       <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
         <path d="M0 40h80 M40 0v80" stroke="#${palette.brown}" stroke-width=".6" opacity=".22"/>

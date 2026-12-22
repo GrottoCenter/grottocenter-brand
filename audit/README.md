@@ -2,6 +2,8 @@
 
 **22 December 2026** · Working document · [Illustrated comparison in French](comparatif.pdf)
 
+The homepage capture on page 1 shows a cropped, lightened [Topo du PJ55](https://grottocenter.org/ui/documents/15437) by Christophe Lavorel, SCASSE, 2011–2012, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See the [screenshot and document credits](../RIGHTS.md#site-surveys-and-screenshots) before reusing excerpts.
+
 ## What people can already recognise
 
 The green arch, red disc and blue bar have connected Grottocenter and Wikicaves for over a decade. Each homepage pairs the symbol with a different view of the terrain. Grottocenter shows an underground survey while Wikicaves shows a surface map. Together they suggest a visual language unique to caving that works beyond screenshots of the application.
