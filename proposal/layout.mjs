@@ -1,0 +1,118 @@
+import QRCode from 'qrcode'
+import { palette } from './palette.mjs'
+import { slogan, credit } from './identity.mjs'
+
+const qr = await QRCode.toString('https://grottocenter.org/', {
+  type: 'svg', errorCorrectionLevel:'Q', margin:4, color:{ dark:'#' + palette.ink }
+})
+const image = file => '<img class="art" alt="" src="assets/' + file + '">'
+const mark = `<div class="mark" lang="fr"><img src="assets/grottocenter.svg" alt="">
+  <div><strong>Grottocenter</strong><small>${slogan}</small></div></div>`
+const attribution = `<div class="credit" lang="fr">${credit}</div>`
+const address = `<div class="address">grottocenter.org${attribution}</div>`
+const dot = '<span class="spot">.</span>'
+
+export function poster(plan = false) {
+  return `<section class="poster" lang="fr">
+    <header class="row">${mark}</header>
+    <h1>Partagez vos topos${dot}</h1>
+    ${plan ? '<img class="art plan" src="assets/survey.svg" alt="">' : image('descent.png')}
+    <footer class="row">
+      <div><p>Vous avez cartographié une grotte ?<br>Ajoutez son plan à la fiche de la cavité.</p>
+      <a href="https://grottocenter.org/">grottocenter.org</a>${attribution}</div>
+      <div class="qr">${qr}</div>
+    </footer>
+  </section>`
+}
+
+const frame = `<div class="frame" lang="fr">${mark}${image('descent.png')}
+  <div class="fall"></div>
+  <div class="copy">
+    <div class="tag"><div class="stroke"></div>Tutoriel</div>
+    <h1>Partager une<br>topographie${dot}</h1>
+  </div>
+  ${address}
+</div>`
+export const video = '<div class="video-wrap"><div class="video">' + frame + '</div></div>'
+
+function board(n, title, content) {
+  return `<section class="board"><header class="row">
+    <span class="tag">Grottocenter &nbsp; / &nbsp; Wikicaves</span><span>${title}</span></header>
+    ${content}
+    <footer><span>Visual identity &nbsp; / &nbsp; First proposal for review</span><b>0${n} &nbsp; / &nbsp; 05</b></footer></section>`
+}
+const colours = [
+  [palette.midnight,'Name and slogan','white'],
+  [palette.ink,'Headings and text','white'], [palette.brown,'Secondary text and walls','white'],
+  [palette.orange,'Action and emphasis','#212121'], [palette.blue,'Links and web addresses','white'],
+  [palette.paper,'Paper field','var(--ink)']
+]
+const swatches = colours.map(([hex,role,text]) =>
+  `<div style="background:#${hex};color:${text}"><b>#${hex}</b><small>${role}</small></div>`).join('')
+
+export const guide = `
+<section class="hero">
+  ${mark}${image('descent.png')}
+  <div class="copy"><div class="tag">Visual identity &nbsp; / &nbsp; 01</div>
+  <h1>From cave<br>to paper${dot}</h1></div>
+  <div class="end">${attribution}<span>First proposal · 22 December 2026</span></div>
+</section>
+` + board(2, 'Identity', `
+  <h2>The name and the slogan${dot}</h2>
+  <div class="review">
+    <div><div class="stamp" lang="fr">${mark}</div>
+      <div class="spec"><h3>Lead with the project</h3>
+      <p class="detail">Set the name in Figtree Bold and the slogan in Noto Sans Regular. Leave a quarter of the symbol’s height between symbol and text. Align the G with the arch and the slogan baseline with the blue bar’s lower edge.</p></div>
+      <div class="spec"><h3>When space runs out</h3>
+      <p class="detail">Use the name alone on content slides. Credit Wikicaves separately below the web address on posters and title frames. Keep the credit on the first and last slides.</p>${attribution}</div>
+    </div>
+    <div>
+      <div class="swatches">${swatches}</div>
+      <div class="spec"><h3>Two blues, two roles</h3>
+      <p class="detail">Use midnight blue for the name and slogan. Use the emblem’s blue for addresses and underline links.</p></div>
+      <div class="spec"><h3>Type for each setting</h3>
+      <p class="detail">Pair Oswald Bold with Noto Sans. Use Arial Narrow and Arial for editable slide text.</p></div>
+    </div>
+  </div>`) + board(3, 'A3 poster study', `
+  <div class="choices">
+    <div><div class="miniposter">${poster()}</div><h3>A &nbsp; The descent</h3></div>
+    <div><div class="miniposter">${poster(true)}</div><h3>B &nbsp; The survey</h3></div>
+    <aside><div class="tag">Choice 01</div><h2>What leads?</h2>
+      <h3>A &nbsp; Public events</h3>
+      <p>The caver gives the shaft a human scale. The orange rope leads the eye straight to the subject.</p>
+      <h3 style="margin-top:32px">B &nbsp; Club workshops</h3>
+      <p>Red outline triangles mark the main survey stations. The darker orange keeps the dashed line visible on white.</p>
+      <div class="spec" style="margin-top:32px"><p><b>Recommendation</b><br>Use A to attract visitors and B to explain the task.</p></div>
+    </aside>
+  </div>`) + board(4,'Presentation', `
+  <h2>From the invitation to the task${dot}</h2>
+  <div style="display:grid;grid-template-columns:808px 1fr;gap:40px;margin-top:45px">
+    <div>
+      <div class="shot" style="width:800px;height:450px"><div style="transform:scale(.5);transform-origin:top left" class="frame">
+        ${mark}${image('descent.png')}<div class="copy" lang="fr"><div class="tag"><div class="stroke"></div>Atelier</div>
+        <h1>Partagez<br>vos topos${dot}</h1></div>${address}
+      </div></div>
+      <p style="margin-top:16px;font-size:18px">Cover concept in Oswald. The PowerPoint file uses editable Office text.</p>
+    </div>
+    <div>
+      <h3>01 &nbsp; Opening</h3><p class="detail">Keep the invitation short. Carry the print illustration across to the first slide.</p>
+      <div class="spec" style="margin-top:25px"><h3>02 &nbsp; Explanation</h3>
+      <p class="detail">Show a close-up of the survey with a brown caption. Keep the original legend when using a real cave plan.</p></div>
+      <div class="spec"><h3>03 &nbsp; Closing</h3>
+      <p class="detail">Underline the blue web address and pair it with a QR code pointing to the same destination. Repeat the full association credit.</p></div>
+    </div>
+  </div>`) + board(5,'Video title', `
+    <h2>Give the title time to settle${dot}</h2>
+    <div style="display:flex;gap:44px;margin-top:40px">
+      <div>
+        <div class="shot">${frame}</div>
+        <p style="margin-top:17px;font-size:18px">1920 × 1080 &nbsp; / &nbsp; 25 fps &nbsp; / &nbsp; 5 seconds &nbsp; / &nbsp; silent</p>
+      </div>
+      <div><div class="tag">Choice 02</div>
+        <h3 style="margin-top:24px">Motion or still?</h3>
+        <p class="detail">An orange line traces the descent. The title appears once and stays still for four seconds.</p>
+        <div class="spec" style="margin-top:32px"><h3>For tutorials</h3>
+        <p class="detail">Use the short reveal for a series opener. Use the still frame for shorter clips or when the presenter starts immediately.</p></div>
+        <div class="spec"><p class="detail">During the demonstration, leave the bottom of the screen clear for captions.</p></div>
+      </div>
+    </div>`)

@@ -1,0 +1,103 @@
+@font-face {
+  font-family: Figtree;
+  font-weight: 700;
+  src: url(node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Oswald;
+  font-weight: 700;
+  src: url(node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Noto;
+  font-weight: 400;
+  src: url(node_modules/@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Noto;
+  font-weight: 700;
+  src: url(node_modules/@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff2);
+}
+* { box-sizing: border-box }
+body, figure, p, h1, h2, h3 { margin: 0 }
+body {
+  font: 24px/1.44 Noto, sans-serif;
+  color: var(--ink);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+img { display:block; object-fit:cover }
+h1,h2,.display { font: 700 80px/1.06 Oswald, sans-serif; letter-spacing:-.025em; text-transform: uppercase }
+h3 { font-size: 30px; letter-spacing:-.02em; margin-bottom:8px }
+b,strong { font-weight:700 }
+section { position:relative; overflow:hidden; break-after:page; background:var(--paper) }
+section:last-child { break-after:auto }
+.row { display:flex; align-items:center; justify-content:space-between }
+.tag { display:flex; align-items:center; gap:16px; font-size:19px; font-weight:700; letter-spacing:.14em; text-transform:uppercase }
+.tag:before { content:''; width:46px; height:5px; background:var(--orange) }
+.mark { display:flex; align-items:center; gap:var(--symbol-gap); font-size:43px; line-height:1; color:var(--midnight) }
+.mark img { width:auto; height:var(--symbol-height); object-fit:contain; flex:none }
+.mark > div { transform:translateY(-.05em) }
+.mark strong { display:block; font-family:Figtree,sans-serif; letter-spacing:var(--tracking) }
+.mark small { display:block; font-size:var(--slogan-size); line-height:1; letter-spacing:0; margin-top:calc(4em / 22); white-space:nowrap }
+.credit { color:var(--ink); font-size:20px; font-weight:400; margin-top:12px }
+.spot { color:var(--orange) }
+.poster { background:var(--paper); width:1122px; height:1586.6667px; color:var(--ink) }
+.poster header { position:absolute; left:66px; right:66px; top:46px; border-bottom:2px solid #5d403780; padding-bottom:33px }
+.poster .mark { font-size:60px }
+.poster h1 { position:absolute; left:60px; top:197px; font-size:117px; white-space:nowrap; letter-spacing:-.035em }
+.poster .art { position:absolute; top:363px; width:100%; height:894px; object-position:50% 56% }
+.poster .art.plan { object-position:center }
+.poster footer { position:absolute; left:66px; right:66px; bottom:40px; height:253px }
+.poster .credit { font-size:24px; margin-top:16px }
+.poster footer p { font-size:33px; line-height:1.38; letter-spacing:-.018em; margin-bottom:24px }
+.poster footer a { display:inline-block; font:bold 42px/1.2 Noto; color:var(--blue); text-decoration:none; border-bottom:5px solid currentColor; padding-bottom:6px; letter-spacing:-.035em }
+.poster .qr { background:#fff; width:200px; height:200px }
+.board { width:1440px; height:900px; padding:58px 72px }
+.board > header { margin-bottom:38px; font-size:18px; font-weight:bold; letter-spacing:.12em; text-transform:uppercase }
+.board > footer { position:absolute; bottom:33px; left:72px; right:72px; font-size:18px; display:flex; justify-content:space-between; border-top:1px solid #5d403765; padding-top:14px }
+.board h2 { font-size:72px; margin-bottom:26px }
+.hero { width:1440px; height:900px }
+.hero .mark, .frame .mark { position:absolute; top:8%; left:5.7% }
+.hero .art, .frame .art { position:absolute; height:100%; width:49%; right:0; top:0 }
+.hero .copy { position:absolute; left:5.7%; top:34% }
+.hero h1 { font-size:105px; margin-top:24px }
+.hero .end { position:absolute; left:5.7%; bottom:8% }
+.hero .end span { display:block; color:var(--brown); font-size:17px; margin-top:6px }
+.review { margin-top:36px; display:grid; grid-template-columns:1fr 1fr; gap:64px }
+.swatches { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 24px }
+.swatches div { height:83px; display:flex; flex-direction:column;justify-content:center; padding:0 24px; font-size:22px; border:1px solid #3e27231f }
+.swatches small { font-size:17px }
+.detail { font-size:20px; line-height:1.39 }
+.spec { border-top:1px solid #5d403760; padding:15px 0 }
+.review .spec { max-width:595px }
+.review { margin-top:24px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+.review h3 { font-size:25px }
+.stamp { margin:0 0 22px;display:flex;align-items:center;height:133px;justify-content:center;background:white }
+.miniposter { position:relative; width:416px; height:588.25px; outline:1px solid #5d40373d; box-shadow:0 14px 28px #321f1915 }
+.miniposter .poster { transform:scale(.3707665);transform-origin:top left }
+.choices { display:flex; gap:40px; margin-top:8px }
+.choices aside { width:365px; padding-top:24px }
+.choices .tag { margin-bottom:14px }
+.choices h3 { margin-top:14px }
+.choices p { font-size:20px; line-height:1.38 }
+.choices h2 { font-size:54px }
+.choices h3 { font-size:25px }
+.miniposter { overflow:hidden }
+.frame { width:1600px; height:900px; position:relative; overflow:hidden; background:var(--paper) }
+.frame .mark {font-size:52px}
+.frame .art { width:46% }
+.frame .copy { position:absolute; top:299px; left:5.7% }
+.frame h1 { font-size:102px; margin-top:32px; line-height:1.08 }
+.frame .address { position:absolute; left:5.7%; bottom:65px; font-size:50px; font-weight:bold; color:var(--blue) }
+.frame .credit { font-size:25px; margin-top:4px }
+.frame .tag { font-size:24px }
+.frame .tag:before { width:0; display:none }
+.frame .stroke { height:7px; width:76px; background:var(--orange); transform-origin:left }
+.frame .tag { gap:22px }
+.frame .art { object-position:50% 55% }
+.shot {overflow:hidden;flex-shrink:0;width:864px;height:486px;outline:1px solid #3e272338; box-shadow:0 12px 25px #3e272310}
+.shot .frame { transform:scale(.54); transform-origin:top left }
+.frame .fall { position:absolute; right:46%; width:7px; height:100%; background:var(--orange); transform-origin:top }
+.video { transform:scale(1.2); transform-origin:top left }
+.video-wrap { width:1920px; height:1080px; overflow:hidden }

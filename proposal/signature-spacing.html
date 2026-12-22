@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grottocenter · A / B</title><style>
+*{box-sizing:border-box}body{max-width:1162px;margin:0 auto;padding:18px 20px;font:16px/1.45 'Segoe UI',sans-serif;color:#09212b}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}button{font:600 16px 'Segoe UI',sans-serif;padding:9px 16px;cursor:pointer;background:white;border:1px solid #b6c3c6;border-radius:4px;color:inherit}button[aria-pressed=true]{background:#09212b;color:white}h2{font-size:18px;margin:12px 0 6px}img{width:100%;display:block}figure{margin:0 0 20px}span{font-size:15px;font-weight:400}</style>
+<nav><button aria-pressed="true">A + B</button><button>A · Current</button><button>B · Proposed</button></nav>
+<figure><h2>A · Current &nbsp; <span>52 px name · 24 px slogan</span></h2><img lang="fr" alt="Signature actuelle" src="signature-a.png"></figure>
+<figure><h2>B · Proposed &nbsp; <span>60 px name · 22 px slogan</span></h2><img lang="fr" alt="Signature proposée" src="signature-b.png"></figure>
+<script>const buttons=[...document.querySelectorAll('button')];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(a=>a.setAttribute('aria-pressed',String(a===b)));document.querySelectorAll('figure').forEach((el,j)=>el.hidden=i!==0&&i!==j+1)})</script></html>
