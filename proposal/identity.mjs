@@ -81,6 +81,7 @@ export async function makeWordmarks() {
   await writeFile('assets/grottocenter-horizontal.svg', horizontalLogo(symbol, wordmark))
 
   const line = outline(noto, slogan)
+  await writeFile('logo-options/banner-fr.svg',horizontalLogo(symbol, wordmark, {line}))
   const nameScale = symbolHeight * signature.nameSize / figtree.unitsPerEm
   const lineScale = symbolHeight * signature.sloganSize / noto.unitsPerEm
   const lineTop = symbolHeight * signature.baseline - line.baseline * lineScale
@@ -90,5 +91,4 @@ export async function makeWordmarks() {
   const fullWidth = left + Math.max(width * nameScale, line.width * lineScale)
   const fullHeight = Math.max(symbolHeight, lineTop + line.height * lineScale)
   await writeFile('assets/signature-fr.svg', svg(fullWidth, fullHeight, full, 'Grottocenter — ' + slogan))
-  return width / height
 }

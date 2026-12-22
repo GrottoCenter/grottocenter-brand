@@ -6,6 +6,8 @@ import JSZip from 'jszip'
 import {horizontalLogo, outline, signature, slogan, stackedSymbolFraction, svg, tracking} from '../identity.mjs'
 import {palette} from '../palette.mjs'
 import {compareLayouts} from './compare.mjs'
+import {logos, makeVariants, modes} from './variants.mjs'
+import {makeGuides} from './guides.mjs'
 
 // The gallery shares the compact horizontal artwork with the main build.
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
@@ -59,18 +61,26 @@ try {
     await page.evaluate(()=>document.images[0].decode())
     await page.locator('img').screenshot({path:file+'.png',omitBackground:true})
   }
+  await makeVariants(page)
   await page.goto(new URL('index.html',import.meta.url).href)
   await page.emulateMedia({media:'print'})
-  await page.evaluate(async()=>{
+  await page.evaluate(async entries=>{
     await document.fonts.ready
     await Promise.all([...document.images].map(img=>img.decode()))
+    for (const {id,px,clear} of entries) {
+      const box = [...document.querySelectorAll('figure')].find(el=>el.querySelector('.key').textContent===id)
+      const panelWidth = id==='F' ? px : Math.ceil(px*(1+2*clear))
+      if (+box.dataset.min!==px || +box.dataset.panel!==panelWidth)
+        throw Error('Gallery size mismatch for '+id+' (expected '+px+', '+panelWidth+')')
+    }
     for (const box of document.querySelectorAll('main,figure,.art')) {
       if (box.scrollWidth>box.clientWidth+1 || box.scrollHeight>box.clientHeight+1)
         throw Error('Overflow in '+box.className)
     }
-  })
+  },logos)
   await page.pdf({path:'logos.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
   await page.locator('main').screenshot({path:'logos.png'})
+  await makeGuides(page,logos)
   if (process.argv.includes('--study')) {
     // Keep the original centred C1 only in the historical comparison.
     const left = symbol.width + symbol.height * signature.gap
@@ -88,16 +98,19 @@ try {
 }
 
 const zip = new JSZip()
-const files = ['../assets/signature-fr','centred-fr','../assets/grottocenter-horizontal','stacked','banner-fr','avatar']
-for (const [i,file] of files.entries()) {
+for (const {id,file} of logos) {
   for (const ext of ['svg','png']) {
-    const key = ['A','B2','C2','D2','E','F'][i]
     const variant = file.split('/').pop().replace(/^grottocenter-/, '')
-    zip.file(`${key}-grottocenter-${variant}.${ext}`,await readFile(file+'.'+ext))
+    zip.file(`colour/${id}-grottocenter-${variant}.${ext}`,await readFile(file+'.'+ext))
+    for (const mode of modes) {
+      const path = `${mode}/${id}.${ext}`
+      zip.file(path,await readFile('variants/'+path))
+    }
   }
 }
 zip.file('logos.pdf',await readFile('logos.pdf'))
+zip.file('usage.pdf',await readFile('usage.pdf'))
 for (const ext of ['svg','png']) {
-  zip.file('F-grottocenter-avatar-transparent.'+ext,await readFile('avatar-transparent.'+ext))
+  zip.file('colour/F-grottocenter-avatar-ivory.'+ext,await readFile('avatar.'+ext))
 }
 await writeFile('grottocenter-logos.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))

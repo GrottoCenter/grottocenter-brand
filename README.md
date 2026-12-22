@@ -8,16 +8,20 @@ This repository holds communication materials for Grottocenter and the Wikicaves
 
 The [communication palette](proposal/README.md#colour) uses the blue from the base of the emblem for links and web addresses. Technical drawings follow their own legend. The [palette review](audit/palette.md) and [blue review](audit/blue.md) record the measurements and subsequent corrections.
 
-The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B`. The French slogan sits below the name. The association credit “Un projet de l’association Wikicaves” appears separately in the footer.
+**E is the primary signature** for covers, opening and closing slides, and video titles. The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B`. The French slogan runs below the symbol and name. The credit “Un projet de l’association Wikicaves” appears separately in the footer.
 
-[Logo gallery](proposal/logo-options/index.html) · [One-page layout guide](proposal/logo-options/logos.pdf) · [Download SVG and PNG artwork](proposal/logo-options/grottocenter-logos.zip)
+[Logo gallery](proposal/logo-options/index.html) · [One-page overview](proposal/logo-options/logos.pdf) · [Minimum sizes, clear space and A4 print proof](proposal/logo-options/usage.pdf) · [Download the logo kit](proposal/logo-options/grottocenter-logos.zip)
+
+The kit includes full colour, midnight blue, black and white artwork on transparent backgrounds, plus white artwork on a midnight blue panel. The [three credit and partner proposals](proposal/logo-options/partner-options.pdf) are separate and open for review.
 
 | Artwork for light backgrounds | Vector | Transparent image |
 |---|---|---|
+| E · Primary signature with French slogan | [SVG](proposal/logo-options/banner-fr.svg) | [PNG](proposal/logo-options/banner-fr.png) |
 | A · Horizontal with French slogan | [SVG](proposal/assets/signature-fr.svg) | [PNG](proposal/assets/signature-fr.png) |
 | B2 · Centred with French slogan | [SVG](proposal/logo-options/centred-fr.svg) | [PNG](proposal/logo-options/centred-fr.png) |
 | C2 · Horizontal | [SVG](proposal/assets/grottocenter-horizontal.svg) | [PNG](proposal/assets/grottocenter-horizontal.png) |
 | D2 · Stacked | [SVG](proposal/logo-options/stacked.svg) | [PNG](proposal/logo-options/stacked.png) |
+| F · Square avatar | [SVG](proposal/logo-options/avatar-transparent.svg) | [PNG](proposal/logo-options/avatar-transparent.png) |
 
 | Format | Samples |
 |---|---|

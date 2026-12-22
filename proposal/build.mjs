@@ -10,7 +10,7 @@ import { makeWordmarks, signatureVariables } from './identity.mjs'
 import survey from './survey.mjs'
 
 await writeFile('assets/survey.svg',survey())
-const wordmarkRatio = await makeWordmarks()
+await makeWordmarks()
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH})
 const page = await browser.newPage({viewport:{width:1920,height:1080}})
 const base = pathToFileURL(process.cwd() + '/').href
@@ -67,9 +67,13 @@ async function renderTitle() {
 try {
   // Give the render page the same local origin as the assets.
   await page.goto(base + 'package.json')
-  for (const file of ['grottocenter-horizontal', 'signature-fr']) {
-    await load(`<img src="assets/${file}.svg" style="width:2400px">`, '2400px 600px', 'Grottocenter')
-    await page.locator('img').screenshot({path:`assets/${file}.png`,omitBackground:true})
+  const logos = {}
+  for (const file of ['assets/grottocenter-horizontal', 'assets/signature-fr', 'logo-options/banner-fr']) {
+    await load(`<img src="${file}.svg" style="width:2400px">`, '2400px 600px', 'Grottocenter')
+    const img = page.locator('img')
+    const {width,height} = await img.boundingBox()
+    logos[file] = {path:file+'.png',ratio:width/height}
+    await img.screenshot({path:file+'.png',omitBackground:true})
   }
   await load(guide, '1440px 900px', 'Grottocenter and Wikicaves — First proposal', 'en')
   await pdf('direction.pdf')
@@ -78,12 +82,10 @@ try {
     await pdf(usePlan ? 'poster-survey.pdf' : 'poster-descent.pdf')
   }
   const qr = await page.locator('.qr').innerHTML()
-  await load(`<img id="logo" src="assets/grottocenter.svg" style="width:588px;height:380px">
-    <img id="wordmark" src="assets/wordmark.svg" style="width:${wordmarkRatio * 200}px;height:200px;object-fit:contain">
-    <div id="qr" style="width:640px;background:white">${qr}</div>
+  await load(`<div id="qr" style="width:640px;background:white">${qr}</div>
     <img id="plan" src="data:image/svg+xml,${encodeURIComponent(survey({slide:true}))}" style="width:1280px;height:1520px">`,
     '1920px 1080px', 'Workshop assets')
-  await makeDeck(await png('#logo'),await png('#plan'),await png('#qr'),await png('#wordmark'),wordmarkRatio)
+  await makeDeck(logos['logo-options/banner-fr'],await png('#plan'),await png('#qr'),logos['assets/grottocenter-horizontal'])
   await renderTitle()
 } finally {
   await browser.close()

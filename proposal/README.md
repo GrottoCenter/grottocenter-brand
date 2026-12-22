@@ -6,24 +6,30 @@ The shared signature leads with **Grottocenter** above **Partager, comprendre et
 
 ## Name and signature
 
-[Compare six layouts](logo-options/index.html) · [One-page PDF](logo-options/logos.pdf) · [SVG and PNG pack](logo-options/grottocenter-logos.zip)
+[Interactive gallery](logo-options/index.html) · [One-page overview](logo-options/logos.pdf) · [Size and colour guide](logo-options/usage.pdf) · [SVG and PNG pack](logo-options/grottocenter-logos.zip)
+
+**E is the primary signature.** It uses the same symbol and name as C2, with a full-width French slogan underneath. Use A when the header needs to stay shallow. Switch from E or A to C2, or from B2 to D2, when the slogan becomes difficult to read.
+
+| Layout | Typical use | Minimum screen width | Minimum print width |
+|---|---|---:|---:|
+| E · [SVG](logo-options/banner-fr.svg) or [PNG](logo-options/banner-fr.png) | Covers, opening and closing slides, video titles | 360 px | 75 mm |
+| A · [SVG](assets/signature-fr.svg) or [PNG](assets/signature-fr.png) | Poster headers | 455 px | 95 mm |
+| B2 · [SVG](logo-options/centred-fr.svg) or [PNG](logo-options/centred-fr.png) | Centred compositions with slogan | 360 px | 75 mm |
+| C2 · [SVG](assets/grottocenter-horizontal.svg) or [PNG](assets/grottocenter-horizontal.png) | Content slides, navigation and partner lists | 144 px | 32 mm |
+| D2 · [SVG](logo-options/stacked.svg) or [PNG](logo-options/stacked.png) | Narrow columns and square formats | 120 px | 27 mm |
+| F · [SVG](logo-options/avatar-transparent.svg) or [PNG](logo-options/avatar-transparent.png) | Profile pictures and circular crops | 48 px | 12 mm |
+
+These are working minimums at reading distance. The slogan is roughly 14 CSS pixels on screen or 8 pt in print. For projection or signage, check from the furthest viewing position. Use **Minimum sizes** in the gallery to check screen widths. Print page 2 of the [A4 proof](logo-options/usage.pdf) at 100% and check the 50 mm scale before assessing legibility.
+
+**Clear space.** Measure H from the top of the arch to the bottom of the blue bar. Leave at least ½ H on every side of the complete artwork, including the slogan. At minimum width, E needs 22 px or 4.6 mm on each side. Reserve 404 px or 84.2 mm overall. The widths in the table exclude this margin except for F, which includes it.
+
+**Backgrounds.** The linked files are transparent. Use full colour on white or ivory, [midnight blue](logo-options/variants/midnight/E.svg) or [black](logo-options/variants/black/E.svg) for single-colour work, and [white](logo-options/variants/white/E.svg) on uniform dark backgrounds. On uneven photographs use the [midnight panel](logo-options/variants/on-midnight/E.png), which includes the required margin. F also comes on [ivory](logo-options/avatar.svg). The gallery and kit offer these treatments for all six layouts.
+
+Use SVG for scalable artwork. The outlined letters require no installed fonts. The PNG files are 2,400 pixels wide, or 1,024 for F. Scale the entire signature together.
+
+### Construction
 
 B2 and D2 use the same centred symbol at 42% of the name width. For C2, the name measures 80% of the symbol height and its baseline aligns with the lower edge of the blue bar. These are the middle column of the [proportion study](logo-options/proportions.pdf). The [nine original trials](logo-options/proportions.zip) remain available for comparison.
-
-The preview suggests C2 or D2 below 455 CSS pixels for A and 360 for B2 and E. These are working estimates for a slogan set at roughly 14 px. Check the artwork at its actual viewing size.
-
-All six layouts have transparent SVG and PNG versions for light backgrounds. F also has an ivory square for profile pictures and circular crops. Keep a light field behind the artwork on dark or busy backgrounds.
-
-| Use | Artwork |
-|---|---|
-| Posters and opening frames | [A · Horizontal with slogan · SVG](assets/signature-fr.svg) or [PNG](assets/signature-fr.png) |
-| Opening slides and covers | [B2 · Centred with slogan · SVG](logo-options/centred-fr.svg) or [PNG](logo-options/centred-fr.png) |
-| Navigation and partner lists | [C2 · Horizontal · SVG](assets/grottocenter-horizontal.svg) or [PNG](assets/grottocenter-horizontal.png) |
-| Narrow columns and square formats | [D2 · Stacked · SVG](logo-options/stacked.svg) or [PNG](logo-options/stacked.png) |
-| Banners and event signage | [E · C2 with full-width slogan · SVG](logo-options/banner-fr.svg) or [PNG](logo-options/banner-fr.png) |
-| Interior slides | [Name alone · SVG](assets/wordmark.svg) |
-
-Use the SVG for scalable artwork. The five PNGs above are 2,400 pixels wide. All SVGs use outlines and need no installed font. Keep a light background and leave at least half the symbol’s height clear around the signature. Switch to the shorter version when the slogan is hard to read.
 
 **Horizontal spacing.** A, C2 and E leave a gap equal to one quarter of the symbol’s height between its right edge and the visible left edge of the G. In A, align the name and slogan on the left. The top of the G sits just below the top of the arch. The slogan baseline follows the lower edge of the blue bar, with room below for descenders. E uses C2 unchanged above a slogan that spans the full width of the symbol and name.
 
@@ -31,9 +37,17 @@ At the A3 layout scale, a 79 px high symbol pairs with a 60 px name and a 22 px 
 
 For live text, set **Grottocenter** in Figtree Bold (700) with −0.02 em letter spacing. Set the slogan in Noto Sans Regular. Use midnight blue for both. In the compact 18 px menu trial, Figtree at weight 650 with normal spacing kept the name close to its original width. The [interactive study](wordmark-trials.html) records the alternatives. The website is maintained separately.
 
+The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.txt) is the SIL Open Font License 1.1. The [OFL FAQ](https://openfontlicense.org/ofl-faq/) covers logos and graphics. No font credit is required on the artwork. When redistributing the font files, include their copyright notice and licence.
+
+## Credits and partners
+
 Place “Un projet de l’association Wikicaves” below the address on posters, video titles and opening and closing slides. The guide cover carries the credit above the date.
 
-The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.txt) is the SIL Open Font License 1.1. The [OFL FAQ](https://openfontlicense.org/ofl-faq/) covers logos and graphics. No font credit is required on the artwork. When redistributing the font files, include their copyright notice and licence.
+The [three proposals for review](logo-options/partner-options.pdf) use typeset names and are kept outside the logo kit.
+
+1. **Project credit** is the recommended default. Keep the existing footer. On a standalone graphic without a footer, place the Wikicaves credit beside E, outside its clear space.
+2. **Acknowledging support** adds “Avec le soutien de l’UIS et de la FSE” on a closing slide or in a report when both organisations support the activity. Confirm the supporters for each event.
+3. **Association first** leads with Wikicaves for association meetings and invitations. Use C2 to identify Grottocenter as the project being presented.
 
 ## Choices to review
 
@@ -46,7 +60,7 @@ The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.tx
 
 ## Draft rules
 
-- **Type.** Oswald Bold for short display titles recalls Wikicaves. Noto Sans Regular and Bold echo the project’s PDF exports. In PowerPoint, the Figtree name is a high-resolution transparent image with alt text. The slogan, credit and campaign copy remain editable in Arial or Arial Narrow. Check font substitution before projecting on another system.
+- **Type.** Oswald Bold for short display titles recalls Wikicaves. Noto Sans Regular and Bold echo the project’s PDF exports. In PowerPoint, each signature is a single transparent image with alt text. The slogan is part of E. The credit and campaign copy remain editable in Arial or Arial Narrow. Check font substitution before projecting on another system.
 - **Video.** The line and title enter during the first second, followed by four seconds of still reading time. The silent H.264 example is 1920 × 1080 at 25 fps. Leave space below the demonstration for captions when editing a full tutorial.
 
 ## Colour
@@ -90,4 +104,4 @@ npm run build
 
 Set `CHROME_PATH` to an existing Chromium executable to skip the browser download. Use `npm run build -- --still` to leave the MP4 untouched and skip FFmpeg. Fontsource supplies Figtree, Noto Sans and Oswald locally. Fontkit generates the letter outlines. The build uses no frontend checkout, remote artwork or image generation service.
 
-Run `node logo-options/build.mjs` from this directory after rebuilding the main artwork to refresh the gallery, layout guide and download pack. Add `--study` to regenerate the historical comparison as well.
+Run `node logo-options/build.mjs` from this directory after rebuilding the main artwork to refresh the [colour variants and sizes](logo-options/variants.mjs), [guides and credit proposals](logo-options/guides.mjs), gallery exports and download pack. Add `--study` to regenerate the historical comparison as well.

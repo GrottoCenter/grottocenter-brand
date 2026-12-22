@@ -6,6 +6,7 @@ const qr = await QRCode.toString('https://grottocenter.org/', {
   type: 'svg', errorCorrectionLevel:'Q', margin:4, color:{ dark:'#' + palette.ink }
 })
 const image = file => '<img class="art" alt="" src="assets/' + file + '">'
+const primary = `<img class="primary" src="logo-options/banner-fr.svg" lang="fr" alt="Grottocenter — ${slogan}">`
 const mark = `<div class="mark" lang="fr"><img src="assets/grottocenter.svg" alt="">
   <div><strong>Grottocenter</strong><small>${slogan}</small></div></div>`
 const attribution = `<div class="credit" lang="fr">${credit}</div>`
@@ -25,7 +26,7 @@ export function poster(plan = false) {
   </section>`
 }
 
-const frame = `<div class="frame" lang="fr">${mark}${image('descent.png')}
+const frame = `<div class="frame" lang="fr">${primary}${image('descent.png')}
   <div class="fall"></div>
   <div class="copy">
     <div class="tag"><div class="stroke"></div>Tutoriel</div>
@@ -52,7 +53,7 @@ const swatches = colours.map(([hex,role,text]) =>
 
 export const guide = `
 <section class="hero">
-  ${mark}${image('descent.png')}
+  ${primary}${image('descent.png')}
   <div class="copy"><div class="tag">Visual identity &nbsp; / &nbsp; 01</div>
   <h1>From cave<br>to paper${dot}</h1></div>
   <div class="end">${attribution}<span>First proposal · 22 December 2026</span></div>
@@ -60,11 +61,11 @@ export const guide = `
 ` + board(2, 'Identity', `
   <h2>The name and the slogan${dot}</h2>
   <div class="review">
-    <div><div class="stamp" lang="fr">${mark}</div>
-      <div class="spec"><h3>Lead with the project</h3>
-      <p class="detail">Set the name in Figtree Bold and the slogan in Noto Sans Regular. Leave a quarter of the symbol’s height between symbol and text. Align the G with the arch and the slogan baseline with the blue bar’s lower edge.</p></div>
+    <div><div class="stamp" lang="fr">${primary}</div>
+      <div class="spec"><h3>E &nbsp; Primary signature</h3>
+      <p class="detail">Use E on covers and title frames. Allow 360 px or 75 mm in width. Leave half the symbol’s height clear on every side. Use the white version on dark backgrounds.</p></div>
       <div class="spec"><h3>When space runs out</h3>
-      <p class="detail">Use the name alone on content slides. Credit Wikicaves separately below the web address on posters and title frames. Keep the credit on the first and last slides.</p>${attribution}</div>
+      <p class="detail">Use C2 on content slides and A on shallow poster headers. Keep the Wikicaves credit separate, below the address on opening and closing slides.</p>${attribution}</div>
     </div>
     <div>
       <div class="swatches">${swatches}</div>
@@ -89,7 +90,7 @@ export const guide = `
   <div style="display:grid;grid-template-columns:808px 1fr;gap:40px;margin-top:45px">
     <div>
       <div class="shot" style="width:800px;height:450px"><div style="transform:scale(.5);transform-origin:top left" class="frame">
-        ${mark}${image('descent.png')}<div class="copy" lang="fr"><div class="tag"><div class="stroke"></div>Atelier</div>
+        ${primary}${image('descent.png')}<div class="copy" lang="fr"><div class="tag"><div class="stroke"></div>Atelier</div>
         <h1>Partagez<br>vos topos${dot}</h1></div>${address}
       </div></div>
       <p style="margin-top:16px;font-size:18px">Cover concept in Oswald. The PowerPoint file uses editable Office text.</p>

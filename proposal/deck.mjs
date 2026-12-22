@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import JSZip from 'jszip'
 import pptxgen from 'pptxgenjs'
 import { palette } from './palette.mjs'
-import { slogan, credit, signature as proportions } from './identity.mjs'
+import { slogan, credit } from './identity.mjs'
 
 // PptxGenJS hardcodes Office's link colours independently of the slide text.
 async function writeDeck(pptx) {
@@ -18,14 +18,14 @@ async function writeDeck(pptx) {
   await writeFile('workshop.pptx',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
 }
 
-export async function makeDeck(logo, plan, qr, wordmark, wordmarkRatio) {
+export async function makeDeck(primary, plan, qr, compact) {
   const pptx = new pptxgen()
   pptx.layout = 'LAYOUT_WIDE'
   pptx.author = 'Grottocenter — design proposal'
   pptx.title = 'Partagez vos topos'
   pptx.subject = 'Atelier de spéléologie participative'
   pptx.theme = {headFontFace:'Arial Narrow', bodyFontFace:'Arial', lang:'fr-FR'}
-  const { ink, paper, orange, blue, brown, midnight } = palette
+  const { ink, paper, orange, blue, brown } = palette
   const slide = () => {
     const s = pptx.addSlide()
     s.background = { color: paper }
@@ -38,16 +38,9 @@ export async function makeDeck(logo, plan, qr, wordmark, wordmarkRatio) {
   function rule(s, x, y, w, h=.05) {
     s.addShape(pptx.ShapeType.rect, {x,y,w,h,fill:{color:orange},line:{transparency:100}})
   }
-  function name(s,x,y,h) {
-    s.addImage({data:wordmark,x,y,w:h*wordmarkRatio,h,altText:'Grottocenter'})
-  }
   function signature(s) {
-    const h = .62
-    const w = h * proportions.aspect
-    const x = .72 + w + h * proportions.gap
-    s.addImage({data:logo,x:.72,y:.68,w,h,altText:'Symbole de Grottocenter'})
-    name(s,x,.68 + h * proportions.nameTop,h * proportions.nameSize * .724)
-    text(s,slogan,x,1.09,5.28,.27,13,{color:midnight})
+    const w = 5.54
+    s.addImage({path:primary.path,x:.72,y:.68,w,h:w/primary.ratio,altText:'Grottocenter — '+slogan})
   }
   function heading(s, lines, y, size=58, width=6.1) {
     lines.forEach((line,i)=>text(s,line,.7,y-.05+i*.97,width,.98,size,
@@ -66,7 +59,7 @@ export async function makeDeck(logo, plan, qr, wordmark, wordmarkRatio) {
 
   const content=slide()
   content.addImage({data:plan,x:7.9,y:.54,w:5.12,h:6.08,altText:'Extrait de plan fictif. Les triangles rouges indiquent les stations principales.'})
-  name(content,.76,.59,.22)
+  content.addImage({path:compact.path,x:.76,y:.54,w:2.55,h:2.55/compact.ratio,altText:'Grottocenter'})
   heading(content,['AVANT DE PUBLIER'],1.32,45,7.15)
   const rows=[
     'À quelle cavité ce plan se rapporte-t-il ?',
