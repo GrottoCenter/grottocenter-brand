@@ -1,25 +1,33 @@
-# Grottocenter brand guide v1
+﻿# Grottocenter · Charte graphique / Brand guide v1
 
-[Open the guide](grottocenter-brand-guide-v1.pdf) · [Four-page preview](preview.png) · [Roadmap](../../ROADMAP.md)
+| Édition / Edition | PDF · 16 pages | Aperçu / Preview | ZIP |
+|---|---|---|---|
+| Français | [Charte graphique](grottocenter-v1-fr.pdf) | [Quatre pages](preview-fr.png) | [Dossier de relecture](grottocenter-review-fr.zip) |
+| English | [Brand guide](grottocenter-v1-en.pdf) | [Four pages](preview-en.png) | [Review package](grottocenter-review-en.zip) |
 
-**22 December 2026 · For Wikicaves review.** The 16-page PDF uses A4 landscape pages. The guide is in English and the campaign examples are in French. Use the contents on page 2 and the return links in the footer.
+**22 décembre 2026 · Relecture Wikicaves.** Chaque dossier réunit la charte A4 paysage, les affiches A3, les diapos d’atelier en PDF, le PowerPoint modifiable, les planches de présentation, les épreuves du logo et des partenariats, le générique et son image fixe. Les crédits et notices accompagnent les fichiers. Utilisez le sommaire de la page 2 et les liens de retour en pied de page.
 
-| Pages | What to check | Source material |
-|---|---|---|
-| 3–6 | Select a signature, allow clear space and place the association credit. | [Logo kit](../logo-options/grottocenter-logos.zip), [size proof](../logo-options/usage.pdf), [partner layouts](../logo-options/partner-options.pdf) |
-| 7–8 | Choose colours and type for the medium. | [Palette](../palette.mjs), [type and colour notes](../README.md#colour) |
-| 9–11 | Follow the orange rope to the contribution badge. Compare the public poster and the workshop slide. | [A3 descent](../poster-descent.pdf), [A3 survey](../poster-survey.pdf), [grids](../visual-language/proof.pdf#page=2) |
-| 12–14 | Check the survey key, match the sheet to the developed section and review the illustration and motion rules. | [Workshop](../visual-language/workshop.pdf), [illustration record](../assets/illustration.md), [title sequence](../opening.mp4) |
-| 15–16 | Confirm the licence for each asset and keep credits with the export. | [Rights register](../../RIGHTS.md), [emblem credits](../logo-options/CREDITS.txt), [icon notices](../visual-language/icon-notices.txt) |
+**22 December 2026 · Wikicaves review.** Each package contains the A4 landscape guide, two A3 posters, the workshop PDF, an editable PowerPoint, the visual language proof, logo and partner proofs, the tutorial opening and its still frame. Credits and original notices accompany the files. Use the contents on page 2 and the return links in the footer.
+
+## Terminologie / Terminology
+
+| Français | English |
+|---|---|
+| Vue en plan | Plan view |
+| Vue en coupe | Profile view |
+| Coupe développée | Extended profile |
+| Coupe projetée | Projected profile |
 
 ## Review
 
-The PDF contains reduced examples. For physical checks, use the two original A3 posters, print page 2 of the size proof at 100% and project the workshop PDF at presentation size. Record any legibility or spacing changes with the corresponding page number. Wikicaves approval and the [release checks](../../ROADMAP.md#before-release) remain open.
+The [previous mixed-language draft](archive/grottocenter-brand-guide-v1.pdf) is archived for comparison. Use the language-specific files above for review.
+
+Pages 3–6 cover signatures and partner credits. Pages 7–8 cover colour and type. Pages 9–11 show the invitation to contribute. Pages 12–14 cover technical drawings, imagery and motion. Pages 15–16 cover reuse and credits.
+
+For physical checks, use the original A3 posters in the chosen package, print page 2 of `logo-options/usage.pdf` at 100% and project `visual-language/workshop.pdf` at presentation size. Record any changes with the corresponding page number. Wikicaves approval and the [release checks](../../ROADMAP.md#before-release) remain open.
 
 ## Rebuild
 
-With the [proposal dependencies and browser](../README.md#editing-and-rebuilding) installed, run `npm run guide` from `proposal/`. The guide uses the checked-in assets and runs locally without FFmpeg. Use `CHROME_PATH` to select an installed Chromium browser. Arial and Arial Narrow are used for the Office example. Check those fonts when building on a different system.
+From `proposal/`, follow the [browser and dependency setup](../README.md#editing-and-rebuilding). Use `npm run guide` to build both PDFs and previews. Run `npm run review` to regenerate the two complete packages, including both guides, with an H.264-capable browser and FFmpeg with libx264 on the system path. Use `CHROME_PATH` to select an installed browser. Check the Office font examples on systems without Arial and Arial Narrow.
 
-[Page content](pages.mjs) imports the [logo measurements](../logo-options/variants.mjs), [posters](../layout.mjs) and [workshop slides](../visual-language/lessons.mjs). If you change the artwork, rebuild the affected source assets first. [Guide styles](guide.css) load after the shared proposal and workshop styles.
-
-The [generator](build.mjs) checks images, type, internal targets and page boundaries before replacing the PDF and preview. It leaves the step 6 exports untouched.
+[Review builds](review.mjs) isolate each language and regenerate the outlined signatures using the [site slogan](https://github.com/GrottoCenter/grottocenter-front/blob/18806c25136cab9a9f1ab06211ebd4f0f4b0e03b/packages/web-app/index.html). They leave the source studies and original logo kit intact. The [shared terms](../language.mjs), [guide pages](pages.mjs), [posters](../layout.mjs), [workshop slides](../visual-language/lessons.mjs) and [PowerPoint](../deck.mjs) supply the two editions. Both use the same [styles](guide.css) and [logo measurements](../logo-options/variants.mjs).
