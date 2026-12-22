@@ -17,7 +17,7 @@ On the [public poster](../poster-descent.pdf), the rope continues beyond the ill
 
 - **Invite a contribution.** Keep the question and action in dark type so the message survives in greyscale. Pair the “+” with a specific addition, such as a new document. Use the site's link badge when demonstrating how to associate an existing document.
 - **Keep the action clear.** Use a single continuous line in `#F57C00` where it leads naturally to the action. Leave the text, logo clear space and QR code clear. Keep addresses blue and underlined. Omit the line if it competes with the content.
-- **Teach a technique.** On a plan or section, let the legend define the marks. Keep the dashed traverse, fine splays and continuous rigging rope inside their drawings. Never extend a survey leg to an icon or add a promotional line to a real survey.
+- **Teach a technique.** In a plan view or profile view, let the legend define the marks. Keep the dashed traverse, fine splays and continuous rigging rope inside their drawings. Never extend a survey leg to an icon or add a promotional line to a real survey.
 
 The [footer detail](contribution-detail.png), [design comparison](contribution-study.png) and [approved study](contribution-a3.pdf) record the choice. Use the generated A3 descent poster for future work.
 
@@ -44,13 +44,13 @@ Start with the task. The poster asks people to share a survey. The workshop slid
 
 | Mark | Meaning in this example |
 |---|---|
-| Open red triangle and number | Main survey station. The [2026 UIS list, page 1](https://www.carto.net/neumann/caving/cave-symbols/uis_signatures_french.pdf#page=1) shows open red triangles in both plan and section. |
+| Open red triangle and number | Main survey station. The [2026 UIS list, page 1](https://www.carto.net/neumann/caving/cave-symbols/uis_signatures_french.pdf#page=1) shows open red triangles in both plan and profile views. |
 | Heavy orange dashes | Survey leg between two stations. |
 | Fine orange line | Laser splay from one station to the first wall in that direction. Its endpoint is a wall detail. |
 
 The [French federation’s survey guide, pp. 12–14](https://crei.ffspeleo.fr/Telechargement/CREI_essentiel_topo.pdf#page=12) covers supplementary measurements and the distinction between survey legs and detail shots. The [TopoDroid manual](https://raw.githubusercontent.com/marcocorvi/topodroid/master/manual.pdf#page=16) distinguishes legs from splays. The orange treatments and numbering are choices for this example. Preserve the original symbols, legend, scale and licence when reproducing a real survey.
 
-**Reading a rigging sheet.** On [slide 2](workshop.pdf#page=2), follow the continuous orange rope through P12, P8 and P15 in the [developed section](section.svg). The [sheet and section](rigging.png) use the notation in the [Scialet Robin rigging sheet](https://syndicat-speleo-canyon.org/images/docs/publications/Memoires_BE/Copie%20de%20Memoire%20BEEES%201-Thomas%20Dobelmann-2008.pdf#page=35).
+**Reading a rigging sheet.** On [slide 2](workshop.pdf#page=2), follow the continuous orange rope through P12, P8 and P15 in the [extended profile](section.svg). The [sheet and profile](rigging.png) use the notation in the [Scialet Robin rigging sheet](https://syndicat-speleo-canyon.org/images/docs/publications/Memoires_BE/Copie%20de%20Memoire%20BEEES%201-Thomas%20Dobelmann-2008.pdf#page=35).
 
 - `C75` introduces a single 75 m rope. `CP` on the next two rows means the preceding rope continues.
 - Each `2S` corresponds to a pair of spits drawn as two rings. The right arrow marks a traverse handline. The down arrow gives the descent in metres.
@@ -71,8 +71,8 @@ The [opening](../opening.mp4) is silent, 1920 × 1080 at 25 fps. The line extend
 ## Review and rebuild
 
 1. Compare pages 1 and 2. Check that the invitation and address read first on paper. In the projected [workshop PDF](workshop.pdf), check the three questions and station triangles from the furthest seat.
-2. Verify that thin splays remain distinct from the dashed traverse. Check the rigging sheet against the section and try the checklist in greyscale.
-3. After the [proposal setup](../README.md#editing-and-rebuilding), run `node visual-language/build.mjs` from `proposal/`. Use an H.264-capable browser via `CHROME_PATH` to sample frames from the existing local MP4. This refreshes the section SVG, both PDFs and both PNG previews. The four site icons are local inputs. A frontend checkout is unnecessary.
+2. Verify that thin splays remain distinct from the dashed traverse. Check the rigging sheet against the profile and try the checklist in greyscale.
+3. After the [proposal setup](../README.md#editing-and-rebuilding), run `node visual-language/build.mjs` from `proposal/`. Use an H.264-capable browser via `CHROME_PATH` to sample frames from the existing local MP4. This refreshes the profile SVG, both PDFs and both PNG previews. The four site icons are local inputs. A frontend checkout is unnecessary.
 
 ## Credits
 

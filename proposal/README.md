@@ -1,6 +1,6 @@
 # From cave to paper
 
-[Brand guide v1](brand-guide/grottocenter-brand-guide-v1.pdf) · [Guide sources and rebuild instructions](brand-guide/README.md) · For Wikicaves review
+[Charte v1 en français](brand-guide/grottocenter-v1-fr.pdf) · [Brand guide v1 in English](brand-guide/grottocenter-v1-en.pdf) · [Guide sources and rebuild instructions](brand-guide/README.md) · For Wikicaves review
 
 [Five-page visual proposal](direction.pdf) · 22 December 2026 · Draft for review
 
@@ -86,7 +86,7 @@ Blue has a contrast ratio of 5.87:1 on paper and 6.32:1 on white. Keep it on lig
 
 The [fictional plan](assets/survey.svg) uses red outline triangles for main survey stations, following the [UIS symbol list, page 1](https://www.carto.net/neumann/caving/cave-symbols/uis_signatures_french.pdf#page=1). The shade `#9A140C` is a local choice. White clearance separates the symbols from the dashed traverse. It uses deep orange `#E65100` for 3.79:1 contrast on white. Fine orange lines show laser shots from the numbered stations to the walls. The north arrow uses dark ink.
 
-The [workshop PDF](visual-language/workshop.pdf) shows a closer crop with a legend, followed by a separate fictional rigging sheet and developed section. Keep the original legend and colours when presenting an actual cave survey.
+The [workshop PDF](visual-language/workshop.pdf) shows a closer crop with a legend, followed by a separate fictional rigging sheet and extended profile. Keep the original legend and colours when presenting an actual cave survey.
 
 ## Artwork and review limits
 

@@ -1,12 +1,17 @@
 # Grottocenter visual identity
 
-This repository holds communication materials for Grottocenter and the Wikicaves association. It builds independently of the web application. Documentation is in English and the sample campaign is in French.
+This repository holds communication materials for Grottocenter and the Wikicaves association. It builds independently of the web application. Review materials are available in French and English. Each edition uses the same language for instructions and examples.
 
 See the [roadmap to the first release](ROADMAP.md) for completed work, open decisions and template priorities.
 
 ## Brand guide v1 · Step 7
 
-[Open the 16-page brand guide](proposal/brand-guide/grottocenter-brand-guide-v1.pdf) · [Preview four pages](proposal/brand-guide/preview.png) · [Review and rebuild](proposal/brand-guide/README.md)
+| Edition | Guide | Preview | Review files |
+|---|---|---|---|
+| Français | [Charte v1](proposal/brand-guide/grottocenter-v1-fr.pdf) | [Aperçu](proposal/brand-guide/preview-fr.png) | [Dossier de relecture](proposal/brand-guide/grottocenter-review-fr.zip) |
+| English | [Brand guide v1](proposal/brand-guide/grottocenter-v1-en.pdf) | [Preview](proposal/brand-guide/preview-en.png) | [Review package](proposal/brand-guide/grottocenter-review-en.zip) |
+
+[Contents and rebuild instructions](proposal/brand-guide/README.md)
 
 The A4 landscape guide is ready for Wikicaves review. Use the contents on page 2 to find a logo, prepare a poster or slide, read the example drawings or check credits before sharing.
 
@@ -16,7 +21,7 @@ The [orange thread of contribution](proposal/visual-language/README.md#the-orang
 
 [Compare the A3 poster and 16:9 slide](proposal/visual-language/comparison.png) · [Four-page proof with grids](proposal/visual-language/proof.pdf) · [Project the three workshop slides](proposal/visual-language/workshop.pdf)
 
-The [working rules and SVG files](proposal/visual-language/README.md) cover layout, type, site icons, a survey with laser shots, a rigging sheet with a developed section, images and motion.
+The [working rules and SVG files](proposal/visual-language/README.md) cover layout, type, site icons, a survey with laser shots, a rigging sheet with an extended profile, images and motion.
 
 ## Licences and image policy
 
