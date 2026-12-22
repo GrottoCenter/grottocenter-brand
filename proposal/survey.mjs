@@ -1,3 +1,4 @@
+import { t } from './language.mjs'
 import { palette, surveyColours } from './palette.mjs'
 
 // Fictional local plan. Each row gives the station, label offset and splay
@@ -103,7 +104,7 @@ export default function survey({slide=false}={}) {
   const labels = stations.map(([x,y,dx,dy],i)=>
     `<text x="${x+dx}" y="${y+dy}">1.${i}</text>`).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760" viewBox="${box}">
-    <title>Plan fictif · stations, cheminement et visées d’habillage au télémètre</title>
+    <title>${t('Plan fictif · stations, cheminement et visées d’habillage au télémètre','Fictional plan view with stations, survey legs and laser splays')}</title>
     <metadata>Topographie fictive · Grottocenter contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · https://github.com/GrottoCenter/grottocenter-brand</metadata>
     <defs>
       <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">

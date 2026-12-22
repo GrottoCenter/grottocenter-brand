@@ -1,3 +1,4 @@
+﻿import {lang, t, campaign, uses} from '../language.mjs'
 import {credit} from '../identity.mjs'
 import {palette} from '../palette.mjs'
 
@@ -62,62 +63,62 @@ const header = text => `<header><span>Grottocenter &nbsp; / &nbsp; Wikicaves</sp
 function usage(logos) {
   const gap = 500 * logos.find(l=>l.id==='E').clear
   const examples = logos.map(l=>`<article>
-    <div class="row"><h2>${l.id} &nbsp; ${l.use}</h2><span>${l.px} px &nbsp; / &nbsp; ${l.mm} mm</span></div>
+    <div class="row"><h2>${l.id} &nbsp; ${uses[l.id]}</h2><span>${l.px} px &nbsp; / &nbsp; ${l.mm} mm</span></div>
     <div class="specimen"><img src="${l.file}.svg" style="width:${l.mm}mm" alt="Grottocenter"></div>
   </article>`).join('')
-  return `<main>${header('Logo guide &nbsp; · &nbsp; 01 / 02')}
-    <h1>Primary signature &nbsp; / &nbsp; E</h1>
-    <p>Use E on covers, opening and closing slides, and video titles. Keep the slogan across the full width of the logo.</p>
+  return `<main>${header(t('Guide du logo','Logo guide')+' &nbsp; · &nbsp; 01 / 02')}
+    <h1>${t(`Signature principale &nbsp; / &nbsp; E`, `Primary signature &nbsp; / &nbsp; E`)}</h1>
+    <p>${t(`Utilisez E en couverture, en ouverture et en fin de présentation ainsi que dans les génériques. Gardez le slogan sur toute la largeur.`, `Use E on covers, opening and closing slides, and video titles. Keep the slogan across the full width of the logo.`)}</p>
     <div class="row">
       <div class="diagram"><div class="boundary" style="padding:${gap}px">
         <img src="banner-fr.svg" width="500" alt="Grottocenter">
         <span class="measure x" style="height:${gap}px;width:48px">½ H</span>
         <span class="measure y" style="width:${gap}px;height:40px">½ H</span>
       </div></div>
-      <div class="copy"><h2>Clear space</h2>
-        <p>H is the height of the tricolour symbol, from the top of the arch to the bottom of the blue bar. Leave at least ½ H on all four sides of the complete artwork, including the slogan.</p>
-        <p style="margin-top:10px">At 360 px wide, E needs 22 px on each side. At 75 mm, allow 4.6 mm. Keep text, page edges, photographs and partner marks outside the dashed line.</p>
+      <div class="copy"><h2>${t(`Zone de protection`, `Clear space`)}</h2>
+        <p>${t(`H est la hauteur du symbole tricolore, du sommet de l’arche au bas de la barre bleue. Laissez au moins ½ H tout autour du bloc, slogan compris.`, `H is the height of the tricolour symbol, from the top of the arch to the bottom of the blue bar. Leave at least ½ H on all four sides of the complete artwork, including the slogan.`)}</p>
+        <p style="margin-top:10px">${t(`Pour E, réservez 22 px de chaque côté à 360 px de large, ou 4,6 mm à 75 mm. Gardez textes, photos, logos partenaires et bords de page hors du cadre pointillé.`, `At 360 px wide, E needs 22 px on each side. At 75 mm, allow 4.6 mm. Keep text, page edges, photographs and partner marks outside the dashed line.`)}</p>
       </div>
     </div>
     <div class="modes">
       <article><div style="background:#edf1f0"><img src="variants/midnight/E.svg" alt="Grottocenter"></div>
-        <h2>Midnight blue</h2><p>Use #${palette.midnight} on light backgrounds for a restrained one-colour treatment.</p></article>
+        <h2>${t(`Bleu nuit`, `Midnight blue`)}</h2><p>${t(`Sur fond clair, choisissez le bleu nuit pour une impression monochrome.`, `Use #${palette.midnight} on light backgrounds for a restrained one-colour treatment.`)}</p></article>
       <article><div style="outline:1px solid #d5dadb;outline-offset:-1px"><img src="variants/black/E.svg" alt="Grottocenter"></div>
-        <h2>Black</h2><p>Use solid black for single-ink printing and photocopies. Check fine details on a physical proof.</p></article>
+        <h2>${t(`Noir`, `Black`)}</h2><p>${t(`Utilisez le noir pour la photocopie. Vérifiez les détails sur une épreuve papier.`, `Use solid black for single-ink printing and photocopies. Check fine details on a physical proof.`)}</p></article>
       <article><div style="background:#${palette.midnight}"><img src="variants/white/E.svg" alt="Grottocenter"></div>
-        <h2>White on dark</h2><p>Use transparent white on a uniform dark field. On a busy image, use the supplied midnight panel.</p></article>
+        <h2>${t(`Blanc sur fond sombre`, `White on dark`)}</h2><p>${t(`Sur fond sombre uni, utilisez la version blanche. Sur une image chargée, utilisez le cartouche bleu nuit.`, `Use transparent white on a uniform dark field. On a busy image, use the supplied midnight panel.`)}</p></article>
     </div>
-    <footer>All layouts use the same clearance rule. The midnight panels and the square avatar already include this space.</footer>
+    <footer>${t(`La même marge s’applique à tous les formats. Elle est incluse dans les cartouches bleu nuit et l’avatar carré.`, `All layouts use the same clearance rule. The midnight panels and the square avatar already include this space.`)}</footer>
   </main>
-  <main>${header('Logo guide &nbsp; · &nbsp; 02 / 02')}
-    <h1>Minimum widths &nbsp; / &nbsp; A4 print proof</h1>
-    <p>Screen sizes use CSS pixels. Print sizes apply at reading distance. Allow more room for signs and projections.</p>
+  <main>${header(t('Guide du logo','Logo guide')+' &nbsp; · &nbsp; 02 / 02')}
+    <h1>${t(`Largeurs minimales &nbsp; / &nbsp; Épreuve A4`, `Minimum widths &nbsp; / &nbsp; A4 print proof`)}</h1>
+    <p>${t(`Les valeurs en pixels CSS s’appliquent à l’écran, celles en mm à la lecture sur papier. Agrandissez le logo pour la projection.`, `Screen sizes use CSS pixels. Print sizes apply at reading distance. Allow more room for signs and projections.`)}</p>
     <div class="proof">${examples}</div>
-    <footer><p>Print at 100% on A4 landscape. Check the ruler before judging the samples. Widths exclude clear space except for F. Switch to C2 or D2 if the slogan is hard to read.</p><div class="ruler">50 mm</div></footer>
+    <footer><p>${t(`Imprimez à 100 % en A4 paysage. Vérifiez la règle. Sauf pour F, ajoutez les marges aux largeurs indiquées. Si le slogan devient illisible, passez à C2 ou D2.`, `Print at 100% on A4 landscape. Check the ruler before judging the samples. Widths exclude clear space except for F. Switch to C2 or D2 if the slogan is hard to read.`)}</p><div class="ruler">50 mm</div></footer>
   </main>`
 }
 
-const partners = `<main class="options">${header('Credits and partners')}
-  <h1>Who is speaking?</h1>
-  <p>Keep the project signature intact. Place the association and any supporting organisations outside its clear space.</p>
-  <div class="row"><div class="sample standard" lang="fr"><img src="banner-fr.svg" alt="Grottocenter">
-    <aside>Un projet de<br>l’association<b>Wikicaves</b></aside></div>
-    <div class="copy"><h2>01 &nbsp; Project credit</h2><p>Use the Wikicaves credit in the footer by default. On a standalone graphic without a footer, place it beside E, outside the clear space.</p></div></div>
-  <div class="row"><div class="sample support" lang="fr"><img src="variants/white/E.svg" alt="Grottocenter">
-    <aside><span>${credit}</span><span>Avec le soutien de l’UIS et de la FSE</span></aside></div>
-    <div class="copy"><h2>02 &nbsp; Acknowledging support</h2><p>For a closing slide or project report. Use this credit when both organisations support the activity. For an event, list only its actual supporters.</p></div></div>
-  <div class="row"><div class="sample host" lang="fr"><div><b>Association Wikicaves</b><br>Assemblée générale</div>
-    <aside>Projet présenté<img src="../assets/grottocenter-horizontal.svg" alt="Grottocenter"></aside></div>
-    <div class="copy"><h2>03 &nbsp; Association first</h2><p>For a Wikicaves invitation or meeting. Lead with the association’s name. Use C2 once, as the project being presented.</p></div></div>
-  <footer>These layouts use names in plain text. Check permission and spacing rules before using partner logos. The <a href="https://grottocenter.org/">Grottocenter homepage</a> and the <a href="https://www.uisic.uis-speleo.org/wikicaves/index.html">UIS–WikiCaves sub-commission</a> describe the project relationships.</footer>
+const partners = `<main class="options">${header(t('Crédits et partenaires','Credits and partners'))}
+  <h1>${t(`Qui prend la parole ?`, `Who is speaking?`)}</h1>
+  <p>${t(`Conservez la signature intacte. Placez les mentions de l’association et des soutiens hors de la zone de protection.`, `Keep the project signature intact. Place the association and any supporting organisations outside its clear space.`)}</p>
+  <div class="row"><div class="sample standard" lang="${lang}"><img src="banner-fr.svg" alt="Grottocenter">
+    <aside>${t("Un projet de<br>l’association","A project of")}<b>Wikicaves</b></aside></div>
+    <div class="copy"><h2>${t(`01 &nbsp; Crédit du projet`, `01 &nbsp; Project credit`)}</h2><p>${t(`Indiquez Wikicaves en pied de page. Si le visuel en est dépourvu, ajoutez le crédit à côté de E, hors de la zone de protection.`, `Use the Wikicaves credit in the footer by default. On a standalone graphic without a footer, place it beside E, outside the clear space.`)}</p></div></div>
+  <div class="row"><div class="sample support" lang="${lang}"><img src="variants/white/E.svg" alt="Grottocenter">
+    <aside><span>${credit}</span><span>${campaign.support}</span></aside></div>
+    <div class="copy"><h2>${t(`02 &nbsp; Soutiens confirmés`, `02 &nbsp; Acknowledging support`)}</h2><p>${t(`En fin de présentation ou dans un rapport, utilisez cette formule si les deux organismes soutiennent le projet. Ne citez que les soutiens confirmés.`, `For a closing slide or project report. Use this credit when both organisations support the activity. For an event, list only its actual supporters.`)}</p></div></div>
+  <div class="row"><div class="sample host" lang="${lang}"><div><b>${t("Association Wikicaves","Wikicaves Association")}</b><br>${t("Assemblée générale","General meeting")}</div>
+    <aside>${t("Projet présenté","Featured project")}<img src="../assets/grottocenter-horizontal.svg" alt="Grottocenter"></aside></div>
+    <div class="copy"><h2>${t(`03 &nbsp; Wikicaves en premier`, `03 &nbsp; Association first`)}</h2><p>${t(`Pour une invitation ou une réunion, mettez Wikicaves en tête. Identifiez le projet présenté avec une seule signature C2.`, `For a Wikicaves invitation or meeting. Lead with the association’s name. Use C2 once, as the project being presented.`)}</p></div></div>
+  <footer>${t('Vérifiez les autorisations avant d’ajouter des logos. Voir la','Check permission before adding logos. See the')} <a href="https://grottocenter.org/">${t('page d’accueil de Grottocenter','Grottocenter homepage')}</a> ${t('et la','and the')} <a href="https://www.uisic.uis-speleo.org/wikicaves/index.html">${t('sous-commission UIS–WikiCaves','UIS–WikiCaves sub-commission')}</a>.</footer>
 </main>`
 
 export async function makeGuides(page,logos) {
   for (const [file,title,content] of [
-    ['usage','Grottocenter · Logo use and minimum sizes',usage(logos)],
-    ['partner-options','Grottocenter · Credits and partners',partners]
+    ['usage',t('Grottocenter · Logo et tailles minimales','Grottocenter · Logo use and minimum sizes'),usage(logos)],
+    ['partner-options',t('Grottocenter · Crédits et partenaires','Grottocenter · Credits and partners'),partners]
   ]) {
-    await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+    await page.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
       <base href="${new URL('./',import.meta.url).href}"><title>${title}</title><style>${css}</style></head>
       <body>${content}</body></html>`)
     await page.evaluate(async()=>{

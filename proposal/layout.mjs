@@ -1,3 +1,4 @@
+import { lang, t, campaign } from './language.mjs'
 import QRCode from 'qrcode'
 import { palette } from './palette.mjs'
 import { slogan, credit } from './identity.mjs'
@@ -6,10 +7,10 @@ const qr = await QRCode.toString('https://grottocenter.org/', {
   type: 'svg', errorCorrectionLevel:'Q', margin:4, color:{ dark:'#' + palette.ink }
 })
 const image = file => '<img class="art" alt="" src="assets/' + file + '">'
-const primary = `<img class="primary" src="logo-options/banner-fr.svg" lang="fr" alt="Grottocenter — ${slogan}">`
-const mark = `<div class="mark" lang="fr"><img src="assets/grottocenter.svg" alt="">
+const primary = `<img class="primary" src="logo-options/banner-fr.svg" lang="${lang}" alt="Grottocenter — ${slogan}">`
+const mark = `<div class="mark" lang="${lang}"><img src="assets/grottocenter.svg" alt="">
   <div><strong>Grottocenter</strong><small>${slogan}</small></div></div>`
-const attribution = `<div class="credit" lang="fr">${credit}</div>`
+const attribution = `<div class="credit" lang="${lang}">${credit}</div>`
 const address = `<div class="address">grottocenter.org${attribution}</div>`
 const dot = '<span class="spot">.</span>'
 
@@ -27,24 +28,24 @@ const addDocument = `<div class="document" aria-hidden="true">
 </div>`
 
 export function poster(plan = false) {
-  return `<section class="poster${plan ? '' : ' contribution'}" lang="fr">
+  return `<section class="poster${plan ? '' : ' contribution'}" lang="${lang}">
     <header class="row">${mark}</header>
-    <h1>Partagez vos topos${dot}</h1>
+    <h1>${campaign.title}${dot}</h1>
     ${plan ? '<img class="art plan" src="assets/survey.svg" alt="">' : image('descent-v2.png') + thread}
     <footer class="row">
       ${plan ? '' : addDocument}
-      <div><p>Vous avez topographié une grotte&#8239;?<br><b>Partagez votre travail</b> dans la fiche cavité.</p>
+      <div><p>${campaign.question}<br><b>${campaign.action}</b> ${campaign.where}</p>
       <a href="https://grottocenter.org/">grottocenter.org</a>${attribution}</div>
       <div class="qr">${qr}</div>
     </footer>
   </section>`
 }
 
-const frame = `<div class="frame" lang="fr">${primary}${image('descent-v2.png')}
+const frame = `<div class="frame" lang="${lang}">${primary}${image('descent-v2.png')}
   <div class="fall"></div>
   <div class="copy">
-    <div class="tag"><div class="stroke"></div>Tutoriel</div>
-    <h1>Partager une<br>topographie${dot}</h1>
+    <div class="tag"><div class="stroke"></div>${t("Tutoriel", "Tutorial")}</div>
+    <h1>${t("Partager une<br>topographie", "Sharing a<br>cave survey")}${dot}</h1>
   </div>
   ${address}
 </div>`
@@ -75,7 +76,7 @@ export const guide = `
 ` + board(2, 'Identity', `
   <h2>The name and the slogan${dot}</h2>
   <div class="review">
-    <div><div class="stamp" lang="fr">${primary}</div>
+    <div><div class="stamp" lang="${lang}">${primary}</div>
       <div class="spec"><h3>E &nbsp; Primary signature</h3>
       <p class="detail">Use E on covers and title frames. Allow 360 px or 75 mm in width. Leave half the symbol’s height clear on every side. Use the white version on dark backgrounds.</p></div>
       <div class="spec"><h3>When space runs out</h3>
@@ -104,7 +105,7 @@ export const guide = `
   <div style="display:grid;grid-template-columns:808px 1fr;gap:40px;margin-top:45px">
     <div>
       <div class="shot" style="width:800px;height:450px"><div style="transform:scale(.5);transform-origin:top left" class="frame">
-        ${primary}${image('descent-v2.png')}<div class="copy" lang="fr"><div class="tag"><div class="stroke"></div>Atelier</div>
+        ${primary}${image('descent-v2.png')}<div class="copy" lang="${lang}"><div class="tag"><div class="stroke"></div>Atelier</div>
         <h1>Partagez<br>vos topos${dot}</h1></div>${address}
       </div></div>
       <p style="margin-top:16px;font-size:18px">Cover concept in Oswald. The PowerPoint file uses editable Office text.</p>

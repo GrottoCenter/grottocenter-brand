@@ -1,3 +1,4 @@
+import { lang, campaign } from './language.mjs'
 import { writeFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -15,8 +16,8 @@ const browser = await chromium.launch({executablePath:process.env.CHROME_PATH})
 const page = await browser.newPage({viewport:{width:1920,height:1080}})
 const base = pathToFileURL(process.cwd() + '/').href
 
-async function load(body, size, title, lang='fr') {
-  await page.setContent(`<!doctype html><html lang="${lang}"><head>
+async function load(body, size, title, language=lang) {
+  await page.setContent(`<!doctype html><html lang="${language}"><head>
     <meta charset="utf-8"><base href="${base}"><title>${title}</title>
     <link rel="stylesheet" href="layout.css">
     <style>:root{${colourVariables}${signatureVariables}} @page{size:${size};margin:0}</style></head><body>${body}</body></html>`)
@@ -39,7 +40,7 @@ async function png(selector) {
   return 'data:image/png;base64,' + data.toString('base64')
 }
 async function renderTitle() {
-  await load(video, '1920px 1080px', 'Partager une topographie')
+  await load(video, '1920px 1080px', campaign.tutorial)
   await page.screenshot({path:'title.png'})
   if (process.argv.includes('--still')) return
   const ffmpeg = spawn('ffmpeg', ['-loglevel','error','-y','-f','image2pipe',
@@ -75,10 +76,12 @@ try {
     logos[file] = {path:file+'.png',ratio:width/height}
     await img.screenshot({path:file+'.png',omitBackground:true})
   }
-  await load(guide, '1440px 900px', 'Grottocenter and Wikicaves — First proposal', 'en')
-  await pdf('direction.pdf')
+  if (!process.env.GROTTO_REVIEW_LANG) {
+    await load(guide, '1440px 900px', 'Grottocenter and Wikicaves — First proposal', 'en')
+    await pdf('direction.pdf')
+  }
   for (const usePlan of [false,true]) {
-    await load(poster(usePlan), '297mm 420mm', 'Grottocenter — Partagez vos topos')
+    await load(poster(usePlan), '297mm 420mm', 'Grottocenter — '+campaign.title)
     await pdf(usePlan ? 'poster-survey.pdf' : 'poster-descent.pdf')
   }
   const qr = await page.locator('.qr').innerHTML()

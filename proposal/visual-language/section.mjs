@@ -1,3 +1,4 @@
+import { t } from '../language.mjs'
 import { palette, surveyColours } from '../palette.mjs'
 
 // One fictional rope, shared by all three pitches. The length is an example
@@ -56,8 +57,8 @@ export function section() {
     <text x="562" y="${y(d)+9}" text-anchor="end">${level(d)}</text>`).join('')
   const labels = pitches.map(p=>`<text x="${p.head-53}" y="${y((p.top+p.bottom)/2)+9}" text-anchor="end" font-weight="bold">P${p.height}</text>`).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="576" height="684" viewBox="0 0 576 684">
-  <title>Coupe développée fictive · trois puits successifs</title>
-  <desc>Une corde orange continue relie les puits P12, P8 et P15. Deux paires d’amarrages par puits. Cotes au pied de −12, −20 et −35 mètres. Exemple fictif sans valeur de terrain.</desc>
+  <title>${t("Coupe développée fictive · trois puits successifs", "Fictional extended profile · three successive pitches")}</title>
+  <desc>${t("Une corde orange continue relie les puits P12, P8 et P15. Deux paires d’amarrages par puits. Cotes au pied de −12, −20 et −35 mètres. Exemple fictif sans valeur de terrain.", "A continuous orange rope links P12, P8 and P15. Two pairs of anchors per pitch. Levels at the base are −12, −20 and −35 metres. Fictional data for illustration only.")}</desc>
   <metadata>Grottocenter contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/</metadata>
   <rect width="576" height="684" fill="#${palette.paper}"/>
   <path fill="white" fill-rule="evenodd" d="${roof}H448V670H14Z ${floor}V670H14Z"/>

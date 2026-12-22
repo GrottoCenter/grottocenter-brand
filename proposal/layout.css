@@ -114,3 +114,7 @@ section:last-child { break-after:auto }
 .frame .fall { position:absolute; right:46%; width:7px; height:100%; background:var(--orange); transform-origin:top }
 .video { transform:scale(1.2); transform-origin:top left }
 .video-wrap { width:1920px; height:1080px; overflow:hidden }
+
+.poster:lang(en) h1 { font-size:107px; top:202px }
+.frame:lang(en) h1 { font-size:94px }
+

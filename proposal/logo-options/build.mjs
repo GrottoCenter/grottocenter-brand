@@ -1,4 +1,4 @@
-import {readFile, writeFile} from 'node:fs/promises'
+﻿import {readFile, writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {chromium} from 'playwright-core'
 import {open} from 'fontkit'
@@ -62,56 +62,62 @@ try {
     await page.locator('img').screenshot({path:file+'.png',omitBackground:true})
   }
   await makeVariants(page)
-  await page.goto(new URL('index.html',import.meta.url).href)
-  await page.emulateMedia({media:'print'})
-  await page.evaluate(async entries=>{
-    await document.fonts.ready
-    await Promise.all([...document.images].map(img=>img.decode()))
-    for (const {id,px,clear} of entries) {
-      const box = [...document.querySelectorAll('figure')].find(el=>el.querySelector('.key').textContent===id)
-      const panelWidth = id==='F' ? px : Math.ceil(px*(1+2*clear))
-      if (+box.dataset.min!==px || +box.dataset.panel!==panelWidth)
-        throw Error('Gallery size mismatch for '+id+' (expected '+px+', '+panelWidth+')')
+  if (process.env.GROTTO_REVIEW_LANG) {
+    await makeGuides(page,logos)
+  } else {
+    await page.goto(new URL('index.html',import.meta.url).href)
+    await page.emulateMedia({media:'print'})
+    await page.evaluate(async entries=>{
+      await document.fonts.ready
+      await Promise.all([...document.images].map(img=>img.decode()))
+      for (const {id,px,clear} of entries) {
+        const box = [...document.querySelectorAll('figure')].find(el=>el.querySelector('.key').textContent===id)
+        const panelWidth = id==='F' ? px : Math.ceil(px*(1+2*clear))
+        if (+box.dataset.min!==px || +box.dataset.panel!==panelWidth)
+          throw Error('Gallery size mismatch for '+id+' (expected '+px+', '+panelWidth+')')
+      }
+      for (const box of document.querySelectorAll('main,figure,.art')) {
+        if (box.scrollWidth>box.clientWidth+1 || box.scrollHeight>box.clientHeight+1)
+          throw Error('Overflow in '+box.className)
+      }
+    },logos)
+    await page.pdf({path:'logos.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
+    await page.locator('main').screenshot({path:'logos.png'})
+    await makeGuides(page,logos)
+    if (process.argv.includes('--study')) {
+      // Keep the original centred C1 only in the historical comparison.
+      const left = symbol.width + symbol.height * signature.gap
+      const centredScale = 80 / name.height
+      const art = symbol.art + '\n' + place(name,left,23.18,centredScale)
+      const originalC = svg(left + name.width * centredScale,symbol.height,art)
+      await compareLayouts(page, [
+        [stacked(true,263/810), layouts['centred-fr'], stacked(true,.50)],
+        [stacked(false,.376), layouts.stacked, stacked(false,.50)],
+        [originalC, horizontal, horizontalLogo(symbol,name,{fraction:.95})]
+      ])
     }
-    for (const box of document.querySelectorAll('main,figure,.art')) {
-      if (box.scrollWidth>box.clientWidth+1 || box.scrollHeight>box.clientHeight+1)
-        throw Error('Overflow in '+box.className)
-    }
-  },logos)
-  await page.pdf({path:'logos.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
-  await page.locator('main').screenshot({path:'logos.png'})
-  await makeGuides(page,logos)
-  if (process.argv.includes('--study')) {
-    // Keep the original centred C1 only in the historical comparison.
-    const left = symbol.width + symbol.height * signature.gap
-    const centredScale = 80 / name.height
-    const art = symbol.art + '\n' + place(name,left,23.18,centredScale)
-    const originalC = svg(left + name.width * centredScale,symbol.height,art)
-    await compareLayouts(page, [
-      [stacked(true,263/810), layouts['centred-fr'], stacked(true,.50)],
-      [stacked(false,.376), layouts.stacked, stacked(false,.50)],
-      [originalC, horizontal, horizontalLogo(symbol,name,{fraction:.95})]
-    ])
   }
 } finally {
   await browser.close()
 }
 
-const zip = new JSZip()
-zip.file('CREDITS.txt',await readFile('CREDITS.txt'))
-for (const {id,file} of logos) {
-  for (const ext of ['svg','png']) {
-    const variant = file.split('/').pop().replace(/^grottocenter-/, '')
-    zip.file(`colour/${id}-grottocenter-${variant}.${ext}`,await readFile(file+'.'+ext))
-    for (const mode of modes) {
-      const path = `${mode}/${id}.${ext}`
-      zip.file(path,await readFile('variants/'+path))
+if (!process.env.GROTTO_REVIEW_LANG) {
+  const zip = new JSZip()
+  zip.file('CREDITS.txt',await readFile('CREDITS.txt'))
+  for (const {id,file} of logos) {
+    for (const ext of ['svg','png']) {
+      const variant = file.split('/').pop().replace(/^grottocenter-/, '')
+      zip.file(`colour/${id}-grottocenter-${variant}.${ext}`,await readFile(file+'.'+ext))
+      for (const mode of modes) {
+        const path = `${mode}/${id}.${ext}`
+        zip.file(path,await readFile('variants/'+path))
+      }
     }
   }
+  zip.file('logos.pdf',await readFile('logos.pdf'))
+  zip.file('usage.pdf',await readFile('usage.pdf'))
+  for (const ext of ['svg','png']) {
+    zip.file('colour/F-grottocenter-avatar-ivory.'+ext,await readFile('avatar.'+ext))
+  }
+  await writeFile('grottocenter-logos.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
 }
-zip.file('logos.pdf',await readFile('logos.pdf'))
-zip.file('usage.pdf',await readFile('usage.pdf'))
-for (const ext of ['svg','png']) {
-  zip.file('colour/F-grottocenter-avatar-ivory.'+ext,await readFile('avatar.'+ext))
-}
-await writeFile('grottocenter-logos.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))

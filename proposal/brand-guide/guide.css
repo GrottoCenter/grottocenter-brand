@@ -126,3 +126,20 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .last li::marker { font-weight:700; color:var(--brown) }
 .sources { background:var(--paper); padding:24px 28px; font-size:16px }
 .sources p+p { margin-top:13px }
+
+html:lang(fr) .cover-title h1 {font-size:93px; line-height:1.04}
+html:lang(fr) .page > h2 {font-size:51px}
+html:lang(fr) .option h3 {font-size:19px}
+html:lang(fr) .contents a {font-size:17px}
+html:lang(fr) .last {font-size:16px}
+html:lang(fr) .media,html:lang(fr) .rules .note {font-size:15.5px}
+html:lang(en) .specimens .headline {font-size:55px}
+.profile-types {font-size:17px; margin-top:17px}
+.profile-types + .footnote {margin-top:13px; padding-top:12px}
+
+html:lang(fr) .identity .notes {font-size:17px;gap:14px}
+.rig-page {padding-block:20px; font-size:16px}
+.rig-page .notes {gap:12px}
+.rig-page .note+.note {padding-top:12px}
+.profile-types {margin-top:12px}
+.profile-types + .footnote {font-size:15px; margin-top:10px; padding-top:10px}

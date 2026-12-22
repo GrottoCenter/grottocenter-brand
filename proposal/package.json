@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "guide": "node brand-guide/build.mjs"
+    "guide": "node brand-guide/review.mjs",
+    "review": "node brand-guide/review.mjs --full"
   },
   "dependencies": {
     "@fontsource/figtree": "5.3.1",

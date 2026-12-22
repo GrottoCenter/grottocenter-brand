@@ -1,9 +1,10 @@
+import { t } from './language.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { open } from 'fontkit'
 import { palette } from './palette.mjs'
 
-export const slogan = 'Partager, comprendre et protéger le monde souterrain.'
-export const credit = 'Un projet de l’association Wikicaves'
+export const slogan = t("Partager, comprendre et protéger le monde souterrain.", "Share, understand and protect the underground world.")
+export const credit = t("Un projet de l’association Wikicaves", "A Wikicaves project")
 export const tracking = -0.02
 
 // Horizontal signature with slogan (A), in units of one symbol height. The gap starts at the

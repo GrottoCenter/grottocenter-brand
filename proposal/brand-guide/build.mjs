@@ -1,3 +1,4 @@
+import { lang, t } from '../language.mjs'
 import { chromium } from 'playwright-core'
 import { fileURLToPath } from 'node:url'
 import { book, count } from './pages.mjs'
@@ -9,15 +10,15 @@ const browser = await chromium.launch({executablePath:process.env.CHROME_PATH})
 try {
   const page = await browser.newPage({viewport:{width:1123,height:794}})
   await page.goto(new URL('../package.json',import.meta.url).href)
-  await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8">
-    <title>Grottocenter · Brand guide v1 · Wikicaves review</title>
+  await page.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
+    <title>Grottocenter · ${t('Charte graphique v1 · Relecture Wikicaves','Brand guide v1 · Wikicaves review')}</title>
     <link rel="stylesheet" href="layout.css">
     <link rel="stylesheet" href="visual-language/proof.css">
     <link rel="stylesheet" href="brand-guide/guide.css">
     <style>:root{${colourVariables}${signatureVariables}}</style></head>
     <body>${book}</body></html>`)
   await page.emulateMedia({media:'print'})
-  await page.evaluate(async count=>{
+  await page.evaluate(async ({count,lang})=>{
     await Promise.all([...document.images].map(image=>image.decode()))
     await document.fonts.ready
     for (const name of ['Figtree','Noto','Oswald']) {
@@ -39,9 +40,15 @@ try {
       const gap=footer.top-area.getBoundingClientRect().bottom
       if (gap<12) errors.push(p.id+' footer gap '+gap)
     }
+    const profile=document.querySelector('#p13').innerText
+    const expected=lang==='fr'
+      ? ['Vue en coupe','Coupe développée','Coupe projetée']
+      : ['Profile view','Extended profile','Projected profile','Use this layout to explain how the sheet and profile match.']
+    for(const text of expected) if(!profile.includes(text)) errors.push('p13 missing '+text)
+    if (document.querySelector('[lang]:not([lang="'+lang+'"])')) errors.push('Mixed document language')
     if (errors.length) throw Error(errors.join(', '))
-  },count)
-  await page.pdf({path:output('grottocenter-brand-guide-v1.pdf'),printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
+  },{count,lang})
+  await page.pdf({path:output(`grottocenter-v1-${lang}.pdf`),printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
   // Keep the preview on a pale grey field to separate the page edges.
   await page.setViewportSize({width:1420,height:1030})
   await page.evaluate(()=>{
@@ -53,8 +60,8 @@ try {
     main { transform:scale(.6); transform-origin:top left; outline:1px solid #5d403750 }
     .page { background:white }
   `})
-  await page.screenshot({path:output('preview.png')})
-  console.log('Generated '+count+' pages and preview.png')
+  await page.screenshot({path:output(`preview-${lang}.png`)})
+  console.log('Generated '+count+' pages in '+lang)
 } finally {
   await browser.close()
 }

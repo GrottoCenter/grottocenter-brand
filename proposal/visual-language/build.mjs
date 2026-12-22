@@ -1,3 +1,4 @@
+﻿import {lang, t, view as terms} from '../language.mjs'
 import { fileURLToPath } from 'node:url'
 import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
@@ -14,7 +15,7 @@ function page(number,title,topic,body,note) {
   return `<article>
     <header class="row"><h2>${title}<span class="spot">.</span></h2><b>${topic}</b></header>
     ${body}
-    <footer class="row"><span>${note}</span><b>Grottocenter &nbsp; / &nbsp; Visual language &nbsp; &nbsp; 0${number} / 04</b></footer>
+    <footer class="row"><span>${note}</span><b>Grottocenter &nbsp; / &nbsp; ${t("Langage visuel", "Visual language")} &nbsp; &nbsp; 0${number} / 04</b></footer>
   </article>`
 }
 
@@ -22,58 +23,58 @@ const grid = count => `<div class="columns" aria-hidden="true">${'<i></i>'.repea
 const pair = guides => `<div class="pair ${guides?'guided':''}">
   <figure>
     <div class="print specimen">${poster()}${guides?grid(6):''}</div>
-    <figcaption>${guides?'A3 &nbsp; / &nbsp; 6 columns · 17.5 mm side margins':'A3 poster &nbsp; / &nbsp; Public invitation'}</figcaption>
+    <figcaption>${guides?t('A3 &nbsp; / &nbsp; 6 colonnes · marges de 17,5 mm','A3 &nbsp; / &nbsp; 6 columns · 17.5 mm side margins'):t('Affiche A3 &nbsp; / &nbsp; Grand public','A3 poster &nbsp; / &nbsp; Public invitation')}</figcaption>
   </figure>
   <figure>
     <div class="wide specimen">${slide}${guides?grid(12):''}</div>
-    ${guides ? `<figcaption>16:9 slide &nbsp; / &nbsp; 12 columns · 92 px side margins at 1600 × 900</figcaption>
-    <p>Allow 24 px between columns. Questions span seven columns and the drawing spans five. Keep each icon beside its question.</p>`
-    : `<figcaption>16:9 slide &nbsp; / &nbsp; Workshop checklist</figcaption>
-      <p>The rope leads to the “+” beside “Partagez votre travail”. On the slide, orange dashes connect survey stations. Keep the two uses separate.</p>`}
+    ${guides ? `<figcaption>${t("Diapo 16:9 &nbsp; / &nbsp; 12 colonnes · marges de 92 px à 1 600 × 900", "16:9 slide &nbsp; / &nbsp; 12 columns · 92 px side margins at 1600 × 900")}</figcaption>
+    <p>${t("Laissez 24 px entre les colonnes. Les questions occupent sept colonnes et le dessin cinq. Placez les icônes à côté des questions.", "Allow 24 px between columns. Questions span seven columns and the drawing spans five. Keep each icon beside its question.")}</p>`
+    : `<figcaption>${t("Diapo 16:9 &nbsp; / &nbsp; Vérifications en atelier", "16:9 slide &nbsp; / &nbsp; Workshop checklist")}</figcaption>
+      <p>${t("La corde rejoint le « + » de « Partagez votre travail ». Sur la diapo, les tirets orange relient les stations. Distinguez ces deux usages.", "The rope leads to the “+” beside “Share your work”. On the slide, orange dashes connect survey stations. Keep the two uses separate.")}</p>`}
   </figure>
 </div>`
 
 const boards = [
-  page(1,'The orange thread of contribution','A3 &nbsp; / &nbsp; 16:9',pair(false),
-    'Ask about the survey first. Then invite the reader to share it. Use the “+” only when adding something.'),
-  page(2,'Where the text lines up','Layout &nbsp; / &nbsp; Spacing',pair(true),
-    'A3 gutters measure 6.35 mm. Run the illustration to the edges and align the footer to the side margins.'),
-  page(3,'Drawing the underground','Motifs &nbsp; / &nbsp; Icons',`
+  page(1,t('Le fil orange de la contribution','The orange thread of contribution'),'A3 &nbsp; / &nbsp; 16:9',pair(false),
+    t('Posez la question avant d’inviter au partage. Réservez le « + » à un ajout.','Ask about the survey first. Then invite the reader to share it. Use the “+” only when adding something.')),
+  page(2,t('Les alignements','Where the text lines up'),t('Grille &nbsp; / &nbsp; Marges','Layout &nbsp; / &nbsp; Spacing'),pair(true),
+    t('Sur l’A3, les gouttières mesurent 6,35 mm. L’image va jusqu’aux bords. Alignez le pied sur les marges.','A3 gutters measure 6.35 mm. Run the illustration to the edges and align the footer to the side margins.')),
+  page(3,t('Dessiner le monde souterrain','Drawing the underground'),t('Dessin &nbsp; / &nbsp; Pictogrammes','Motifs &nbsp; / &nbsp; Icons'),`
     <div class="samples">
       <figure><div class="slide-preview">${plan}</div>
-        <figcaption>Plan &nbsp; / &nbsp; Reading the survey</figcaption>
-        <p>Red triangles mark main stations. Dashes connect them. Fine lines show laser shots to the walls.</p></figure>
+        <figcaption>${terms.plan} &nbsp; / &nbsp; ${t("Lire la topo","Reading the survey")}</figcaption>
+        <p>${t("Les triangles rouges signalent les stations. Les tirets les relient. Les traits fins sont les visées vers les parois.", "Red triangles mark main stations. Dashes connect them. Fine lines show laser shots to the walls.")}</p></figure>
       <figure><div class="slide-preview">${rigging}</div>
-        <figcaption>Section &nbsp; / &nbsp; Matching pitches to the rigging sheet</figcaption>
-        <p>Follow the orange rope from P12 to P15. Each pair of rings matches a 2S entry. CP means the same rope continues.</p></figure>
+        <figcaption>${terms.extended} &nbsp; / &nbsp; ${t("Puits et amarrages","Pitches and anchors")}</figcaption>
+        <p>${t("Suivez la corde orange du P12 au P15. Chaque paire d’anneaux correspond à 2S. CP indique la continuité de la corde.", "Follow the orange rope from P12 to P15. Each pair of rings matches a 2S entry. CP means the same rope continues.")}</p></figure>
     </div>
     <div class="pictograms">
-      <div><h3>Grottocenter icons</h3><p>Use the site’s SVGs with their original colours. Pair each with a short label.</p></div>
+      <div><h3>${t("Pictogrammes Grottocenter", "Grottocenter icons")}</h3><p>${t("Gardez les couleurs des SVG du site et ajoutez un libellé court.", "Use the site’s SVGs with their original colours. Pair each with a short label.")}</p></div>
       ${Object.entries(icons).map(([id,label])=>`<figure>${icon(id,80)}<figcaption>${label}</figcaption></figure>`).join('')}
-    </div>`,'Use icons for communication. Keep the technical symbols on the survey.'),
-  page(4,'Framing the descent','Images &nbsp; / &nbsp; Motion',`
+    </div>`,t('Gardez les pictogrammes de communication en dehors des dessins techniques.','Use icons for communication. Keep the technical symbols on the survey.')),
+  page(4,t('Cadrer la descente','Framing the descent'),t('Images &nbsp; / &nbsp; Animation','Images &nbsp; / &nbsp; Motion'),`
     <div class="story">
-      <img src="assets/descent-v2.png" alt="Illustrated shaft with an orange rope and a caver">
+      <img src="assets/descent-v2.png" alt="${t("Un spéléologue sur une corde orange", "Illustrated shaft with an orange rope and a caver")}">
       <div>
-        <h3>Drawings and diagrams</h3>
-        <p>Keep the rope, caver and headlamp beam in the crop. Place type on a separate field. AI imagery must be illustrative. Never use photorealistic AI imagery.</p>
-        <h3>Documentary photography</h3>
-        <p>Use a real photograph with permission and a credit. Keep the subject in context. Check visible faces, location clues and the caption before publication.</p>
+        <h3>${t("Dessins et schémas", "Drawings and diagrams")}</h3>
+        <p>${t("Gardez la corde, le spéléologue et le faisceau dans le cadre. Isolez le texte. Seuls les dessins et schémas illustratifs sont permis pour l’IA. Aucun photoréalisme.", "Keep the rope, caver and headlamp beam in the crop. Place type on a separate field. AI imagery must be illustrative. Never use photorealistic AI imagery.")}</p>
+        <h3>${t("Photographie documentaire", "Documentary photography")}</h3>
+        <p>${t("Utilisez une photo réelle, autorisée et créditée. Montrez le contexte. Vérifiez les visages, les indices de localisation et la légende.", "Use a real photograph with permission and a credit. Keep the subject in context. Check visible faces, location clues and the caption before publication.")}</p>
       </div>
     </div>
     <div class="sequence">
-      ${['0 s &nbsp; / &nbsp; Show the image','0.4 s &nbsp; / &nbsp; Reveal the title','1–5 s &nbsp; / &nbsp; Hold for reading'].map((label,i)=>`<figure>
-        <img data-time="${[0,.4,1][i]}" alt="Opening frame at ${[0,.4,1][i]} seconds"><figcaption>${label}</figcaption></figure>`).join('')}
-    </div>`,'Use the still title for reduced motion or immediate narration. Reserve space for captions during the demo.')
+      ${[t('0 s &nbsp; / &nbsp; Image initiale','0 s &nbsp; / &nbsp; Show the image'),t('0,4 s &nbsp; / &nbsp; Apparition du titre','0.4 s &nbsp; / &nbsp; Reveal the title'),t('1–5 s &nbsp; / &nbsp; Temps de lecture','1–5 s &nbsp; / &nbsp; Hold for reading')].map((label,i)=>`<figure>
+        <img data-time="${[0,.4,1][i]}" alt="${t("Générique à","Opening at")} ${[0,.4,1][i]} s"><figcaption>${label}</figcaption></figure>`).join('')}
+    </div>`,t('Utilisez le titre fixe pour limiter les mouvements ou parler dès le début. Prévoyez les sous-titres.','Use the still title for reduced motion or immediate narration. Reserve space for captions during the demo.'))
 ]
 
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH})
 try {
   const view = await browser.newPage({viewport:{width:1440,height:900}})
   await view.goto(new URL('../package.json',import.meta.url).href)
-  await view.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+  await view.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
     <base href="${new URL('../',import.meta.url).href}">
-    <title>Grottocenter · Visual language · Step 6</title>
+    <title>Grottocenter · ${t("Langage visuel · Étape 6", "Visual language · Step 6")}</title>
     <link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="visual-language/proof.css">
     <style>:root{${colourVariables}${signatureVariables}}</style></head><body>${boards.join('')}</body></html>`)
   await view.evaluate(async source=>{
@@ -114,9 +115,9 @@ try {
   await view.pdf({path:'proof.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
   await view.locator('article').first().screenshot({path:'comparison.png'})
   await view.addStyleTag({content:'@page{size:1600px 900px} body>.lesson{transform:none;break-after:page}'})
-  await view.evaluate(async html=>{
-    document.title = 'Grottocenter · Atelier de topographie'
-    document.documentElement.lang = 'fr'
+  await view.evaluate(async ({html,lang})=>{
+    document.title = lang==='fr'?'Grottocenter · Atelier de topographie':'Grottocenter · Cave survey workshop'
+    document.documentElement.lang = lang
     document.body.innerHTML = html
     await Promise.all([...document.images].map(img=>img.decode()))
     await document.fonts.ready
@@ -125,7 +126,7 @@ try {
       range.selectNodeContents(row.lastChild)
       if (range.getClientRects().length!==1) throw Error('Check line breaks in '+row.textContent)
     }
-  },plan+rigging+slide)
+  },{html:plan+rigging+slide,lang})
   await view.pdf({path:'workshop.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
   await view.setViewportSize({width:1600,height:900})
   await view.locator('.rigging').screenshot({path:'rigging.png'})
