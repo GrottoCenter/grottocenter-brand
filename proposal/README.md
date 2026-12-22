@@ -2,7 +2,9 @@
 
 [Five-page visual proposal](direction.pdf) · 22 December 2026 · Draft for review
 
-The shared signature leads with **Grottocenter** above **Partager, comprendre et protéger le monde souterrain.** The French campaign invites cavers to share a survey. An orange line connects two views of the same activity, the rope during exploration and the traverse on paper.
+The [step 6 proof](visual-language/proof.pdf) compares the A3 poster and a new 16:9 workshop slide. See the [layout measurements, SVGs and build instructions](visual-language/README.md).
+
+The shared signature leads with **Grottocenter** above **Partager, comprendre et protéger le monde souterrain.** The French campaign invites cavers to share a survey. The [orange thread of contribution](visual-language/README.md#the-orange-thread-of-contribution) connects the rope underground, the traverse on paper and the action of adding a document on Grottocenter.
 
 ## Name and signature
 
@@ -41,7 +43,7 @@ The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.tx
 
 ## Credits and partners
 
-Place “Un projet de l’association Wikicaves” below the address on posters, video titles and opening and closing slides. The guide cover carries the credit above the date.
+Place “Un projet de l’association Wikicaves” at the bottom left of the descent poster, on the same line as the address. Place it below the address on the survey poster, video titles and opening and closing slides. The guide cover carries the credit above the date.
 
 The [three layouts](logo-options/partner-options.pdf) were approved for this proposal on 22 December 2026. They use typeset names and are kept outside the logo kit. Check permission separately for any partner logos.
 
@@ -70,7 +72,7 @@ The [three layouts](logo-options/partner-options.pdf) were approved for this pro
 | Midnight blue | `#09212B` | Grottocenter name and slogan |
 | Ink | `#3E2723` | Headings, body text, association credit and QR codes |
 | Brown | `#5D4037` | Captions, secondary text, grid and cave walls |
-| Orange | `#F57C00` | Rope, emphasis and motion |
+| Orange | `#F57C00` | Rope, contribution badge, emphasis and motion |
 | Blue | `#056598` | Web addresses and links |
 | Paper | `#FAF6EE` | Light background for text, the emblem and illustrations |
 
@@ -80,9 +82,9 @@ Blue has a contrast ratio of 5.87:1 on paper and 6.32:1 on white. Keep it on lig
 
 ## Survey symbols
 
-The [fictional plan](assets/survey.svg) uses red outline triangles for main measuring points, following the [UIS symbol list, page 1](https://www.carto.net/neumann/caving/cave-symbols/uis_signatures_english.pdf#page=1). The triangle colour `#9A140C` is a local choice. White clearance separates the symbols from the dashed traverse. The traverse uses deep orange `#E65100` for 3.79:1 contrast on white. The north arrow uses dark ink. These technical details are separate from the communication palette.
+The [fictional plan](assets/survey.svg) uses red outline triangles for main survey stations, following the [UIS symbol list, page 1](https://www.carto.net/neumann/caving/cave-symbols/uis_signatures_french.pdf#page=1). The shade `#9A140C` is a local choice. White clearance separates the symbols from the dashed traverse. It uses deep orange `#E65100` for 3.79:1 contrast on white. Fine orange lines show laser shots from the numbered stations to the walls. The north arrow uses dark ink.
 
-The workshop slide shows a closer crop with larger symbols and a thicker line. Keep the original legend and colours when presenting an actual cave survey.
+The [workshop PDF](visual-language/workshop.pdf) shows a closer crop with a legend, followed by a separate fictional rigging sheet and developed section. Keep the original legend and colours when presenting an actual cave survey.
 
 ## Artwork and review limits
 
@@ -90,7 +92,7 @@ Use the [site SVG](assets/grottocenter.svg) as the master for all new materials.
 
 The fictional survey uses [invented stations](survey.mjs) and contains no real cave coordinates. For a survey from Grottocenter, keep the licence shown on its document page. The same rule applies to screenshots showing a document. Grottocenter screenshots without a visible document use CC BY-SA 4.0. See the [screenshot credits](../RIGHTS.md#site-surveys-and-screenshots).
 
-**AI imagery.** Only illustrative drawings and diagrams are allowed in Grottocenter communications. Never use photorealistic AI imagery in any medium. The [descent illustration](assets/descent.png) is a stylised drawing of a fictional cave. [Generation prompt and context](assets/illustration.md).
+**AI imagery.** Only illustrative drawings and diagrams are allowed in Grottocenter communications. Never use photorealistic AI imagery in any medium. The [descent illustration](assets/descent-v2.png) is a stylised drawing of a fictional cave. [Generation prompt and context](assets/illustration.md).
 
 Both A3 PDFs are screen proofs in RGB without bleed. The illustration supplies about 96 pixels per inch at full poster width. Request higher-resolution artwork and a physical proof for a close-view print run. The survey is vector artwork. Both QR codes and the final slide point to [grottocenter.org](https://grottocenter.org/).
 

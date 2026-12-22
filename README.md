@@ -4,6 +4,14 @@ This repository holds communication materials for Grottocenter and the Wikicaves
 
 See the [roadmap to the first release](ROADMAP.md) for completed work, open decisions and template priorities.
 
+## Visual language · Step 6
+
+The [orange thread of contribution](proposal/visual-language/README.md#the-orange-thread-of-contribution) connects exploration to sharing. On the [A3 poster](proposal/poster-descent.pdf), the rope leads to the site's “+” beside “Partagez votre travail”.
+
+[Compare the A3 poster and 16:9 slide](proposal/visual-language/comparison.png) · [Four-page proof with grids](proposal/visual-language/proof.pdf) · [Project the three workshop slides](proposal/visual-language/workshop.pdf)
+
+The [working rules and SVG files](proposal/visual-language/README.md) cover layout, type, site icons, a survey with laser shots, a rigging sheet with a developed section, images and motion.
+
 ## Licences and image policy
 
 - The [repository code](LICENSE) is licensed under GNU AGPL v3.0.

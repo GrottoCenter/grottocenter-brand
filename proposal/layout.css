@@ -47,12 +47,24 @@ section:last-child { break-after:auto }
 .poster .mark { font-size:60px }
 .poster h1 { position:absolute; left:60px; top:197px; font-size:117px; white-space:nowrap; letter-spacing:-.035em }
 .poster .art { position:absolute; top:363px; width:100%; height:894px; object-position:50% 56% }
-.poster .art.plan { object-position:center }
+.poster .art.plan { object-position:50% 64% }
 .poster footer { position:absolute; left:66px; right:66px; bottom:40px; height:253px }
 .poster .credit { font-size:24px; margin-top:16px }
 .poster footer p { font-size:33px; line-height:1.38; letter-spacing:-.018em; margin-bottom:24px }
 .poster footer a { display:inline-block; font:bold 42px/1.2 Noto; color:var(--blue); text-decoration:none; border-bottom:5px solid currentColor; padding-bottom:6px; letter-spacing:-.035em }
 .poster .qr { background:#fff; width:200px; height:200px }
+.contribution { --footer-top:1225px }
+.contribution .art { height:calc(var(--footer-top) - 363px) }
+.contribution .thread { position:absolute; top:calc(var(--footer-top) - 1px); left:0 }
+.contribution footer { top:var(--footer-top); bottom:0; height:auto }
+.contribution .document { position:absolute; left:0; top:123px; width:94px }
+.contribution .document img { width:100%; height:auto }
+.contribution .document svg { position:absolute; top:-11%; right:-10%; width:52%; background:white; border-radius:50% }
+.contribution footer p { position:absolute; left:136px; top:65px; font-size:34px; line-height:1.42; letter-spacing:-.02em; margin:0 }
+.contribution footer b { display:block; font-size:43px; letter-spacing:-.03em; line-height:1.18; margin-top:3px }
+.contribution footer a { position:absolute; right:254px; top:246px; font-size:36px; border-bottom-width:4px; padding-bottom:3px }
+.contribution .credit { position:absolute; left:0; top:253px; margin:0 }
+.contribution .qr { position:absolute; top:80px; right:0; width:216px; height:216px }
 .board { width:1440px; height:900px; padding:58px 72px }
 .board > header { margin-bottom:38px; font-size:18px; font-weight:bold; letter-spacing:.12em; text-transform:uppercase }
 .board > footer { position:absolute; bottom:33px; left:72px; right:72px; font-size:18px; display:flex; justify-content:space-between; border-top:1px solid #5d403765; padding-top:14px }

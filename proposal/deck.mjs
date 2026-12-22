@@ -48,7 +48,7 @@ export async function makeDeck(primary, plan, qr, compact) {
   }
   const cover=slide()
   signature(cover)
-  cover.addImage({path:'assets/descent.png',x:7.33,y:0,w:6,h:7.5,altText:'Descente dans un puits souterrain'})
+  cover.addImage({path:'assets/descent-v2.png',x:7.33,y:0,w:6,h:7.5,altText:'Descente dans un puits souterrain'})
   rule(cover,.76,2.64,.6)
   text(cover,'ATELIER',1.56,2.48,4,.34,15,{bold:true,charSpacing:3})
   heading(cover,['PARTAGEZ','VOS TOPOS.'],3.02)
@@ -58,7 +58,7 @@ export async function makeDeck(primary, plan, qr, compact) {
   text(cover,credit,.76,6.68,5.8,.3,14)
 
   const content=slide()
-  content.addImage({data:plan,x:7.9,y:.54,w:5.12,h:6.08,altText:'Extrait de plan fictif. Les triangles rouges indiquent les stations principales.'})
+  content.addImage({data:plan,x:7.9,y:.54,w:5.12,h:6.08,altText:'Plan fictif. Les triangles rouges marquent les stations, les tirets relient les stations et les traits fins indiquent les visées vers les parois.'})
   content.addImage({path:compact.path,x:.76,y:.54,w:2.55,h:2.55/compact.ratio,altText:'Grottocenter'})
   heading(content,['AVANT DE PUBLIER'],1.32,45,7.15)
   const rows=[

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="684" viewBox="0 0 576 684">
+  <title>Coupe développée fictive · trois puits successifs</title>
+  <desc>Une corde orange continue relie les puits P12, P8 et P15. Deux paires d’amarrages par puits. Cotes au pied de −12, −20 et −35 mètres. Exemple fictif sans valeur de terrain.</desc>
+  <metadata>Grottocenter contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/</metadata>
+  <rect width="576" height="684" fill="#FAF6EE"/>
+  <path fill="white" fill-rule="evenodd" d="M14 33l20 2 16-9 20 5 23-8 20 9 22-4 25 12 8 23-6 18 11 20-7 28 11 15-3 32 6 10-5 18 5 13 22-6 16 6 13-9 20 2 17-11 13 8 7 22-3 19 8 16-7 27 5 14-5 16 6 8 20-8 12 6 15-6 31 4 11-10 16 5 9 21-4 21 9 16-7 23 6 15-4 22 9 26-9 31 6 23-7 21 4 12-6 17 9 6 14-5 20 12H448V670H14Z M14 75l22 4 12-6 15 9 18-3 15 1 5 19-9 13 5 16-11 20 4 25-8 9 8 15-1 24 11 8-2 22 17 10 18-1 12-5 25 6 22-4 9 4 17-1 2 17-9 23 5 10-13 22 5 17-2 18 17 11 25 2 9-5 12 3 19-3 18 6 14-6 22 5 2 30-7 12 3 18-9 18 5 33-10 22 11 14-4 20 8 17-3 25 10 8 11 7 18 1 22-3 15 8 16-4 18 6V670H14Z"/>
+  <g stroke="#5D4037" stroke-width="3.5" stroke-linejoin="round" fill="none">
+    <path d="M14 75l22 4 12-6 15 9 18-3 15 1 5 19-9 13 5 16-11 20 4 25-8 9 8 15-1 24 11 8-2 22 17 10 18-1 12-5 25 6 22-4 9 4 17-1 2 17-9 23 5 10-13 22 5 17-2 18 17 11 25 2 9-5 12 3 19-3 18 6 14-6 22 5 2 30-7 12 3 18-9 18 5 33-10 22 11 14-4 20 8 17-3 25 10 8 11 7 18 1 22-3 15 8 16-4 18 6"/>
+    <path d="M14 33l20 2 16-9 20 5 23-8 20 9 22-4 25 12 8 23-6 18 11 20-7 28 11 15-3 32 6 10-5 18 5 13 22-6 16 6 13-9 20 2 17-11 13 8 7 22-3 19 8 16-7 27 5 14-5 16 6 8 20-8 12 6 15-6 31 4 11-10 16 5 9 21-4 21 9 16-7 23 6 15-4 22 9 26-9 31 6 23-7 21 4 12-6 17 9 6 14-5 20 12"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="28" fill="#3E2723">
+    <path d="M12 80H452" stroke="#5D4037" opacity=".36" stroke-dasharray="6 6"/>
+    <text x="562" y="89" text-anchor="end">0 m</text><path d="M12 260H452" stroke="#5D4037" opacity=".36" stroke-dasharray="6 6"/>
+    <text x="562" y="269" text-anchor="end">−12 m</text><path d="M12 380H452" stroke="#5D4037" opacity=".36" stroke-dasharray="6 6"/>
+    <text x="562" y="389" text-anchor="end">−20 m</text><path d="M12 605H452" stroke="#5D4037" opacity=".36" stroke-dasharray="6 6"/>
+    <text x="562" y="614" text-anchor="end">−35 m</text>
+    <text x="71" y="179" text-anchor="end" font-weight="bold">P12</text><text x="195" y="329" text-anchor="end" font-weight="bold">P8</text><text x="323" y="501.5" text-anchor="end" font-weight="bold">P15</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path id="rope" d="M38 62 Q81 71 124 62V236 C124 254 134 253 184 242 Q216 251 248 242V356 C248 374 258 373 304 362 Q340 371 376 362V581 q0 17 10 17l13 -3" fill="none" stroke="#E65100" stroke-width="5"/>
+    <g fill="white" stroke="#3E2723" stroke-width="3"><path d="M28 48l10 14 10-14"/>
+        <circle cx="28" cy="48" r="5.5"/>
+        <circle cx="48" cy="48" r="5.5"/>
+    <path d="M114 48l10 14 10-14"/>
+        <circle cx="114" cy="48" r="5.5"/>
+        <circle cx="134" cy="48" r="5.5"/>
+    <path d="M174 228l10 14 10-14"/>
+        <circle cx="174" cy="228" r="5.5"/>
+        <circle cx="194" cy="228" r="5.5"/>
+    <path d="M238 228l10 14 10-14"/>
+        <circle cx="238" cy="228" r="5.5"/>
+        <circle cx="258" cy="228" r="5.5"/>
+    <path d="M294 348l10 14 10-14"/>
+        <circle cx="294" cy="348" r="5.5"/>
+        <circle cx="314" cy="348" r="5.5"/>
+    <path d="M366 348l10 14 10-14"/>
+        <circle cx="366" cy="348" r="5.5"/>
+        <circle cx="386" cy="348" r="5.5"/></g>
+    <circle cx="399" cy="595" r="5" fill="#E65100"/>
+  </g>
+</svg>

@@ -13,20 +13,34 @@ const attribution = `<div class="credit" lang="fr">${credit}</div>`
 const address = `<div class="address">grottocenter.org${attribution}</div>`
 const dot = '<span class="spot">.</span>'
 
+// Align the thread with the rope in the 1122 × 862 crop and the badge below.
+const thread = `<svg class="thread" width="1122" height="155" viewBox="0 0 1122 155" aria-hidden="true">
+  <path d="M568.8 0 C568.8 28 535 34 496 34 H201 C162 34 145 52 145 89 V143" fill="none" stroke="var(--orange)" stroke-width="4.6"/>
+</svg>`
+// EntityCreationIcon in grottocenter-front pairs the document SVG with Material AddCircle.
+// The path is from @mui/icons-material 9.6.0. See visual-language/icon-notices.txt.
+const addDocument = `<div class="document" aria-hidden="true">
+  <img src="visual-language/bibliography.svg" alt="">
+  <svg viewBox="0 0 24 24" fill="var(--orange)">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z"/>
+  </svg>
+</div>`
+
 export function poster(plan = false) {
-  return `<section class="poster" lang="fr">
+  return `<section class="poster${plan ? '' : ' contribution'}" lang="fr">
     <header class="row">${mark}</header>
     <h1>Partagez vos topos${dot}</h1>
-    ${plan ? '<img class="art plan" src="assets/survey.svg" alt="">' : image('descent.png')}
+    ${plan ? '<img class="art plan" src="assets/survey.svg" alt="">' : image('descent-v2.png') + thread}
     <footer class="row">
-      <div><p>Vous avez cartographié une grotte ?<br>Ajoutez son plan à la fiche de la cavité.</p>
+      ${plan ? '' : addDocument}
+      <div><p>Vous avez topographié une grotte&#8239;?<br><b>Partagez votre travail</b> dans la fiche cavité.</p>
       <a href="https://grottocenter.org/">grottocenter.org</a>${attribution}</div>
       <div class="qr">${qr}</div>
     </footer>
   </section>`
 }
 
-const frame = `<div class="frame" lang="fr">${primary}${image('descent.png')}
+const frame = `<div class="frame" lang="fr">${primary}${image('descent-v2.png')}
   <div class="fall"></div>
   <div class="copy">
     <div class="tag"><div class="stroke"></div>Tutoriel</div>
@@ -45,7 +59,7 @@ function board(n, title, content) {
 const colours = [
   [palette.midnight,'Name and slogan','white'],
   [palette.ink,'Headings and text','white'], [palette.brown,'Secondary text and walls','white'],
-  [palette.orange,'Action and emphasis','#212121'], [palette.blue,'Links and web addresses','white'],
+  [palette.orange,'Rope and contribution','#212121'], [palette.blue,'Links and web addresses','white'],
   [palette.paper,'Paper field','var(--ink)']
 ]
 const swatches = colours.map(([hex,role,text]) =>
@@ -53,7 +67,7 @@ const swatches = colours.map(([hex,role,text]) =>
 
 export const guide = `
 <section class="hero">
-  ${primary}${image('descent.png')}
+  ${primary}${image('descent-v2.png')}
   <div class="copy"><div class="tag">Visual identity &nbsp; / &nbsp; 01</div>
   <h1>From cave<br>to paper${dot}</h1></div>
   <div class="end">${attribution}<span>First proposal · 22 December 2026</span></div>
@@ -80,9 +94,9 @@ export const guide = `
     <div><div class="miniposter">${poster(true)}</div><h3>B &nbsp; The survey</h3></div>
     <aside><div class="tag">Choice 01</div><h2>What leads?</h2>
       <h3>A &nbsp; Public events</h3>
-      <p>The caver gives the shaft a human scale. The orange rope leads the eye straight to the subject.</p>
+      <p>Follow the orange rope to the “+” beside “Partagez votre travail”. It connects the descent to adding a survey.</p>
       <h3 style="margin-top:32px">B &nbsp; Club workshops</h3>
-      <p>Red outline triangles mark the main survey stations. The darker orange keeps the dashed line visible on white.</p>
+      <p>Red triangles mark stations. Dashes connect them. Fine orange lines show laser shots to the walls.</p>
       <div class="spec" style="margin-top:32px"><p><b>Recommendation</b><br>Use A to attract visitors and B to explain the task.</p></div>
     </aside>
   </div>`) + board(4,'Presentation', `
@@ -90,7 +104,7 @@ export const guide = `
   <div style="display:grid;grid-template-columns:808px 1fr;gap:40px;margin-top:45px">
     <div>
       <div class="shot" style="width:800px;height:450px"><div style="transform:scale(.5);transform-origin:top left" class="frame">
-        ${primary}${image('descent.png')}<div class="copy" lang="fr"><div class="tag"><div class="stroke"></div>Atelier</div>
+        ${primary}${image('descent-v2.png')}<div class="copy" lang="fr"><div class="tag"><div class="stroke"></div>Atelier</div>
         <h1>Partagez<br>vos topos${dot}</h1></div>${address}
       </div></div>
       <p style="margin-top:16px;font-size:18px">Cover concept in Oswald. The PowerPoint file uses editable Office text.</p>

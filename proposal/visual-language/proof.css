@@ -1,0 +1,54 @@
+@page {size:1440px 900px; margin:0}
+article {width:1440px;height:900px;position:relative;padding:46px 72px;background:#e5e8ea;break-after:page;overflow:hidden}
+article:last-child {break-after:auto}
+article > header {border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:32px}
+article > header b, article > footer b {text-transform:uppercase;letter-spacing:.1em;font-size:16px}
+article > header b {align-self:flex-end;margin-bottom:5px}
+article > footer {position:absolute;bottom:30px;left:72px;right:72px;padding-top:14px;border-top:1px solid #5d403780;font-size:17px}
+article > footer b {font-size:14px}
+h2 {font-size:64px}
+h3 {font-size:27px}
+figcaption {font-size:21px;font-weight:700;margin:15px 0 7px}
+figure > p,.story p,.pictograms p {font-size:21px;line-height:1.42}
+.pair {display:grid;grid-template-columns:416px 832px;gap:48px}
+.specimen {background:var(--paper);outline:1px solid #5d40376b;position:relative;overflow:hidden}
+.print {height:588.28px}
+.print .poster {transform:scale(calc(416 / 1122));transform-origin:top left}
+.wide {height:468px}
+.lesson {position:relative;background:var(--paper);width:1600px;height:900px;transform:scale(.52);transform-origin:top left}
+.lesson .compact {position:absolute;width:292px;left:92px;top:72px;object-fit:contain}
+.lesson h1 {position:absolute;left:89px;top:198px;font-size:86px}
+.lesson figure {position:absolute;top:72px;right:92px;width:576px;text-align:center}
+.lesson svg {display:block;width:100%;height:auto}
+.lesson figcaption {font-weight:400;font-size:32px;color:var(--brown);margin-top:20px}
+.checks,.legend {position:absolute;left:92px;top:356px;width:816px}
+.checks p,.legend p {display:flex;align-items:center;gap:32px;min-height:145px;font-size:40px;line-height:1.28;border-top:2px solid #5d403754}
+.checks img {flex:none}
+.legend svg {flex:none;width:90px}
+.rigging h1 {top:163px;font-size:79px}
+.rigging table {position:absolute;top:278px;left:92px;width:816px;border-collapse:collapse;font-size:40px;font-variant-numeric:tabular-nums}
+.rigging th,.rigging td {text-align:left;padding:13px 0;border-bottom:2px solid #5d403754;white-space:nowrap}
+.rigging tr > :last-child {text-align:right}
+.rigging thead th {font-size:32px;border-bottom:3px solid var(--ink)}
+.rigging .key {position:absolute;top:630px;left:92px;font-size:29px;line-height:1.75}
+.rigging .key b {margin-right:5px}
+.rigging .key b + b {margin-left:24px}
+.warning {position:absolute;left:92px;top:777px;font-size:32px;color:var(--brown)}
+.guided .poster,.guided .lesson {opacity:.62}
+.columns {position:absolute;inset:0 5.75%;display:flex}
+.print .columns {inset:0 5.88235%;gap:2.42424%}
+.wide .columns {gap:1.694915%}
+.columns i {flex:1;background:#0565981f;border-inline:1px solid #05659885}
+.guided .print + figcaption {font-size:19px}
+.samples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.slide-preview {width:100%;height:351px;outline:1px solid #5d403760;overflow:hidden}
+.slide-preview .lesson {transform:scale(.39)}
+.pictograms {display:grid;grid-template-columns:470px repeat(4,1fr);gap:24px;padding-top:17px;border-top:1px solid #5d403780;margin-top:16px}
+.pictograms figure {text-align:center;align-self:center}
+.pictograms img {margin:auto}
+.pictograms figcaption,.sequence figcaption {font-size:19px}
+.story {display:grid;grid-template-columns:624px 1fr;gap:48px;align-items:center}
+.story img {width:624px;height:322px;object-position:50% 54%}
+.story h3:not(:first-child) {margin-top:20px}
+.sequence {display:grid;grid-template-columns:repeat(3,416px);gap:24px;margin-top:32px}
+.sequence img {width:416px;height:234px;outline:1px solid #5d403760}
