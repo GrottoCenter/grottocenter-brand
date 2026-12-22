@@ -6,6 +6,14 @@ The shared signature leads with **Grottocenter** above **Partager, comprendre et
 
 ## Name and signature
 
+[Compare six layouts](logo-options/index.html) · [One-page PDF](logo-options/logos.pdf) · [SVG and PNG pack](logo-options/grottocenter-logos.zip)
+
+A keeps the B2 signature. C is the existing horizontal logo. B, D, E and F are alternatives for review. The preview suggests a shorter version below 455 CSS pixels for A and 360 for B and E. These are working estimates for a slogan set at roughly 14 px. Check the artwork at its actual viewing size.
+
+The [proportion study](logo-options/proportions.pdf) compares the original layouts with two larger symbol sizes for B and D, and two baseline alignments for C. The [nine trial files](logo-options/proportions.zip) are separate from the six original layouts. The middle column uses the same symbol width for both stacked logos, 42% of the name width. For C, the name sits on the lower edge of the blue bar and reaches 80% of the symbol height.
+
+All six layouts have transparent SVG and PNG versions for light backgrounds. F also has an ivory square for profile pictures and circular crops. Keep a light field behind the artwork on dark or busy backgrounds.
+
 | Use | Artwork |
 |---|---|
 | Posters, opening frames and covers with room for the French slogan | [Full signature · SVG](assets/signature-fr.svg) or [transparent PNG](assets/signature-fr.png) |
@@ -78,3 +86,5 @@ npm run build
 ```
 
 Set `CHROME_PATH` to an existing Chromium executable to skip the browser download. Use `npm run build -- --still` to leave the MP4 untouched and skip FFmpeg. Fontsource supplies Figtree, Noto Sans and Oswald locally. Fontkit generates the letter outlines. The build uses no frontend checkout, remote artwork or image generation service.
+
+Run `node logo-options/build.mjs` from this directory to refresh the separate layout study and download pack after rebuilding the main artwork.

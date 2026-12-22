@@ -6,13 +6,25 @@ export const slogan = 'Partager, comprendre et protéger le monde souterrain.'
 export const credit = 'Un projet de l’association Wikicaves'
 export const tracking = -0.02
 
-// B2 proportions, in units of one symbol height. The gap starts at the
+// Horizontal signature with slogan (A), in units of one symbol height. The gap starts at the
 // visible edge of the G. Live text also has a 0.035 em left side bearing.
 export const signature = {
   aspect: 195.56 / 126.36, gap: 0.25,
   nameSize: 60 / 79, sloganSize: 22 / 79,
   nameTop: 2 / 79, baseline: 78 / 79
 }
+export const stackedSymbolFraction = .42 // B2 and D2, relative to name width
+
+// C2 aligns the baseline with the bottom of the blue bar. Allow the
+// round letters to extend a little below that baseline in the viewBox.
+export function horizontalLogo(symbol, name, fraction = .80) {
+  const left = symbol.width + symbol.height * signature.gap
+  const scale = symbol.height * fraction / name.height
+  const y = symbol.height - name.baseline * scale
+  const art = symbol.art + `<g transform="translate(${left} ${y}) scale(${scale})">${name.art}</g>`
+  return svg(left + scale * name.width, y + name.height * scale, art)
+}
+
 export const signatureVariables = [
   `--tracking:${tracking}em`,
   `--symbol-height:${1 / signature.nameSize}em`,
@@ -21,7 +33,7 @@ export const signatureVariables = [
 ].join(';')
 
 // Keep the shaped kerning when converting text to portable artwork.
-function outline(font, text, letterSpacing = 0) {
+export function outline(font, text, letterSpacing = 0) {
   const run = font.layout(text)
   const spacing = font.unitsPerEm * letterSpacing
   const {minX, minY, maxX, maxY} = run.bbox
@@ -39,7 +51,7 @@ function outline(font, text, letterSpacing = 0) {
   return {width, height, art, baseline:maxY}
 }
 
-function svg(w, h, art, label = 'Grottocenter') {
+export function svg(w, h, art, label = 'Grottocenter') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
 <title>${label}</title>
 ${art}
@@ -49,17 +61,17 @@ ${art}
 export async function makeWordmarks() {
   const figtree = await open('node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2')
   const noto = await open('node_modules/@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2')
-  const {width, height, art:name} = outline(figtree, 'Grottocenter', tracking)
+  const wordmark = outline(figtree, 'Grottocenter', tracking)
+  const {width, height, art:name} = wordmark
   await writeFile('assets/wordmark.svg', svg(width, height, name))
 
   // Use the original emblem paths at their native scale.
   const emblem = await readFile('assets/grottocenter.svg', 'utf8')
   const paths = emblem.slice(emblem.indexOf('<path'), emblem.indexOf('</svg>'))
-  const scale = 80 / height
   const symbolHeight = 126.36
   const left = 195.56 + symbolHeight * signature.gap
-  const combined = paths + `\n<g transform="translate(${left} 23.18) scale(${scale})">${name}</g>`
-  await writeFile('assets/grottocenter-horizontal.svg', svg(left + width * scale, 126.36, combined))
+  const symbol = {width:195.56, height:symbolHeight, art:paths}
+  await writeFile('assets/grottocenter-horizontal.svg', horizontalLogo(symbol, wordmark))
 
   const line = outline(noto, slogan)
   const nameScale = symbolHeight * signature.nameSize / figtree.unitsPerEm

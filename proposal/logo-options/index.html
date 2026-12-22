@@ -1,0 +1,134 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grottocenter · Six logo layouts</title>
+<style>
+@font-face{font-family:Figtree;src:url(../node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Noto;src:url(../node_modules/@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#09212b;font:17px/1.35 Noto,"Segoe UI",sans-serif}
+h1,b,h2,button,a{font-family:Figtree,"Segoe UI",sans-serif;font-weight:700}
+main{max-width:1586px;padding:38px 60px 30px;margin:auto}
+header,nav,footer,figcaption,.links,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:23px;border-bottom:2px solid #09212b}
+header b,.key{font-size:16px;text-transform:uppercase;letter-spacing:.11em}
+header b:before{content:"";display:inline-block;background:#f57c00;width:48px;height:5px;margin:0 15px 3px 0}
+h1{font-size:46px;line-height:1.1;margin:0;letter-spacing:-.032em}
+nav{padding:18px 0}
+button,a{color:#056598;font-size:16px}
+button{cursor:pointer;background:white;padding:7px 13px;border:1px solid #9cadb5;border-radius:4px}
+button[aria-pressed=true]{color:white;background:#09212b;border-color:#09212b}
+input{vertical-align:middle;accent-color:#056598}
+a{text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
+figure{margin:0;border-bottom:1px solid #c6cfce;padding:16px 0}
+figcaption{justify-content:flex-start;gap:12px;margin-bottom:12px}
+h2{font-size:21px;margin:0;letter-spacing:-.01em}
+.key{color:#056598}
+.use{color:#5d4037;font-size:16px;margin-left:auto}
+.art{display:flex;align-items:center;justify-content:center;gap:30px;height:223px;background:var(--field,#faf6ee)}
+.art img{max-width:min(var(--width,100%),var(--limit));max-height:var(--height,100%);object-fit:contain}
+.avatar{background:#fff;outline:1px solid #e8e4de;outline-offset:-1px}
+.avatar img{--limit:30%}
+.avatar img+img{border-radius:50%}
+.links{justify-content:flex-start;margin-top:8px}
+.links output{margin-right:auto;font-size:14px;color:#5d4037}
+.links a:first-of-type{margin-left:auto}
+footer{font-size:16px;padding-top:20px;color:#5d4037}
+@media screen and (max-width:1200px){
+  main{padding:25px}.grid{column-gap:20px}.use{font-size:14px}
+  .art{height:200px}h1{font-size:34px}
+}
+@media screen and (max-width:920px){
+  .grid{grid-template-columns:1fr}main{max-width:750px;padding:20px 15px}
+  .use{margin-left:0}figcaption{row-gap:3px}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #c6cfce;padding:12px 0}
+  .controls{gap:9px}.art{height:168px}
+  button{font-size:14px;padding:7px 9px}input{width:22vw}
+}
+@page{size:420mm 297mm;margin:0}
+@media print{
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{width:1586px;height:1121px}
+  nav,.links{display:none}
+  .art img{--width:100%}
+  .art:not(.avatar){background:#faf6ee}
+  .art{height:224px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Grottocenter &nbsp; / &nbsp; Logo layouts</h1><b>Grottocenter &nbsp; / &nbsp; Wikicaves</b></header>
+<nav aria-label="Logo preview">
+  <div class="controls">
+    <button aria-pressed="true" data-field="#faf6ee">Ivory</button><button aria-pressed="false" data-field="#ffffff">White</button>
+    <label>Width <input type="range" min="24" max="640" value="320" step="8"></label>
+    <button id="fit">Fit all</button>
+  </div>
+  <div class="controls"><a href="logos.pdf">View PDF</a><a href="proportions.pdf">Compare proportions</a><a href="grottocenter-logos.zip" download>Download all six</a></div>
+</nav>
+<div class="grid">
+  <figure data-min="455" data-short="C2">
+    <figcaption><b class="key">A</b><h2>Horizontal with slogan</h2><span class="use">Posters and video</span></figcaption>
+    <div class="art" style="--limit:86%"><img lang="fr" alt="Grottocenter. Partager, comprendre et protéger le monde souterrain." src="../assets/signature-fr.svg"></div>
+  </figure>
+  <figure data-min="360" data-short="D2">
+    <figcaption><b class="key">B2</b><h2>Centred with slogan</h2><span class="use">Opening slides and covers</span></figcaption>
+    <div class="art" style="--limit:79%;--height:84%"><img lang="fr" alt="Grottocenter. Partager, comprendre et protéger le monde souterrain." src="centred-fr.svg"></div>
+  </figure>
+  <figure>
+    <figcaption><b class="key">C2</b><h2>Horizontal</h2><span class="use">Navigation and partner lists</span></figcaption>
+    <div class="art" style="--limit:71%"><img alt="Grottocenter" src="../assets/grottocenter-horizontal.svg"></div>
+  </figure>
+  <figure>
+    <figcaption><b class="key">D2</b><h2>Stacked</h2><span class="use">Narrow columns and square formats</span></figcaption>
+    <div class="art" style="--limit:74%;--height:76%"><img alt="Grottocenter" src="stacked.svg"></div>
+  </figure>
+  <figure data-min="360" data-short="C2">
+    <figcaption><b class="key">E</b><h2>Full-width slogan</h2><span class="use">Banners and event signage</span></figcaption>
+    <div class="art" style="--limit:73%;--height:75%"><img lang="fr" alt="Grottocenter. Partager, comprendre et protéger le monde souterrain." src="banner-fr.svg"></div>
+  </figure>
+  <figure>
+    <figcaption><b class="key">F</b><h2>Symbol alone</h2><span class="use">Square and circular profile images</span></figcaption>
+    <div class="art avatar" style="--height:81%"><img alt="Grottocenter" src="avatar.svg"><img alt="Circular crop" src="avatar.svg"></div>
+  </figure>
+</div>
+<footer><span>Leave half the symbol’s height clear around the artwork. Use C2 or D2 when the slogan is hard to read.</span><span>F is available on ivory or transparent.</span></footer>
+<div class="links"><a href="proportions.zip" download>Download the nine size and alignment trials</a></div>
+</main>
+<script>
+const range=document.querySelector('input')
+const art=[...document.querySelectorAll('figure')]
+for(const box of art){
+  const file=box.querySelector('img').getAttribute('src')
+  const links=document.createElement('div')
+  links.className='links'
+  links.innerHTML='<output></output><a download href="'+file+'">SVG</a><a download href="'+file.replace('.svg','.png')+'">PNG</a>'
+  if(file==='avatar.svg'){
+    links.insertAdjacentHTML('beforeend','<a download href="avatar-transparent.svg">Transparent SVG</a><a download href="avatar-transparent.png">Transparent PNG</a>')
+  }
+  box.append(links)
+}
+function measure(){
+  for(const box of art){
+    const img=box.querySelector('img')
+    const rect=img.getBoundingClientRect()
+    const width=Math.round(rect.width)
+    const tip=width<Number(box.dataset.min)?' · Try '+box.dataset.short+' at this size':''
+    box.querySelector('output').value=width+' px wide'+tip
+  }
+}
+document.querySelectorAll('[data-field]').forEach(button=>button.onclick=()=>{
+  document.body.style.setProperty('--field',button.dataset.field)
+  document.querySelectorAll('[data-field]').forEach(el=>el.setAttribute('aria-pressed',el===button))
+})
+range.oninput=()=>{document.body.style.setProperty('--width',range.value+'px');measure()}
+document.querySelector('#fit').onclick=()=>{document.body.style.removeProperty('--width');measure()}
+window.addEventListener('load',measure)
+window.addEventListener('resize',measure)
+</script>
+</body>
+</html>
