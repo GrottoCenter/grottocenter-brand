@@ -93,25 +93,32 @@ add(t("Identité", "Identity"),t("Wikicaves et partenaires", "Wikicaves and part
   </div>
   <p class="footnote">${t("Ces exemples utilisent les noms en toutes lettres. Vérifiez les autorisations et les marges avant d’ajouter un logo partenaire.", "These examples use names in plain text. Check permission and spacing before adding a partner logo.")}</p>`)
 
-const inks = [
-  ['midnight',t("Bleu nuit", "Midnight blue"),t("Nom et slogan", "Name and slogan")],
-  ['ink',t("Brun encre", "Ink"),t("Titres, texte et codes QR", "Headlines, body text and QR codes")],
-  ['brown',t("Brun", "Brown"),t("Légendes, parois et texte secondaire", "Captions, walls and secondary text")],
-  ['orange',t("Orange", "Orange"),t("Corde, ajout et mouvement", "Rope, contribution badge and motion")],
-  ['blue',t("Bleu", "Blue"),t("Liens et adresses soulignés", "Underlined links and web addresses")],
-  ['paper',t("Ivoire", "Paper"),t("Fond clair pour le texte et les images", "Light fields behind text and artwork")]
-]
+const colour = (key, name, use) => `<div class="colour-entry ${key}" style="background:var(--${key})">
+  <h3>${name} <span>#${palette[key]}</span></h3><p>${use}</p>
+</div>`
 add(t("Couleurs et typographie", "Colour and type"),t("Le rôle des couleurs", "Colour by function"),`
-  <div class="colour-page">
-    <div class="inks">${inks.map(([key,label,role])=>`<div class="${key}" style="background:var(--${key})">
-      <h3>${label}</h3><b>#${palette[key]}</b><span>${role}</span></div>`).join('')}</div>
-    <div class="notes">
-      ${note(t('Distinguer les deux bleus','Keep the two blues distinct'),t(`La signature est bleu nuit. Sur fond clair, les liens tels que <a href="${site}">grottocenter.org</a> reprennent le bleu de la barre du symbole.`, `The signature uses midnight blue. For a link such as <a href="${site}">grottocenter.org</a>, use the blue of the emblem’s lower bar on a light field.`))}
-      ${note(t("L’orange par touches", "Use orange sparingly"),
-        t("Associez l’orange à un mot ou à un symbole. Sur ivoire, composez les petits textes en brun encre. Sur fond orange vif, écrivez en gris anthracite #212121.", "Pair the orange accent with a word or symbol. Set small lettering in ink on paper. Use charcoal #212121 for words on bright orange."))}
-      ${note(t("Contraste sur fond ivoire", "Contrast on paper"),
-        t("Le contraste atteint 12,82 pour le brun encre, 5,87 pour le bleu des liens et 2,51 pour l’orange vif. Pour les visées sur blanc, utilisez l’orange foncé #E65100 et variez les traits.", "Ink on ivory measures 12.82∶1, link blue 5.87∶1 and bright orange 2.51∶1. For fine survey lines on white, use deep orange #E65100 and distinguish line styles."))}
+  <h3 class="palette-heading">${t("Trois couleurs de base", "Three core colours")}</h3>
+  <div class="core-colours">
+    ${colour('paper',t("Ivoire", "Ivory"),t("Fond des affiches et des diapos.", "Background for posters and slides."))}
+    ${colour('ink',t("Brun encre", "Ink"),t("Titres, texte, consignes et codes QR.", "Headings, body text and QR codes."))}
+    ${colour('orange',"Orange",t("Par touches pour la corde, le « + » ou le point final.", "Small accents on the rope, the “+” or the full stop."))}
+  </div>
+  <h3 class="palette-heading">${t("Couleurs secondaires", "Secondary colours")}</h3>
+  <div class="support-colours">
+    ${colour('brown',t("Brun", "Brown"),t("Légendes, textes secondaires et contours des parois.", "Captions, secondary text and cave wall outlines."))}
+    ${colour('blue',t("Bleu", "Blue"),t("Liens et adresses soulignés sur fond clair.", "Underlined links and web addresses on light backgrounds."))}
+    ${colour('midnight',t("Bleu nuit", "Midnight blue"),t("Nom et slogan du logo, fond des signatures blanches.", "Name and slogan in the logo, background for white logos."))}
+  </div>
+  <div class="palette-notes">
+    <div class="colour-example">
+      <strong class="display">${t("Atelier topo", "Survey workshop")}${dot}</strong>
+      <p>${t("Apportez vos carnets de terrain.", "Bring your field notes.")}</p>
+      <a href="${site}">grottocenter.org</a>
     </div>
+    ${note(t("Lisibilité sur ivoire", "Legibility on ivory"),
+      t("Le contraste atteint 12,82 pour le brun encre, 5,87 pour le bleu et 2,51 pour l’orange. Écrivez les consignes en brun encre.", "Contrast ratios are 12.82∶1 for ink, 5.87∶1 for blue and 2.51∶1 for orange. Set instructions in ink."))}
+    ${note(t("Sur une topo", "On a survey"),
+      t(`Gardez les couleurs et la légende d’origine. <a href="#p12">Page 12</a>, le style et l’épaisseur des traits distinguent les visées en orange foncé #${surveyColours.traverse}.`, `Keep the original colours and key. On <a href="#p12">page 12</a>, line style and weight distinguish legs from splays in deep orange #${surveyColours.traverse}.`))}
   </div>`)
 add(t("Couleurs et typographie", "Colour and type"),t("La typographie en pratique", "Typography in use"),`
   <div class="specimens">

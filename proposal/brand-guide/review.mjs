@@ -30,7 +30,7 @@ async function build(lang) {
     run('logo-options/build.mjs')
     run('brand-guide/build.mjs')
     const guide = `grottocenter-v1-${lang}.pdf`
-    for (const f of [guide,`preview-${lang}.png`])
+    for (const f of [guide,`preview-${lang}.png`,`palette-${lang}.png`])
       await cp(join(temp,'brand-guide',f),join(output,f))
     if (full) {
       run('visual-language/build.mjs')

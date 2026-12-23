@@ -9,6 +9,8 @@
 
 **22 December 2026 · Wikicaves review.** Each package contains the A4 landscape guide, two A3 posters, the workshop PDF, an editable PowerPoint, the visual language proof, logo and partner proofs, the tutorial opening and its still frame. Credits and original notices accompany the files. Use the contents on page 2 and the return links in the footer.
 
+Page 7 · [Palette et exemple d’atelier topo](palette-fr.png) · [Palette and survey workshop example](palette-en.png)
+
 ## Terminologie / Terminology
 
 | Français | English |

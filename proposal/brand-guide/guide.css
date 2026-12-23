@@ -42,7 +42,7 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .safe img { width:420px; outline:1px solid #05659860 }
 .safe span { position:absolute; left:47%; top:1px }
 .safe i { position:absolute; left:-31px; top:25.57px; height:51.14px; width:31px; border-block:1px solid var(--blue); font-style:normal; line-height:50px }
-.stripe { margin-top:24px; padding:20px 24px; background:var(--midnight); color:white; font-size:17px }
+.stripe { margin-top:24px; padding:20px 24px; background:var(--ink); color:white; font-size:17px }
 .catalogue { display:grid; grid-template-columns:1fr 1fr; gap:0 40px }
 .option { display:grid; grid-template-columns:192px 1fr; gap:24px; align-items:center; height:135px; border-top:1px solid var(--line); font-size:16px }
 .option b { display:block; margin-top:5px; color:var(--brown) }
@@ -69,13 +69,20 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .host { background:var(--light) }
 .host strong { font-size:22px }
 .host img { width:184px; margin-top:6px }
-.colour-page { display:grid; grid-template-columns:535px 1fr; gap:49px; align-items:center }
-.inks { display:grid; grid-template-columns:1fr 1fr }
-.inks > div { height:178px; padding:22px 24px; display:flex; flex-direction:column; color:white }
-.inks .orange { color:#212121 }
-.inks .paper { color:var(--ink) }
-.inks b { font-size:17px; letter-spacing:.06em }
-.inks span { margin-top:auto; font-size:16px }
+.content .palette-heading { margin-bottom:12px; font-size:23px }
+.core-colours,.support-colours,.palette-notes { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; font-size:16px }
+.core-colours { margin-bottom:22px; min-height:158px }
+.support-colours { min-height:122px }
+.colour-entry { display:flex; flex-direction:column; justify-content:space-between; padding:18px 22px; color:white; text-wrap:balance }
+.colour-entry.paper,.colour-entry.orange { color:var(--ink) }
+.colour-entry h3 { display:flex; align-items:baseline; justify-content:space-between }
+.colour-entry h3 span { font-size:17px; font-weight:400; letter-spacing:.04em }
+.palette-notes { margin-top:26px }
+.palette-notes .note { padding:8px 0 0 22px }
+.palette-notes h3 { font-size:18px }
+.colour-example { background:var(--paper); padding:17px 22px }
+.colour-example .display { display:block; font-size:34px; margin-bottom:7px }
+.colour-example a { display:inline-block; margin-top:9px; font-weight:700 }
 .specimens { display:grid; grid-template-columns:54% 1fr; gap:0 33px; align-items:center }
 .specimens > div { display:flex; flex-direction:column; justify-content:center; height:137px; border-top:1px solid var(--line) }
 .specimens .note { font-size:16.5px }

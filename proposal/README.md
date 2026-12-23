@@ -69,18 +69,27 @@ The [three layouts](logo-options/partner-options.pdf) were approved for this pro
 
 ## Colour
 
+Start with three colours for club posters, slides and tutorials. See the worked example on page 7 of the guide in [French](brand-guide/palette-fr.png) or [English](brand-guide/palette-en.png).
+
 | Colour | sRGB | Use |
 |---|---|---|
-| Midnight blue | `#09212B` | Grottocenter name and slogan |
+| Ivory | `#FAF6EE` | Main background for text and illustrations |
 | Ink | `#3E2723` | Headings, body text, association credit and QR codes |
+| Orange | `#F57C00` | Small accents on the rope, contribution badge, punctuation and motion |
+
+On ivory, ink has a contrast ratio of 12.82∶1 and orange 2.51∶1. Write instructions in ink so that readers can follow them without the orange accents.
+
+Add these colours only for the roles below.
+
+| Colour | sRGB | Use |
+|---|---|---|
 | Brown | `#5D4037` | Captions, secondary text, grid and cave walls |
-| Orange | `#F57C00` | Rope, contribution badge, emphasis and motion |
-| Blue | `#056598` | Web addresses and links |
-| Paper | `#FAF6EE` | Light background for text, the emblem and illustrations |
+| Blue | `#056598` | Web addresses and underlined links on light backgrounds |
+| Midnight blue | `#09212B` | Grottocenter name and slogan, background for white logos |
 
-Midnight blue has a contrast ratio of 15.41:1 on paper and 16.61:1 on white. Use the brighter blue from the lower bar of the Grottocenter emblem for web addresses. Underline clickable links. The address on a video title is a visual reference. The emblem retains its original three colours.
+Midnight blue has a contrast ratio of 15.41∶1 on ivory and 16.61∶1 on white. The emblem retains its original three colours.
 
-Blue has a contrast ratio of 5.87:1 on paper and 6.32:1 on white. Keep it on light fields. The separate `#34558A` observed on the Wikicaves website belongs to that site's existing identity. For words on bright orange, use charcoal `#212121`. The [palette review](../audit/palette.md) discusses the deeper orange option for informative lines.
+The blue of the emblem’s lower bar has a contrast ratio of 5.87∶1 on ivory and 6.32∶1 on white. The address on a video title is a visual reference. The separate `#34558A` observed on the Wikicaves website belongs to that site's existing identity. The [palette review](../audit/palette.md) discusses the deeper orange option for informative lines.
 
 ## Survey symbols
 

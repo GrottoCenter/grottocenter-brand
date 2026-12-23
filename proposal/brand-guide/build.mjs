@@ -49,6 +49,7 @@ try {
     if (errors.length) throw Error(errors.join(', '))
   },{count,lang})
   await page.pdf({path:output(`grottocenter-v1-${lang}.pdf`),printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
+  await page.locator('main:has(.core-colours)').screenshot({path:output(`palette-${lang}.png`)})
   // Keep the preview on a pale grey field to separate the page edges.
   await page.setViewportSize({width:1420,height:1030})
   await page.evaluate(()=>{
