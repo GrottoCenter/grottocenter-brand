@@ -10,9 +10,8 @@ export const view = {
 }
 export const campaign = {
   title:t('Partagez vos topos','Share your surveys'),
-  question:t('Vous avez topographié une grotte ?','Have you surveyed a cave?'),
-  action:t('Partagez votre travail','Share your work'),
-  where:t('dans la fiche cavité.','on the cave page.'),
+  question:t('Vous avez levé une topo ?','Have you surveyed a cave?'),
+  action:t('Partagez votre travail.','Share your work.'),
   check:t('Avant de publier','Before publishing'),
   who:t('Qui a fait le relevé et quand ?','Who surveyed it and when?'),
   caption:t('Plan fictif, sans échelle','Fictional plan view, not to scale'),
@@ -20,7 +19,9 @@ export const campaign = {
   support:t('Avec le soutien de l’UIS et de la FSE','With support from UIS and FSE')
 }
 export const uses = {
-  E:t('Signature principale','Primary signature'), A:t('En-tête court','Shallow header'),
-  B2:t('Version centrée','Centred cover'), C2:t('Format horizontal','Compact horizontal'),
-  D2:t('Format vertical','Compact stacked'), F:t('Avatar carré','Square avatar')
+  primary:t('Signature principale','Primary signature'),
+  centred:t('Signature centrée','Centred signature'),
+  horizontal:t('Logo horizontal','Horizontal logo'),
+  stacked:t('Logo vertical','Stacked logo'),
+  avatar:t('Avatar carré','Square avatar')
 }

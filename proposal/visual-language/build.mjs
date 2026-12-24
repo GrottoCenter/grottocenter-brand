@@ -3,7 +3,6 @@ import { fileURLToPath } from 'node:url'
 import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { colourVariables } from '../palette.mjs'
-import { signatureVariables } from '../identity.mjs'
 import { poster } from '../layout.mjs'
 import { icons, icon, plan, rigging, slide } from './lessons.mjs'
 import { section } from './section.mjs'
@@ -76,7 +75,7 @@ try {
     <base href="${new URL('../',import.meta.url).href}">
     <title>Grottocenter · ${t("Langage visuel · Étape 6", "Visual language · Step 6")}</title>
     <link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="visual-language/proof.css">
-    <style>:root{${colourVariables}${signatureVariables}}</style></head><body>${boards.join('')}</body></html>`)
+    <style>:root{${colourVariables}}</style></head><body>${boards.join('')}</body></html>`)
   await view.evaluate(async source=>{
     const video = document.createElement('video')
     video.muted = true
@@ -100,7 +99,7 @@ try {
     }
     await Promise.all([...document.images].map(img=>img.decode()))
     await document.fonts.ready
-    for (const name of ['Oswald','Noto','Figtree']) {
+    for (const name of ['Oswald','Noto']) {
       if (!document.fonts.check('700 36px '+name)) throw Error('Missing font '+name)
     }
     for (const sheet of document.querySelectorAll('article')) {

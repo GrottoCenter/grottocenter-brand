@@ -2,7 +2,8 @@ import {readFile, writeFile} from 'node:fs/promises'
 import JSZip from 'jszip'
 
 const uri = source => 'data:image/svg+xml;base64,' + Buffer.from(source).toString('base64')
-const ids = ['B','D','C']
+const ids = ['centred','stacked','horizontal']
+const names = ['Centred signature','Stacked logo','Horizontal logo']
 const labels = [
   ['32.5%','42%','50%'],
   ['37.6%','42%','50%'],
@@ -13,7 +14,7 @@ export async function compareLayouts(page, layouts) {
   const rows = layouts.map((row,i)=>row.map((source,j)=>{
     const src = uri(source)
     return `<figure class="${ids[i]}">
-      <figcaption><b>${ids[i]}${j+1}</b> ${labels[i][j]}</figcaption>
+      <figcaption><b>${names[i]}</b> ${labels[i][j]}</figcaption>
       <img src="${src}" alt="Grottocenter">
       ${i===2 ? `<img class="small" src="${src}" alt="Grottocenter">` : ''}
     </figure>`
@@ -38,12 +39,12 @@ export async function compareLayouts(page, layouts) {
     figure{height:288px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;background:#FAF6EE;padding:0 12px 36px;position:relative}
     figcaption{position:absolute;top:14px;left:18px;font-size:16px;color:#5D4037}
     figcaption b{font-size:18px;color:#056598;margin-right:7px}
-    .B img{width:370.37px}
-    .D{height:252px}
-    .D img{width:300px}
-    .C{justify-content:center;gap:26px;height:202px;padding:36px 0 0}
-    .C img{height:46px}
-    .C img.small{height:auto;width:185px}
+    .centred img{width:370.37px}
+    .stacked{height:252px}
+    .stacked img{width:300px}
+    .horizontal{justify-content:center;gap:26px;height:202px;padding:36px 0 0}
+    .horizontal img{height:46px}
+    .horizontal img.small{height:auto;width:185px}
     footer{margin-top:22px;border-top:1px solid #c6cfce;padding-top:16px;color:#5d4037;font-size:17px}
   </style></head>
   <body><main>
@@ -52,8 +53,8 @@ export async function compareLayouts(page, layouts) {
       <h2>1 &nbsp; Original</h2><h2>2 &nbsp; Moderate increase</h2><h2>3 &nbsp; Larger increase</h2>
       ${rows}
     </section>
-    <footer><b>B and D</b> &nbsp; The name stays 300 px wide. Percentages show the symbol’s width relative to the name.<br>
-    <b>C</b> &nbsp; Percentages compare letter height with symbol height. The smaller samples all fit the same 185 px menu space.</footer>
+    <footer><b>Centred signature and stacked logo</b> &nbsp; The name stays 300 px wide. Percentages show the symbol’s width relative to the name.<br>
+    <b>Horizontal logo</b> &nbsp; Percentages compare letter height with symbol height. The smaller samples all fit the same 185 px menu space.</footer>
   </main></body></html>`)
   await page.evaluate(async()=>{
     await document.fonts.ready
@@ -73,7 +74,7 @@ export async function compareLayouts(page, layouts) {
   zip.file('proportions.pdf',await readFile('proportions.pdf'))
   for (const [i,row] of layouts.entries()) {
     for (const [j,source] of row.entries()) {
-      const file = ids[i]+(j+1)+'-grottocenter'
+      const file = ids[i]+'-'+labels[i][j].toLowerCase().replace(' · ','-').replace('%','pct')
       zip.file(file+'.svg',source)
       await page.setContent(`<style>body{margin:0}img{display:block}</style><img width="2400" src="${uri(source)}">`)
       await page.evaluate(()=>document.images[0].decode())

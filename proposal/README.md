@@ -12,32 +12,29 @@ The shared signature leads with **Grottocenter** above **Partager, comprendre et
 
 [Interactive gallery](logo-options/index.html) · [One-page overview](logo-options/logos.pdf) · [Size and colour guide](logo-options/usage.pdf) · [SVG and PNG pack](logo-options/grottocenter-logos.zip)
 
-**E is the primary signature.** It uses the same symbol and name as C2, with a full-width French slogan underneath. Use A when the header needs to stay shallow. Switch from E or A to C2, or from B2 to D2, when the slogan becomes difficult to read.
+The **primary signature** places the French slogan below the symbol and name. The **centred signature** stacks the three elements. If the slogan becomes hard to read, use the horizontal or stacked logo.
 
 | Layout | Typical use | Minimum screen width | Minimum print width |
 |---|---|---:|---:|
-| E · [SVG](logo-options/banner-fr.svg) or [PNG](logo-options/banner-fr.png) | Covers, opening and closing slides, video titles | 360 px | 75 mm |
-| A · [SVG](assets/signature-fr.svg) or [PNG](assets/signature-fr.png) | Poster headers | 455 px | 95 mm |
-| B2 · [SVG](logo-options/centred-fr.svg) or [PNG](logo-options/centred-fr.png) | Centred compositions with slogan | 360 px | 75 mm |
-| C2 · [SVG](assets/grottocenter-horizontal.svg) or [PNG](assets/grottocenter-horizontal.png) | Content slides, navigation and partner lists | 144 px | 32 mm |
-| D2 · [SVG](logo-options/stacked.svg) or [PNG](logo-options/stacked.png) | Narrow columns and square formats | 120 px | 27 mm |
-| F · [SVG](logo-options/avatar-transparent.svg) or [PNG](logo-options/avatar-transparent.png) | Profile pictures and circular crops | 48 px | 12 mm |
+| Primary signature · [SVG](logo-options/banner-fr.svg) or [PNG](logo-options/banner-fr.png) | Posters, covers, opening and closing slides, video titles | 360 px | 75 mm |
+| Centred signature · [SVG](logo-options/centred-fr.svg) or [PNG](logo-options/centred-fr.png) | Centred compositions with slogan | 360 px | 75 mm |
+| Horizontal logo · [SVG](assets/grottocenter-horizontal.svg) or [PNG](assets/grottocenter-horizontal.png) | Content slides, navigation and partner lists | 144 px | 32 mm |
+| Stacked logo · [SVG](logo-options/stacked.svg) or [PNG](logo-options/stacked.png) | Narrow columns and square formats | 120 px | 27 mm |
+| Square avatar · [SVG](logo-options/avatar-transparent.svg) or [PNG](logo-options/avatar-transparent.png) | Profile pictures and circular crops | 48 px | 12 mm |
 
 These are working minimums at reading distance. The slogan is roughly 14 CSS pixels on screen or 8 pt in print. For projection or signage, check from the furthest viewing position. Use **Minimum sizes** in the gallery to check screen widths. Print page 2 of the [A4 proof](logo-options/usage.pdf) at 100% and check the 50 mm scale before assessing legibility.
 
-**Clear space.** Measure H from the top of the arch to the bottom of the blue bar. Leave at least ½ H on every side of the complete artwork, including the slogan. At minimum width, E needs 22 px or 4.6 mm on each side. Reserve 404 px or 84.2 mm overall. The widths in the table exclude this margin except for F, which includes it.
+**Clear space.** Measure H from the top of the arch to the bottom of the blue bar. Leave at least ½ H on every side of the complete artwork, including the slogan. At minimum width, the primary signature needs 22 px or 4.6 mm on each side. Reserve 404 px or 84.2 mm overall. The widths in the table exclude this margin except for the avatar, which includes it.
 
-**Backgrounds.** The linked files are transparent. Use full colour on white or ivory, [midnight blue](logo-options/variants/midnight/E.svg) or [black](logo-options/variants/black/E.svg) for single-colour work, and [white](logo-options/variants/white/E.svg) on uniform dark backgrounds. On uneven photographs use the [midnight panel](logo-options/variants/on-midnight/E.png), which includes the required margin. F also comes on [ivory](logo-options/avatar.svg). The gallery and kit offer these treatments for all six layouts.
+**Backgrounds.** The linked files are transparent. Use full colour on white or ivory, [midnight blue](logo-options/variants/midnight/primary.svg) or [black](logo-options/variants/black/primary.svg) for single-colour work, and [white](logo-options/variants/white/primary.svg) on uniform dark backgrounds. On uneven photographs use the [midnight panel](logo-options/variants/on-midnight/primary.png), which includes the required margin. The avatar also comes on [ivory](logo-options/avatar.svg). The gallery and kit offer these treatments for all five layouts.
 
-Use SVG for scalable artwork. The outlined letters require no installed fonts. The PNG files are 2,400 pixels wide, or 1,024 for F. Scale the entire signature together.
+Use SVG for scalable artwork. The outlined letters require no installed fonts. The PNG files are 2,400 pixels wide, or 1,024 for the avatar. Scale the entire signature together.
 
 ### Construction
 
-B2 and D2 use the same centred symbol at 42% of the name width. For C2, the name measures 80% of the symbol height and its baseline aligns with the lower edge of the blue bar. These are the middle column of the [proportion study](logo-options/proportions.pdf). The [nine original trials](logo-options/proportions.zip) remain available for comparison.
+The centred signature and stacked logo use the same centred symbol at 42% of the name width. In the horizontal logo, the name measures 80% of the symbol height and its baseline aligns with the lower edge of the blue bar. These are the middle column of the [proportion study](logo-options/proportions.pdf). The [nine original trials](logo-options/proportions.zip) remain available for comparison.
 
-**Horizontal spacing.** A, C2 and E leave a gap equal to one quarter of the symbol’s height between its right edge and the visible left edge of the G. In A, align the name and slogan on the left. The top of the G sits just below the top of the arch. The slogan baseline follows the lower edge of the blue bar, with room below for descenders. E uses C2 unchanged above a slogan that spans the full width of the symbol and name.
-
-At the A3 layout scale, a 79 px high symbol pairs with a 60 px name and a 22 px slogan. The visible gap is about 20 px. Scale the whole signature together.
+**Horizontal spacing.** In the primary signature and horizontal logo, leave a gap of one quarter of the symbol’s height between its right edge and the visible left edge of the G. The slogan spans the full width of the primary signature.
 
 For live text, set **Grottocenter** in Figtree Bold (700) with −0.02 em letter spacing. Set the slogan in Noto Sans Regular. Use midnight blue for both. In the compact 18 px menu trial, Figtree at weight 650 with normal spacing kept the name close to its original width. The [interactive study](wordmark-trials.html) records the alternatives. The website is maintained separately.
 
@@ -45,13 +42,13 @@ The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.tx
 
 ## Credits and partners
 
-Place “Un projet de l’association Wikicaves” at the bottom left of the descent poster, on the same line as the address. Place it below the address on the survey poster, video titles and opening and closing slides. The guide cover carries the credit above the date.
+On every poster, keep the question and bold invitation on the left. Centre “Un projet de l’association Wikicaves” below the blue, underlined grottocenter.org address beside the QR code. On video titles and opening and closing slides, the credit also follows the address. The guide cover carries the credit above the date.
 
 The [three layouts](logo-options/partner-options.pdf) were approved for this proposal on 22 December 2026. They use typeset names and are kept outside the logo kit. Check permission separately for any partner logos.
 
-1. **Project credit** is the default. Keep the existing footer. On a standalone graphic without a footer, place the Wikicaves credit beside E, outside its clear space.
+1. **Project credit** is the default. Keep the existing footer. On a standalone graphic without a footer, place the Wikicaves credit beside the primary signature, outside its clear space.
 2. **Acknowledging support** adds “Avec le soutien de l’UIS et de la FSE” on a closing slide or in a report when both organisations support the activity. Confirm the supporters for each event.
-3. **Association first** leads with Wikicaves for association meetings and invitations. Use C2 to identify Grottocenter as the project being presented.
+3. **Association first** leads with Wikicaves for association meetings and invitations. Use the horizontal logo to identify Grottocenter as the project being presented.
 
 ## Choices to review
 
@@ -64,7 +61,7 @@ The [three layouts](logo-options/partner-options.pdf) were approved for this pro
 
 ## Draft rules
 
-- **Type.** Oswald Bold for short display titles recalls Wikicaves. Noto Sans Regular and Bold echo the project’s PDF exports. In PowerPoint, each signature is a single transparent image with alt text. The slogan is part of E. The credit and campaign copy remain editable in Arial or Arial Narrow. Check font substitution before projecting on another system.
+- **Type.** Use [Figtree Bold for editorial headings](brand-guide/typography-en.png) and Noto Sans Regular and Bold for body text, captions and technical sheets. Set campaign questions in sentence case with Oswald SemiBold. Reserve uppercase Oswald Bold for emphatic headlines. A large title can end with a full stop or question mark in the same orange as the rope. Keep punctuation in the text colour in running copy. The website keeps its system fonts. In PowerPoint, each signature is a single transparent image with alt text. The slogan is part of the primary signature. The credit and campaign copy remain editable in Arial or Arial Narrow. Check font substitution before projecting on another system.
 - **Video.** The line and title enter during the first second, followed by four seconds of still reading time. The silent H.264 example is 1920 × 1080 at 25 fps. Leave space below the demonstration for captions when editing a full tutorial.
 
 ## Colour
@@ -74,7 +71,7 @@ Start with three colours for club posters, slides and tutorials. See the worked 
 | Colour | sRGB | Use |
 |---|---|---|
 | Ivory | `#FAF6EE` | Main background for text and illustrations |
-| Ink | `#3E2723` | Headings, body text, association credit and QR codes |
+| Ink | `#3E2723` | Headings, body text and QR codes |
 | Orange | `#F57C00` | Small accents on the rope, contribution badge, punctuation and motion |
 
 On ivory, ink has a contrast ratio of 12.82∶1 and orange 2.51∶1. Write instructions in ink so that readers can follow them without the orange accents.
@@ -83,7 +80,7 @@ Add these colours only for the roles below.
 
 | Colour | sRGB | Use |
 |---|---|---|
-| Brown | `#5D4037` | Captions, secondary text, grid and cave walls |
+| Brown | `#5D4037` | Captions, poster credits, secondary text, grid and cave walls |
 | Blue | `#056598` | Web addresses and underlined links on light backgrounds |
 | Midnight blue | `#09212B` | Grottocenter name and slogan, background for white logos |
 
@@ -109,7 +106,7 @@ Both A3 PDFs are screen proofs in RGB without bleed. The illustration supplies a
 
 ## Editing and rebuilding
 
-Edit the [shared palette](palette.mjs) and [signature artwork, slogan and credit](identity.mjs) to update the generated materials together. Edit [poster and guide text](layout.mjs), [layout](layout.css), [slide text](deck.mjs) or [timing](build.mjs). A rebuild replaces the generated files, including the PowerPoint, so save manual edits under another name.
+Edit the [shared palette](palette.mjs) and [signature artwork, slogan and credit](identity.mjs) to update the generated materials together. Edit the [shared poster footer](poster-footer.mjs), [poster and guide text](layout.mjs), [layout](layout.css), [slide text](deck.mjs) or [timing](build.mjs). A rebuild replaces the generated files, including the PowerPoint, so save manual edits under another name.
 
 Run these commands from this directory with Node.js 24 and FFmpeg with libx264 on the system path.
 

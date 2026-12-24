@@ -13,9 +13,13 @@ See the [roadmap to the first release](ROADMAP.md) for completed work, open deci
 
 [Contents and rebuild instructions](proposal/brand-guide/README.md)
 
+[Three A3 club posters in French](proposal/brand-guide/campaigns-fr.pdf) · [English edition](proposal/brand-guide/campaigns-en.pdf) · [Artwork and photo credits](proposal/assets/community/README.md)
+
+Pages 9–11 feature six documentary photographs from Grottocenter with individual CC BY-SA 3.0 credits. Four illustrations follow on pages 12–13. The [three invitations on page 15](proposal/brand-guide/grottocenter-v1-en.pdf#page=15) cover sharing club archives, clarifying a passage after a trip and exploring together across clubs.
+
 The A4 landscape guide is ready for Wikicaves review. Use the contents on page 2 to find a logo, prepare a poster or slide, read the example drawings or check credits before sharing.
 
-## Visual language · Step 6
+## Visual language · Step 6 (earlier studies)
 
 The [orange thread of contribution](proposal/visual-language/README.md#the-orange-thread-of-contribution) connects exploration to sharing. On the [A3 poster](proposal/poster-descent.pdf), the rope leads to the site's “+” beside “Partagez votre travail”.
 
@@ -38,7 +42,7 @@ Use the [site SVG](proposal/assets/grottocenter.svg) as the master for new mater
 
 The [communication palette](proposal/README.md#colour) uses the blue from the base of the emblem for links and web addresses. Technical drawings follow their own legend. The [palette review](audit/palette.md) and [blue review](audit/blue.md) record the measurements and subsequent corrections.
 
-**E is the primary signature** for covers, opening and closing slides, and video titles. The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B`. The French slogan runs below the symbol and name. The credit “Un projet de l’association Wikicaves” appears separately in the footer.
+Use the **primary signature** for posters, covers, opening and closing slides, and video titles. The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B`. The French slogan runs below the symbol and name. On posters, centre “Un projet de l’association Wikicaves” below grottocenter.org next to the QR code. Keep the question and bold invitation together on the left.
 
 [Logo gallery](proposal/logo-options/index.html) · [One-page overview](proposal/logo-options/logos.pdf) · [Minimum sizes, clear space and A4 print proof](proposal/logo-options/usage.pdf) · [Download the logo kit](proposal/logo-options/grottocenter-logos.zip)
 
@@ -48,12 +52,11 @@ The [three partner layouts](proposal/logo-options/partner-options.pdf) were appr
 
 | Artwork for light backgrounds | Vector | Transparent image |
 |---|---|---|
-| E · Primary signature with French slogan | [SVG](proposal/logo-options/banner-fr.svg) | [PNG](proposal/logo-options/banner-fr.png) |
-| A · Horizontal with French slogan | [SVG](proposal/assets/signature-fr.svg) | [PNG](proposal/assets/signature-fr.png) |
-| B2 · Centred with French slogan | [SVG](proposal/logo-options/centred-fr.svg) | [PNG](proposal/logo-options/centred-fr.png) |
-| C2 · Horizontal | [SVG](proposal/assets/grottocenter-horizontal.svg) | [PNG](proposal/assets/grottocenter-horizontal.png) |
-| D2 · Stacked | [SVG](proposal/logo-options/stacked.svg) | [PNG](proposal/logo-options/stacked.png) |
-| F · Square avatar | [SVG](proposal/logo-options/avatar-transparent.svg) | [PNG](proposal/logo-options/avatar-transparent.png) |
+| Primary signature with French slogan | [SVG](proposal/logo-options/banner-fr.svg) | [PNG](proposal/logo-options/banner-fr.png) |
+| Centred signature with French slogan | [SVG](proposal/logo-options/centred-fr.svg) | [PNG](proposal/logo-options/centred-fr.png) |
+| Horizontal logo | [SVG](proposal/assets/grottocenter-horizontal.svg) | [PNG](proposal/assets/grottocenter-horizontal.png) |
+| Stacked logo | [SVG](proposal/logo-options/stacked.svg) | [PNG](proposal/logo-options/stacked.png) |
+| Square avatar | [SVG](proposal/logo-options/avatar-transparent.svg) | [PNG](proposal/logo-options/avatar-transparent.png) |
 
 | Format | Samples |
 |---|---|

@@ -8,18 +8,18 @@ The [existing PowerPoint](../workshop.pptx) uses the updated survey crop in its 
 
 ## The orange thread of contribution
 
-Orange connects exploration, documentation and sharing. A caver follows a rope, records a traverse and shares a survey on Grottocenter. Choose the part of that sequence that helps the reader understand the next step.
+Orange connects trip planning, field notes and updates to a cave record. On familiar routes the contribution may be a correction, a new description or a dated observation. See the [community scenes](../assets/community/README.md) and [club campaigns](../brand-guide/campaigns-en.pdf). A caver follows a rope, records a traverse and shares a survey on Grottocenter. Choose the part of that sequence that helps the reader understand the next step.
 
-On the [public poster](../poster-descent.pdf), the rope continues beyond the illustration. It passes above the question and turns down to the orange “+” on the site's document icon. The badge lines up with the invitation to share.
+On the [public poster](../poster-descent.pdf), the rope continues beyond the illustration. It passes above the question and turns down to the orange “+” on the site's document icon. Centre the complete icon, including the badge, beside the two lines of text.
 
-> Vous avez topographié une grotte ?<br>
-> **Partagez votre travail** dans la fiche cavité.
+> Vous avez levé une topo ?<br>
+> **Partagez votre travail.**
 
 - **Invite a contribution.** Keep the question and action in dark type so the message survives in greyscale. Pair the “+” with a specific addition, such as a new document. Use the site's link badge when demonstrating how to associate an existing document.
 - **Keep the action clear.** Use a single continuous line in `#F57C00` where it leads naturally to the action. Leave the text, logo clear space and QR code clear. Keep addresses blue and underlined. Omit the line if it competes with the content.
 - **Teach a technique.** In a plan view or profile view, let the legend define the marks. Keep the dashed traverse, fine splays and continuous rigging rope inside their drawings. Never extend a survey leg to an icon or add a promotional line to a real survey.
 
-The [footer detail](contribution-detail.png), [design comparison](contribution-study.png) and [approved study](contribution-a3.pdf) record the choice. Use the generated A3 descent poster for future work.
+The [design comparison](contribution-study.png) shows how the thread connects the rope to the invitation. Check the [footer detail](contribution-detail.png) and [A3 study](contribution-a3.pdf) for spacing. Use the generated A3 descent poster for future work.
 
 ## Layout and hierarchy
 
@@ -30,11 +30,11 @@ Start with the task. The poster asks people to share a survey. The workshop slid
 | Grid | 6 columns, about 38.4 mm each | 12 columns, 96 px each |
 | Side margins | 17.5 mm | 92 px |
 | Gutter | 6.35 mm | 24 px |
-| Signature | A in the shallow header | C2 on internal slides, 292 px wide |
+| Signature | Primary signature in the header | Horizontal logo on internal slides, 292 px wide |
 | Oswald Bold | Invitation at about 88 pt | Plan and checklist at 86 px, rigging sheet at 79 px |
-| Noto Sans | Descent poster body at 25.5 pt, action at about 32 pt bold, link at 27 pt bold, credit at 18 pt | Legend and questions at 40 px, table values at 42 px, caption at 32 px |
+| Noto Sans | Descent poster question at 20 pt, action at 26 pt bold, link at 25 pt bold, credit at 14 pt | Legend and questions at 40 px, table values at 42 px, caption at 32 px |
 
-**Poster.** Align the header, headline, document icon and Wikicaves credit to the left margin, with optical adjustment for the large capitals. The illustration spans the sheet. Place the address next to the QR code on the right. The survey version uses a simpler footer with the address above the credit. Both A3 PDFs are screen proofs without print bleed. Check size and contrast on paper before printing a run.
+**Poster.** Align the header, headline and document icon to the left margin, with optical adjustment for the large capitals. The illustration spans the sheet. Keep the question above the bold action. Centre the Wikicaves credit under the address next to the QR code on every poster. Both A3 PDFs are screen proofs without print bleed. Check size and contrast on paper before printing a run.
 
 **Slide.** Use seven columns for the message and five for the image. Start the logo and plan 72 px below the top edge. In a checklist, allow 32 px between a 64 px icon and its label. Each row has 145 px of height. Shorten a long question or use another slide if a translation needs more room. Keep [logo clear space](../logo-options/usage.pdf) when adapting either format.
 

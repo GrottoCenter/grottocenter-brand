@@ -1,3 +1,4 @@
+import { checkPosterFooters } from './poster-footer.mjs'
 import { lang, campaign } from './language.mjs'
 import { writeFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
@@ -7,7 +8,7 @@ import { chromium } from 'playwright-core'
 import { guide, poster, video } from './layout.mjs'
 import { makeDeck } from './deck.mjs'
 import { colourVariables } from './palette.mjs'
-import { makeWordmarks, signatureVariables } from './identity.mjs'
+import { makeWordmarks } from './identity.mjs'
 import survey from './survey.mjs'
 
 await writeFile('assets/survey.svg',survey())
@@ -20,7 +21,7 @@ async function load(body, size, title, language=lang) {
   await page.setContent(`<!doctype html><html lang="${language}"><head>
     <meta charset="utf-8"><base href="${base}"><title>${title}</title>
     <link rel="stylesheet" href="layout.css">
-    <style>:root{${colourVariables}${signatureVariables}} @page{size:${size};margin:0}</style></head><body>${body}</body></html>`)
+    <style>:root{${colourVariables}} @page{size:${size};margin:0}</style></head><body>${body}</body></html>`)
   await page.evaluate(async () => {
     await document.fonts.ready
     if (document.querySelector('.mark') && !document.fonts.check('700 52px Figtree')) {
@@ -69,7 +70,7 @@ try {
   // Give the render page the same local origin as the assets.
   await page.goto(base + 'package.json')
   const logos = {}
-  for (const file of ['assets/grottocenter-horizontal', 'assets/signature-fr', 'logo-options/banner-fr']) {
+  for (const file of ['assets/grottocenter-horizontal', 'logo-options/banner-fr']) {
     await load(`<img src="${file}.svg" style="width:2400px">`, '2400px 600px', 'Grottocenter')
     const img = page.locator('img')
     const {width,height} = await img.boundingBox()
@@ -82,6 +83,7 @@ try {
   }
   for (const usePlan of [false,true]) {
     await load(poster(usePlan), '297mm 420mm', 'Grottocenter — '+campaign.title)
+    await page.evaluate(checkPosterFooters)
     await pdf(usePlan ? 'poster-survey.pdf' : 'poster-descent.pdf')
   }
   const qr = await page.locator('.qr').innerHTML()

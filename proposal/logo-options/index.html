@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grottocenter · Six logo layouts</title>
+<title>Grottocenter · Five logo layouts</title>
 <style>
 @font-face{font-family:Figtree;src:url(../node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:Noto;src:url(../node_modules/@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2)}
@@ -13,7 +13,7 @@ h1,b,h2,button,a{font-family:Figtree,"Segoe UI",sans-serif;font-weight:700}
 main{max-width:1586px;padding:38px 60px 30px;margin:auto}
 header,nav,footer,figcaption,.links,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 header{padding-bottom:23px;border-bottom:2px solid #09212b}
-header b,.key{font-size:16px;text-transform:uppercase;letter-spacing:.11em}
+header b{font-size:16px;text-transform:uppercase;letter-spacing:.11em}
 header b:before{content:"";display:inline-block;background:#f57c00;width:48px;height:5px;margin:0 15px 3px 0}
 h1{font-size:46px;line-height:1.1;margin:0;letter-spacing:-.032em}
 nav{padding:18px 0}
@@ -26,14 +26,17 @@ select{font:inherit;font-size:16px;background:white;color:#09212b;border:1px sol
 .art.panel{background:#e8e4de}
 .art.panel img{max-height:99%}
 a{text-underline-offset:4px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
-figure{margin:0;border-bottom:1px solid #c6cfce;padding:16px 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:32px}
+figure:nth-child(-n+2){grid-column:span 3}
+figure{grid-column:span 2;margin:0;border-bottom:1px solid #c6cfce;padding:16px 0}
 figcaption{justify-content:flex-start;gap:12px;margin-bottom:12px}
 h2{font-size:21px;margin:0;letter-spacing:-.01em}
-.key{color:#056598}
 .use{color:#5d4037;font-size:16px;margin-left:auto}
 .art{display:flex;align-items:center;justify-content:center;gap:30px;height:215px;background:var(--field,#faf6ee)}
-figure[data-short="D2"] .art,figure[data-min="144"] .art{height:248px}
+figure:nth-child(-n+2) .art{height:414px}
+figure:nth-child(n+3) .art{height:290px}
+figure:nth-child(n+3) figcaption{align-items:flex-start;flex-direction:column;gap:3px}
+figure:nth-child(n+3) .use{margin-left:0}
 .art img{max-width:min(var(--width,100%),var(--limit));max-height:var(--height,100%);object-fit:contain}
 .avatar{background:#fff;outline:1px solid #e8e4de;outline-offset:-1px}
 .avatar img{--limit:30%}
@@ -44,10 +47,11 @@ figure[data-short="D2"] .art,figure[data-min="144"] .art{height:248px}
 footer{font-size:16px;padding-top:20px;color:#5d4037}
 @media screen and (max-width:1200px){
   main{padding:25px}.grid{column-gap:20px}.use{font-size:14px}
-  .art{height:200px}h1{font-size:34px}
+  figure:nth-child(n) .art{height:210px}h1{font-size:34px}
 }
 @media screen and (max-width:920px){
   .grid{grid-template-columns:1fr}main{max-width:750px;padding:20px 15px}
+  figure:nth-child(n){grid-column:1}
   .use{margin-left:0}figcaption{row-gap:3px}
   nav{background:#fff;border-bottom:1px solid #c6cfce;padding:12px 0}
   .controls{gap:9px}.art{height:168px}
@@ -60,7 +64,8 @@ footer{font-size:16px;padding-top:20px;color:#5d4037}
   nav,.links{display:none}
   .art img{--width:100%}
   .art:not(.avatar,.reverse,.panel){background:#faf6ee}
-  .art{height:210px}
+  figure:nth-child(n) .art{height:300px}
+  figure:nth-child(-n+2) .art{height:425px}
 }
 </style>
 </head>
@@ -82,32 +87,28 @@ footer{font-size:16px;padding-top:20px;color:#5d4037}
   <div class="controls"><a href="logos.pdf">Layouts</a><a href="usage.pdf">Size and colour guide</a><a href="proportions.pdf">Compare proportions</a><a href="grottocenter-logos.zip" download>Download kit</a></div>
 </nav>
 <div class="grid">
-  <figure data-min="360" data-panel="404" data-short="C2">
-    <figcaption><b class="key">E</b><h2>Primary signature</h2><span class="use">Covers, video and closing slides</span></figcaption>
+  <figure data-id="primary" data-min="360" data-panel="404" data-short="Horizontal logo">
+    <figcaption><h2>Primary signature</h2><span class="use">Posters, covers and video titles</span></figcaption>
     <div class="art" style="--limit:83%;--height:75%"><img lang="fr" alt="Grottocenter. Partager, comprendre et protéger le monde souterrain." src="banner-fr.svg"></div>
   </figure>
-  <figure data-min="455" data-panel="506" data-short="C2">
-    <figcaption><b class="key">A</b><h2>Shallow header</h2><span class="use">Posters and wide headers</span></figcaption>
-    <div class="art" style="--limit:86%"><img lang="fr" alt="Grottocenter. Partager, comprendre et protéger le monde souterrain." src="../assets/signature-fr.svg"></div>
-  </figure>
-  <figure data-min="360" data-panel="440" data-short="D2">
-    <figcaption><b class="key">B2</b><h2>Centred with slogan</h2><span class="use">Centred compositions</span></figcaption>
+  <figure data-id="centred" data-min="360" data-panel="440" data-short="Stacked logo">
+    <figcaption><h2>Centred signature</h2><span class="use">Centred covers with the slogan</span></figcaption>
     <div class="art" style="--limit:79%;--height:66%"><img lang="fr" alt="Grottocenter. Partager, comprendre et protéger le monde souterrain." src="centred-fr.svg"></div>
   </figure>
-  <figure data-min="144" data-panel="162" data-short="F">
-    <figcaption><b class="key">C2</b><h2>Horizontal</h2><span class="use">Navigation and partner lists</span></figcaption>
+  <figure data-id="horizontal" data-min="144" data-panel="162" data-short="Square avatar">
+    <figcaption><h2>Horizontal logo</h2><span class="use">Navigation and partner lists</span></figcaption>
     <div class="art" style="--limit:71%"><img alt="Grottocenter" src="../assets/grottocenter-horizontal.svg"></div>
   </figure>
-  <figure data-min="120" data-panel="153" data-short="F">
-    <figcaption><b class="key">D2</b><h2>Stacked</h2><span class="use">Narrow columns and square formats</span></figcaption>
+  <figure data-id="stacked" data-min="120" data-panel="153" data-short="Square avatar">
+    <figcaption><h2>Stacked logo</h2><span class="use">Narrow columns and square formats</span></figcaption>
     <div class="art" style="--limit:74%;--height:62%"><img alt="Grottocenter" src="stacked.svg"></div>
   </figure>
-  <figure data-min="48" data-panel="48">
-    <figcaption><b class="key">F</b><h2>Symbol alone</h2><span class="use">Square and circular profile images</span></figcaption>
+  <figure data-id="avatar" data-min="48" data-panel="48">
+    <figcaption><h2>Square avatar</h2><span class="use">Square and circular profile images</span></figcaption>
     <div class="art avatar" style="--height:81%"><img alt="Grottocenter" src="avatar.svg"><img alt="Circular crop" src="avatar.svg"></div>
   </figure>
 </div>
-<footer><span>Leave half the symbol’s height clear around the artwork. Use C2 or D2 when the slogan is hard to read.</span><span>F is available on ivory or transparent.</span></footer>
+<footer><span>Leave half the symbol’s height clear around the artwork. Use the horizontal or stacked logo if the slogan is hard to read.</span><span>The avatar is available on ivory or transparent.</span></footer>
 <div class="links"><a href="partner-options.pdf">Credits and partners</a><a href="CREDITS.txt">Logo credits · CC BY-SA 4.0</a><a href="proportions.zip" download>Download the nine size and alignment trials</a></div>
 </main>
 <script>
@@ -149,7 +150,7 @@ function sizes(){
 function redraw(){
   const dark=mode.value==='white',panel=mode.value==='on-midnight'
   for(const box of art){
-    const id=box.querySelector('.key').textContent
+    const id=box.dataset.id
     const file=mode.value==='colour'?box.dataset.source:'variants/'+mode.value+'/'+id+'.svg'
     for(const img of box.querySelectorAll('img')){img.onload=measure;img.src=file}
     box.querySelector('.art').classList.toggle('reverse',dark)

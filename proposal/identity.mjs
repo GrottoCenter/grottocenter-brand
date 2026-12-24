@@ -7,16 +7,10 @@ export const slogan = t("Partager, comprendre et protéger le monde souterrain."
 export const credit = t("Un projet de l’association Wikicaves", "A Wikicaves project")
 export const tracking = -0.02
 
-// Horizontal signature with slogan (A), in units of one symbol height. The gap starts at the
-// visible edge of the G. Live text also has a 0.035 em left side bearing.
-export const signature = {
-  aspect: 195.56 / 126.36, gap: 0.25,
-  nameSize: 60 / 79, sloganSize: 22 / 79,
-  nameTop: 2 / 79, baseline: 78 / 79
-}
-export const stackedSymbolFraction = .42 // B2 and D2, relative to name width
+export const signature = {aspect: 195.56 / 126.36, gap: 0.25}
+export const stackedSymbolFraction = .42 // Relative to the name width.
 
-// C2 and E align the baseline with the bottom of the blue bar. Allow the
+// Align the baseline with the bottom of the blue bar. Allow the
 // round letters to extend a little below that baseline in the viewBox.
 export function horizontalLogo(symbol, name, {fraction = .80, line} = {}) {
   const left = symbol.width + symbol.height * signature.gap
@@ -26,19 +20,12 @@ export function horizontalLogo(symbol, name, {fraction = .80, line} = {}) {
   const width = left + scale * name.width
   if (!line) return svg(width, y + name.height * scale, art)
 
-  // E adds a full-width slogan below the same artwork as C2.
+  // The primary signature adds the slogan below the horizontal logo.
   const lineY = symbol.height * 1.24
   const lineScale = width / line.width
   const banner = art + `\n<g transform="translate(0 ${lineY}) scale(${lineScale})">${line.art}</g>`
   return svg(width, lineY + line.height * lineScale, banner, 'Grottocenter — ' + slogan)
 }
-
-export const signatureVariables = [
-  `--tracking:${tracking}em`,
-  `--symbol-height:${1 / signature.nameSize}em`,
-  `--symbol-gap:${signature.gap / signature.nameSize - 0.035}em`,
-  `--slogan-size:${signature.sloganSize / signature.nameSize}em`
-].join(';')
 
 // Keep the shaped kerning when converting text to portable artwork.
 export function outline(font, text, letterSpacing = 0) {
@@ -77,19 +64,9 @@ export async function makeWordmarks() {
   const emblem = await readFile('assets/grottocenter.svg', 'utf8')
   const paths = emblem.slice(emblem.indexOf('<path'), emblem.indexOf('</svg>'))
   const symbolHeight = 126.36
-  const left = 195.56 + symbolHeight * signature.gap
   const symbol = {width:195.56, height:symbolHeight, art:paths}
   await writeFile('assets/grottocenter-horizontal.svg', horizontalLogo(symbol, wordmark))
 
   const line = outline(noto, slogan)
   await writeFile('logo-options/banner-fr.svg',horizontalLogo(symbol, wordmark, {line}))
-  const nameScale = symbolHeight * signature.nameSize / figtree.unitsPerEm
-  const lineScale = symbolHeight * signature.sloganSize / noto.unitsPerEm
-  const lineTop = symbolHeight * signature.baseline - line.baseline * lineScale
-  const full = paths + `
-<g transform="translate(${left} ${symbolHeight * signature.nameTop}) scale(${nameScale})">${name}</g>
-<g transform="translate(${left} ${lineTop}) scale(${lineScale})">${line.art}</g>`
-  const fullWidth = left + Math.max(width * nameScale, line.width * lineScale)
-  const fullHeight = Math.max(symbolHeight, lineTop + line.height * lineScale)
-  await writeFile('assets/signature-fr.svg', svg(fullWidth, fullHeight, full, 'Grottocenter — ' + slogan))
 }

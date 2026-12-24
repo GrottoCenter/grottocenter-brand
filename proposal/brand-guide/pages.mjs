@@ -1,9 +1,9 @@
-import { lang, t, campaign, view, uses as logoUses } from '../language.mjs'
+import { lang, t, campaign, uses as logoUses } from '../language.mjs'
 import { logos } from '../logo-options/variants.mjs'
 import { credit, slogan } from '../identity.mjs'
-import { palette, surveyColours } from '../palette.mjs'
+import { palette } from '../palette.mjs'
+import { communityPages, headline, questionTitle } from './community.mjs'
 import { poster } from '../layout.mjs'
-import { icons, icon, slide, rigging } from '../visual-language/lessons.mjs'
 
 const source = 'https://github.com/GrottoCenter/grottocenter-brand'
 const commons = 'https://commons.wikimedia.org/wiki/File:Logo_Grottocenter_vectoriel.svg'
@@ -14,8 +14,8 @@ const dot = '<span class="spot">.</span>'
 const image = (path, alt) => `<img src="${path}" alt="${alt}">`
 const logo = (id, mode) => {
   const name = mode ? `variants/${mode}/${id}` : logos.find(l => l.id===id).file
-  return image(`logo-options/${name}.svg`, id==='F' ? t("Symbole Grottocenter", "Grottocenter emblem") :
-    ['A','E','B2'].includes(id) ? `Grottocenter — ${slogan}` : 'Grottocenter')
+  return image(`logo-options/${name}.svg`, id==='avatar' ? t("Symbole Grottocenter", "Grottocenter emblem") :
+    ['primary','centred'].includes(id) ? `Grottocenter — ${slogan}` : 'Grottocenter')
 }
 const descent = image('assets/descent-v2.png',t("Un spéléologue descend un puits sur une corde orange", "Illustration of a caver descending a shaft on an orange rope"))
 const note = (title, text) => `<div class="note"><h3>${title}</h3><p>${text}</p></div>`
@@ -29,13 +29,13 @@ add(t("Identité", "Identity"),t("La signature principale", "The primary signatu
   <div class="identity">
     <div>
       <div class="construction">
-        <div class="safe">${logo('E')}<span>½ H</span><i>H</i></div>
+        <div class="safe">${logo('primary')}<span>½ H</span><i>H</i></div>
       </div>
-      <p class="caption">${t("E &nbsp; / &nbsp; Le cadre en pointillé délimite la zone de protection. H correspond à la hauteur du symbole, du sommet de l’arche au bas de la barre bleue.", "E &nbsp; / &nbsp; The dashed outline marks the minimum clear space. H is the height of the emblem, from the top of the arch to the bottom of the blue bar.")}</p>
+      <p class="caption">${t("Le cadre en pointillé délimite la zone de protection. H correspond à la hauteur du symbole, du sommet de l’arche au bas de la barre bleue.", "The dashed outline marks the minimum clear space. H is the height of the emblem, from the top of the arch to the bottom of the blue bar.")}</p>
     </div>
     <div class="notes">
-      ${note(t("La signature E", "Start with E"),
-        t("Utilisez la signature complète en couverture, en ouverture et en fin de présentation, ainsi que dans les génériques. Gardez le slogan avec le nom.", "Use the full signature on covers, opening and closing slides and video titles. Keep the slogan with the name."))}
+      ${note(t("Quand l’utiliser", "When to use it"),
+        t("Utilisez la signature principale sur les affiches et les couvertures, en début et en fin de présentation et dans les génériques. Gardez le slogan avec le nom.", "Use the primary signature on posters, covers, opening and closing slides and video titles. Keep the slogan with the name."))}
       ${note(t("Une marge de ½ H", "Allow half an H"),
         t("Réservez au moins ½ H autour de la signature, slogan compris. Gardez textes, photos, logos partenaires et bords de page hors de cette zone.", "Leave at least ½ H on every side of the complete signature, including the slogan. Keep type, images, partner marks and page edges outside this space."))}
       ${note(t("Mise à l’échelle", "Scale as one piece"),
@@ -45,51 +45,50 @@ add(t("Identité", "Identity"),t("La signature principale", "The primary signatu
   <div class="stripe"><b>${t("Taille minimale", "At minimum size")}</b><span>${t("360 px + 22 px de chaque côté = 404 px", "360 px + 22 px on each side = 404 px")}</span><span>${t("75 mm + 4,6 mm de chaque côté = 84,2 mm", "75 mm + 4.6 mm on each side = 84.2 mm")}</span></div>`)
 
 const uses = {
-  E:t("Couvertures, début et fin de présentation", "Covers, openings and closing slides"),
-  A:t("En-têtes des affiches", "Shallow poster headers"),
-  B2:t("Couvertures centrées avec slogan", "Centred covers with the slogan"),
-  C2:t("Diapos, menus et partenaires", "Content slides, navigation and partner lists"),
-  D2:t("Colonnes et formats carrés", "Narrow columns and square layouts"),
-  F:t("Profils et cadrages circulaires", "Profile pictures and circular crops")
+  primary:t("Affiches, couvertures et génériques", "Posters, covers and video titles"),
+  centred:t("Compositions centrées avec slogan", "Centred covers and layouts with the slogan"),
+  horizontal:t("Menus, diapos et partenaires", "Menus, slides and partner lists"),
+  stacked:t("Colonnes et formats carrés", "Columns and square layouts"),
+  avatar:t("Profils carrés ou circulaires", "Square or circular profiles")
 }
 add(t("Identité", "Identity"),t("Quel logo choisir ?", "Which logo fits?"),`
   <div class="catalogue">
     ${logos.map(l=>`<div class="option">
       <div class="sample logo-${l.id}">${logo(l.id)}</div>
-      <div><h3>${l.id} &nbsp;·&nbsp; ${logoUses[l.id]}</h3><p>${uses[l.id]}</p>
+      <div><h3>${logoUses[l.id]}</h3><p>${uses[l.id]}</p>
       <b>${l.px} px &nbsp; / &nbsp; ${l.mm} mm</b></div></div>`).join('')}
   </div>
   <div class="duo small">
     ${note(t("Largeurs minimales", "Minimum artwork widths"),
-        t("Ajoutez la zone de protection aux largeurs indiquées. F l’intègre déjà. Agrandissez le logo pour une projection ou une enseigne.", "Add clear space to these widths. F already includes it. Check the result at reading distance and enlarge it for projection or signage."))}
+        t("Ajoutez la zone de protection aux largeurs indiquées. L’avatar l’intègre déjà. Agrandissez le logo pour une projection ou une enseigne.", "Add clear space to these widths. The avatar already includes it. Check the result at reading distance and enlarge it for projection or signage."))}
     ${note(t("Si le slogan devient illisible", "When the slogan is hard to read"),
-        t("Passez de E ou A à C2, ou de B2 à D2. Imprimez la page 2 de logo-options/usage.pdf à 100 % et vérifiez la règle de 50 mm.", "Switch from E or A to C2, or from B2 to D2. Print page 2 of logo-options/usage.pdf at 100% and check its 50 mm ruler."))}
+        t("Choisissez le logo horizontal ou vertical. Imprimez la page 2 de logo-options/usage.pdf à 100 % et vérifiez la règle de 50 mm.", "Use the horizontal or stacked logo. Print page 2 of logo-options/usage.pdf at 100% and check its 50 mm ruler."))}
   </div>`)
 
 add(t("Identité", "Identity"),t("Fonds et déclinaisons", "Backgrounds and artwork"),`
   <div class="modes">
-    <div><div class="artwell light">${logo('E')}</div>${note(t("Couleurs d’origine", "Full colour"),
+    <div><div class="artwell light">${logo('primary')}</div>${note(t("Couleurs d’origine", "Full colour"),
         t("Sur fond blanc ou ivoire, associez le symbole tricolore au lettrage bleu nuit. Conservez les trois couleurs du symbole.", "Use the original emblem and midnight lettering on white or ivory. Keep all three emblem colours intact."))}</div>
-    <div><div class="artwell split">${logo('C2','midnight')}${logo('C2','black')}</div>${note(t("Une seule encre", "One ink"),
+    <div><div class="artwell split">${logo('horizontal','midnight')}${logo('horizontal','black')}</div>${note(t("Une seule encre", "One ink"),
         t("Choisissez le bleu nuit en monochrome et le noir pour la photocopie. Vérifiez les détails sur papier.", "Choose midnight blue for a single-colour layout or solid black for a photocopy. Check the fine details on paper."))}</div>
-    <div><div class="artwell dark">${logo('E','white')}</div>${note(t("Blanc sur fond sombre", "White on dark"),
+    <div><div class="artwell dark">${logo('primary','white')}</div>${note(t("Blanc sur fond sombre", "White on dark"),
         t("Sur un fond sombre uniforme, utilisez la version blanche transparente. Gardez les mêmes marges qu’en couleurs.", "Use the transparent white version on a uniform dark field. Allow the same clear space as for full colour."))}</div>
-    <div><div class="artwell texture">${descent}${logo('E','on-midnight')}</div>${note(t("Sur une image chargée", "On a busy image"),
+    <div><div class="artwell texture">${descent}${logo('primary','on-midnight')}</div>${note(t("Sur une image chargée", "On a busy image"),
         t("Utilisez le cartouche bleu nuit fourni. La marge intégrée préserve la lisibilité du nom sur un fond texturé ou contrasté.", "Use the supplied midnight panel. Its built-in margin protects the lettering against texture and changes in tone."))}</div>
   </div>
-  <p class="footnote"><b>${t("Formats", "File choice")}</b> &nbsp; ${t("Utilisez le SVG pour des contours nets à toute taille. Les PNG mesurent 2 400 px de large, ou 1 024 px pour F.", "Use SVG for sharp edges at any size. The PNG alternatives are 2,400 px wide, or 1,024 px for F.")}</p>`)
+  <p class="footnote"><b>${t("Formats", "File choice")}</b> &nbsp; ${t("Utilisez le SVG pour des contours nets à toute taille. Les PNG mesurent 2 400 px de large, ou 1 024 px pour l’avatar.", "Use SVG for sharp edges at any size. The PNG alternatives are 2,400 px wide, or 1,024 px for the avatar.")}</p>`)
 
 add(t("Identité", "Identity"),t("Wikicaves et partenaires", "Wikicaves and partners"),`
   <div class="roles">
-    <div class="byline" lang="${lang}">${logo('E')}<div>${t("Un projet de<br>l’association", "A project of")}<strong>Wikicaves</strong></div></div>
+    <div class="byline" lang="${lang}">${logo('primary')}<div>${t("Un projet de<br>l’association", "A project of")}<strong>Wikicaves</strong></div></div>
     ${note(t("Crédit du projet", "Project credit"),
-        t("Placez « Un projet de l’association Wikicaves » en pied de page. Si le visuel en est dépourvu, ajoutez le crédit à côté de E, hors de la zone de protection.", "Use “A Wikicaves project” in the footer by default. On a graphic without a footer, place it beside E, outside the clear space."))}
-    <div class="byline dark" lang="${lang}">${logo('E','white')}<div>${credit}<strong>${campaign.support}</strong></div></div>
+        t("En pied de page, centrez « Un projet de l’association Wikicaves » sous grottocenter.org. Sans pied de page, placez le crédit à côté de la signature principale, hors de sa zone de protection.", "Centre “A Wikicaves project” below grottocenter.org in the footer. Without a footer, place the credit beside the primary signature, outside the clear space."))}
+    <div class="byline dark" lang="${lang}">${logo('primary','white')}<div>${credit}<strong>${campaign.support}</strong></div></div>
     ${note(t("Soutiens confirmés", "Confirmed support"),
         t("Ce modèle convient à la dernière diapo ou à un rapport si les deux organismes soutiennent l’action. Ne citez que les soutiens confirmés pour l’événement.", "Use this example on a closing slide or in a report only when both organisations support the activity. Name the actual supporters of each event."))}
-    <div class="byline host" lang="${lang}"><div><strong>${t("Association Wikicaves", "Wikicaves Association")}</strong>${t("Assemblée générale", "General meeting")}</div><div>${t("Projet présenté", "Featured project")}${logo('C2')}</div></div>
+    <div class="byline host" lang="${lang}"><div><strong>${t("Association Wikicaves", "Wikicaves Association")}</strong>${t("Assemblée générale", "General meeting")}</div><div>${t("Projet présenté", "Featured project")}${logo('horizontal')}</div></div>
     ${note(t("Wikicaves en premier", "Association first"),
-        t("Pour les réunions et invitations de l’association, mettez Wikicaves en tête. Identifiez le projet présenté avec une seule signature C2.", "Lead with Wikicaves for association meetings and invitations. Use C2 once to identify Grottocenter as the project being presented."))}
+        t("Pour les réunions et invitations de l’association, mettez Wikicaves en tête. Utilisez le logo horizontal une seule fois pour identifier le projet.", "Lead with Wikicaves for association meetings and invitations. Use the horizontal logo once to identify Grottocenter as the project being presented."))}
   </div>
   <p class="footnote">${t("Ces exemples utilisent les noms en toutes lettres. Vérifiez les autorisations et les marges avant d’ajouter un logo partenaire.", "These examples use names in plain text. Check permission and spacing before adding a partner logo.")}</p>`)
 
@@ -101,7 +100,7 @@ add(t("Couleurs et typographie", "Colour and type"),t("Le rôle des couleurs", "
   <div class="core-colours">
     ${colour('paper',t("Ivoire", "Ivory"),t("Fond des affiches et des diapos.", "Background for posters and slides."))}
     ${colour('ink',t("Brun encre", "Ink"),t("Titres, texte, consignes et codes QR.", "Headings, body text and QR codes."))}
-    ${colour('orange',"Orange",t("Par touches pour la corde, le « + » ou le point final.", "Small accents on the rope, the “+” or the full stop."))}
+    ${colour('orange',"Orange",t("Le fil, le « + » et la ponctuation des grands titres.", "The rope, the “+” and punctuation in large headings."))}
   </div>
   <h3 class="palette-heading">${t("Couleurs secondaires", "Secondary colours")}</h3>
   <div class="support-colours">
@@ -111,30 +110,36 @@ add(t("Couleurs et typographie", "Colour and type"),t("Le rôle des couleurs", "
   </div>
   <div class="palette-notes">
     <div class="colour-example">
-      <strong class="display">${t("Atelier topo", "Survey workshop")}${dot}</strong>
-      <p>${t("Apportez vos carnets de terrain.", "Bring your field notes.")}</p>
+      <strong class="display">${t("Sortie du club", "Club trip")}${dot}</strong>
+      <p>${t("Consultez la fiche avant de partir.", "Read the cave page before you go.")}</p>
       <a href="${site}">grottocenter.org</a>
     </div>
     ${note(t("Lisibilité sur ivoire", "Legibility on ivory"),
       t("Le contraste atteint 12,82 pour le brun encre, 5,87 pour le bleu et 2,51 pour l’orange. Écrivez les consignes en brun encre.", "Contrast ratios are 12.82∶1 for ink, 5.87∶1 for blue and 2.51∶1 for orange. Set instructions in ink."))}
     ${note(t("Sur une topo", "On a survey"),
-      t(`Gardez les couleurs et la légende d’origine. <a href="#p12">Page 12</a>, le style et l’épaisseur des traits distinguent les visées en orange foncé #${surveyColours.traverse}.`, `Keep the original colours and key. On <a href="#p12">page 12</a>, line style and weight distinguish legs from splays in deep orange #${surveyColours.traverse}.`))}
+      t("Conservez les couleurs, la légende et les crédits du document. Placez les éléments de campagne à l’extérieur du dessin.", "Keep the document’s colours, key and credits. Place campaign elements outside the drawing."))}
   </div>`)
 add(t("Couleurs et typographie", "Colour and type"),t("La typographie en pratique", "Typography in use"),`
   <div class="specimens">
-    <div class="live" lang="${lang}">Grottocenter</div>
-    ${note(t("Figtree gras · 700", "Figtree Bold · 700"),
-        t("Privilégiez le logo fourni. Pour le nom en texte éditable, utilisez le bleu nuit et un interlettrage de −0,02 em. Composez le slogan en Noto Sans normal.", "Use the supplied logo wherever possible. For the live name, set tracking to −0.02 em and use midnight blue. The slogan uses Noto Sans Regular."))}
-    <div class="headline" lang="${lang}">${campaign.title}${dot}</div>
-    ${note(t("Oswald gras · 700", "Oswald Bold · 700"),
-        t("Rédigez des titres courts en capitales. Sur l’affiche A3, l’invitation tient sur une ligne. Un point orange peut terminer le titre.", "Use short, uppercase headlines. Give the invitation one line on the A3 poster. An orange full stop can punctuate the heading."))}
-    <div class="bodytype" lang="${lang}">${campaign.question}<br><b>${campaign.action}</b><br>${campaign.where}</div>
+    <div class="display-samples">
+      <div class="call">${headline(campaign.title)}</div>
+      <div class="ask">${headline(questionTitle)}</div>
+    </div>
+    ${note(t("Oswald · 600 et 700", "Oswald · 600 and 700"),
+      t("Sur les affiches, privilégiez les minuscules en demi-gras (600). Réservez les capitales en gras (700) aux accroches fortes. Dans un grand titre, le point final ou le point d’interrogation peut reprendre l’orange du fil.", "On posters, use sentence case in semibold (600). Reserve bold capitals (700) for short, emphatic headlines. In a large heading, the full stop or question mark can pick up the orange of the rope."))}
+    <div class="editorial">${t("Par les spéléos,<br>pour les spéléos", "By cavers,<br>for cavers")}${dot}</div>
+    ${note("Figtree · 700",
+      t("Pour les titres de la plaquette et des publications, reprenez la police du nom Grottocenter. Pour le logo, utilisez la signature fournie.", "Use the typeface of the Grottocenter name for headings in guides and publications. Use the supplied artwork for the logo."))}
+    <div class="bodytype">${campaign.question}<br><b>${campaign.action}</b></div>
     ${note(t("Noto Sans · 400 et 700", "Noto Sans · 400 and 700"),
-        t("Composez les questions, légendes et consignes comme des phrases. Mettez l’action en gras et vérifiez la lisibilité en niveaux de gris.", "Use sentence case for questions, captions and instructions. Set the action in bold. Keep the wording clear when printed in greyscale."))}
-    <div class="office" lang="${lang}"><b>${campaign.check}</b><br>${campaign.who}</div>
-    ${note(t("Présentations modifiables", "Editable presentations"),
-        t("Utilisez Arial Narrow pour les titres et Arial pour le texte. Insérez la signature en une seule image avec un texte alternatif. Vérifiez les polices avant la projection.", "Use Arial Narrow for titles and Arial for body text. Insert the signature as one image with alt text. Check font substitution before projecting."))}
+      t("Composez les textes, légendes et fiches techniques en 400 et les actions en gras. La ponctuation garde la couleur du texte.", "Use regular type (400) for body text, captions and technical sheets. Keep punctuation the same colour as the text. Use bold for an action or a key detail."))}
+  </div>
+  <div class="type-platforms">
+    <p><b>${t("Site web", "Website")}</b> ${t("Conservez les polices de l’appareil.", "Keep the device’s system fonts.")}</p>
+    <p><b>${t("Diapos modifiables", "Editable slides")}</b> ${t("Arial Narrow pour les titres, Arial pour le texte. Insérez le logo en une seule image.", "Use Arial Narrow for headings and Arial for body text. Insert the logo as a single image.")}</p>
   </div>`)
+
+communityPages(add)
 
 add(t("Campagne", "Campaign"),t("Le fil orange de la contribution", "The orange thread of contribution"),`
   <div class="thread-page">
@@ -143,87 +148,41 @@ add(t("Campagne", "Campaign"),t("Le fil orange de la contribution", "The orange 
       ${note(t("Depuis la grotte", "Start underground"),
         t("La corde guide le regard dans le puits. Prolongez-la sur la page si elle mène naturellement à une action.", "The rope gives the eye a route through the shaft. Continue it onto the page when it leads naturally to an action."))}
       ${note(t("De la topo au partage", "Ask, then invite"),
-        t("Demandez au lecteur s’il a topographié une grotte. Le fil passe au-dessus de la question et rejoint le « + » à hauteur de « Partagez votre travail ».", "Ask readers if they have surveyed a cave. Invite them to share their work. The line turns above the question and meets the “+” beside “Share your work”."))}
+        t("Demandez au lecteur s’il a topographié une grotte. Centrez le pictogramme sur les deux lignes du message. Le fil rejoint le « + » en haut à droite.", "Ask readers if they have surveyed a cave. Centre the icon beside both lines of copy. The thread meets the “+” in the top right corner."))}
       ${note(t("Les repères du site", "Match the site"),
-        t("Le « + » signale l’ajout d’un document. Le maillon sert à associer un document existant. Laissez le texte et le code QR dégagés.", "Use “+” for a new document and the link badge to associate an existing one. Keep the line clear of text and the QR code."))}
+        t("Le « + » ajoute un document, un commentaire ou une entrée. Le maillon associe un document existant. Laissez le code QR dégagé.", "Use “+” to add a document, comment or entrance. Use the link icon for an existing document. Keep the text and QR code clear."))}
       ${note(t("Sur une topo", "Let the drawing speak"),
         t("La légende donne leur sens aux traits orange. Gardez le fil de la contribution en dehors du dessin technique.", "On a technical plan, let the legend define the orange marks. Keep the promotional line outside the drawing."))}
     </div>
   </div>`)
 
-add(t("Campagne", "Campaign"),t("Deux affiches A3", "Two A3 posters"),`
+add(t("Campagne", "Campaign"),t("L’affiche de la descente", "The descent poster"),`
   <div class="posters">
     ${sheet('mini',poster())}
-    ${sheet('mini',poster(true))}
     <div class="notes">
-      ${note(t("Grand public", "Public events"),
-        t("La descente attire le regard. Alignez le pictogramme et le crédit à gauche. Placez l’adresse près du code QR.", "Use the descent to draw attention to the invitation. Align the icon and project credit with the left margin. Set the address beside the QR code."))}
-      ${note(t("Ateliers en club", "Club workshops"),
-        t("Pour apprendre à lire une topo, mettez le plan en avant. Placez l’adresse au-dessus du crédit.", "Lead with the survey when the audience is learning to read a plan. The address sits above the credit."))}
+      ${note(t("Rencontres spéléos", "Caving events"),
+        t("La descente attire le regard. À gauche, posez la question puis indiquez l’action en gras. À droite, centrez le crédit Wikicaves sous l’adresse, près du code QR.", "Use the descent to draw attention to the invitation. On the left, follow the question with the action in bold. On the right, centre the Wikicaves credit under the address beside the QR code."))}
       ${note(t("Six colonnes", "Six columns"),
-        t("Utilisez A en tête. Prévoyez des marges de 17,5 mm et des gouttières de 6,35 mm. L’image va jusqu’aux bords.", "Use A in the shallow header. Allow 17.5 mm side margins and 6.35 mm gutters. Run the image to both edges."))}
+        t("Placez la signature principale en haut. Marges de 17,5 mm et gouttières de 6,35 mm. L’image va jusqu’aux bords.", "Place the primary signature at the top. Allow 17.5 mm side margins and 6.35 mm gutters. Run the image to both edges."))}
       ${note(t("Au format A3", "At full size"),
-        t("Comptez environ 88 pt pour le titre, 25 pt pour le texte et 18 pt pour le crédit. Testez le code QR sur papier.", "Set the heading at about 88 pt and the body at 25 pt. Keep the credit at 18 pt. Check the QR code on the print."))}
+        t("Comptez environ 88 pt pour le titre, 20 pt pour la question, 26 pt pour l’action et 14 pt pour le crédit. Testez le code QR sur papier.", "Set the heading at about 88 pt, the question at 20 pt, the action at 26 pt and the credit at 14 pt. Check the QR code on the print."))}
     </div>
   </div>`)
-
-add(t("Campagne", "Campaign"),t("Une diapo d’atelier", "A workshop slide"),`
-  <div class="workshop">
-    ${sheet('checklist',slide)}
-    <div class="notes">
-      ${note(t("Douze colonnes", "Twelve columns"),
-        t("Sur 1 600 × 900 px, prévoyez des marges de 92 px et des gouttières de 24 px. Réservez sept colonnes aux questions et cinq au dessin.", "On a 1600 × 900 canvas, use 92 px side margins and 24 px gutters. Give the questions seven columns and the drawing five."))}
-      ${note(t("Des phrases courtes", "Keep the text short"),
-        t("Placez C2 et le plan à 72 px du haut. Composez les questions en 40 px, à 32 px des icônes de 64 px. Si besoin, répartissez le texte sur deux diapos.", "Place C2 and the plan 72 px from the top. Set questions at 40 px and leave 32 px after each 64 px icon. Split a long translation across slides if needed."))}
-    </div>
-  </div>
-  <div class="symbols">
-    <div><h3>${t("Pictogrammes du site", "Site icons")}</h3><p>${t("Gardez les couleurs et les fonds bruns des SVG. Associez chaque pictogramme à un libellé, hors de la topo.", "Keep the original colours and brown backgrounds. Pair each SVG with a label outside the survey.")}</p></div>
-    ${Object.entries(icons).map(([id,label])=>`<div>${icon(id,66)}<b>${label}</b></div>`).join('')}
-  </div>`)
-
-const legend = [
-  [`<path d="M37 5L53 33H21Z" stroke="#${surveyColours.station}" stroke-width="4" fill="white"/>`, t("Station principale", "Survey station"),t("Un triangle rouge évidé et un numéro repèrent chaque station. Laissez du blanc autour du symbole.", "An open red triangle and number identify a main station. Leave a white gap around the symbol.")],
-  [`<path d="M3 19H71" stroke="#${surveyColours.traverse}" stroke-width="6" stroke-dasharray="12 6"/>`, t("Visée de cheminement", "Survey leg"),t("Des tirets orange épais relient les stations successives et indiquent le cheminement.", "Heavy orange dashes connect consecutive stations. Follow them to trace the traverse.")],
-  [`<path d="M2 19L70 3M2 19H71M2 19L70 36" stroke="#${surveyColours.traverse}" stroke-width="2" fill="none"/>`, t("Visée d’habillage", "Laser splay"),t("Un trait fin relie la station à la première paroi dans la direction du tir laser. Son extrémité précise le contour.", "A fine line runs from a station to the first wall in that direction. Its endpoint records a wall detail.")]
-]
-add(t("Dessins techniques", "Technical drawings"),view.plan,`
-  <div class="plan-page">
-    <div>
-      <p class="lead">${t("Placez la légende près du dessin. Variez la forme, le style et l’épaisseur des traits pour que le plan reste lisible sans couleur.", "Keep a key beside the drawing. Use weight, shape and line style so that readers can still follow the plan without colour.")}</p>
-      ${legend.map(([mark,title,text])=>`<div class="key-row"><svg viewBox="0 0 74 38" aria-hidden="true">${mark}</svg>${note(title,text)}</div>`).join('')}
-      <p class="caption">${t("Le symbole de station suit la", "The station symbol follows the")} <a href="https://www.carto.net/neumann/caving/cave-symbols/uis_signatures_${t("french","english")}.pdf#page=1">${t("liste des symboles de l’UIS", "UIS symbol list")}</a>. ${t("Les traits orange et la numérotation sont propres à cet exemple fictif. Sur une topo réelle, gardez les symboles, la légende, l’échelle, les crédits et la licence.", "The orange lines and numbering belong to this fictional example. Preserve the symbols, legend, scale, credits and licence of a real survey.")}</p>
-    </div>
-    <div>${image('assets/survey.svg',t("Plan fictif avec dix stations numérotées, visées en tirets et visées d’habillage fines", "Fictional cave plan with ten numbered stations, dashed legs and fine wall measurements"))}<p class="caption" lang="${lang}">${campaign.caption} &nbsp; · &nbsp; ${t("Stations 1.0 à 1.9", "Stations 1.0 to 1.9")}</p></div>
-  </div>`)
-
-add(t("Dessins techniques", "Technical drawings"),t("Lire une fiche d’équipement", "Reading a rigging sheet"),`
-  <div class="rig-page">
-    ${sheet('rig-example',rigging)}
-    <div class="notes">
-      ${note(t("Une seule corde", "One continuous rope"),
-        t("C75 désigne une corde de 75 m. CP signifie « corde précédente ». Suivez le fil orange du P12 au P15 en passant par le P8.", "C75 introduces a 75 m rope. CP means the same rope continues. Follow the orange line through P12, P8 and P15."))}
-      ${note(t("Lecture d’une ligne", "Read across a row"),
-        t("Chaque 2S correspond à deux anneaux sur la coupe. La flèche vers la droite indique une main courante, celle vers le bas la descente en mètres.", "Each 2S matches a pair of rings in the extended profile. The right arrow marks a traverse handline. The down arrow gives the drop in metres."))}
-      ${note(t("Hauteur et cote", "Depth and drop"),
-        t("Au P8, ↓8 indique une descente de 8 m. Le pied du puits se situe à −20 m par rapport au départ. La cote finale est de −35 m.", "At P8, ↓8 indicates the second drop. The level at its foot is −20 m relative to the starting point. The final level is −35 m."))}
-    </div>
-  </div>
-  <p class="profile-types"><b>${view.profile}</b> &nbsp; / &nbsp; ${view.extended} ${t('(exemple ci-dessus)','(shown above)')} &nbsp; · &nbsp; ${view.projected}.</p>
-  <p class="footnote"><b>${t("Exemple pédagogique fictif.", "Fictional teaching example.")}</b> ${t("Montrez comment la fiche et la coupe se correspondent. Ne jamais utiliser ces données sur le terrain.", "Use this layout to explain how the sheet and profile match. Never use these data for field rigging.")}</p>`)
 
 add(t("Images et mouvement", "Images and motion"),t("Montrer le monde souterrain", "Showing the underground"),`
   <div class="media">
-    <div>${descent}${note("Illustrations",
-        t("Pour une scène fictive, utilisez un dessin. Gardez la corde, le spéléologue et le faisceau dans le cadre. Placez le texte hors de l’image.", "Use a drawing for a fictional scene. Keep the rope, caver and headlamp beam together when cropping. Place type on a separate field."))}
+    <div class="notes">
+      ${note(t("En priorité, la photographie documentaire", "Choose documentary photography first"),
+        t("Pour montrer le monde souterrain, privilégiez une photo du lieu, du geste ou des personnes. Vérifiez les droits, le consentement, les indices de localisation et les métadonnées. Légendez la photo et créditez son auteur.", "To show the underground world, start with a photograph of the place, activity or people. Check permissions, consent, location clues and metadata. Include a caption and credit the photographer."))}
+      ${note(t("En second choix, l’illustration", "Use illustration as a second choice"),
+        t("Pour évoquer une scène fictive ou expliquer un geste, choisissez un dessin. Dans la gravure de la descente, gardez la corde, le spéléo et le faisceau dans le cadre. Placez le texte hors de l’image.", "Choose a drawing to depict a fictional scene or explain an action. When cropping the descent, keep the rope, caver and headlamp beam together. Place text outside the image."))}
       ${note(t("Images générées par IA", "AI imagery"),
-        t("Seuls les dessins et schémas illustratifs sont autorisés. Aucune image photoréaliste générée par IA, y compris en fond, en miniature ou en vidéo.", "Only illustrative drawings and diagrams are permitted. Never use photorealistic AI imagery, including backgrounds, thumbnails and video frames."))}</div>
+        t("Seuls les dessins et schémas illustratifs sont autorisés. Aucune image photoréaliste générée par IA, y compris en fond, en miniature ou en vidéo.", "Only illustrative drawings and diagrams are permitted. Never use photorealistic AI imagery, including backgrounds, thumbnails and video frames."))}
+    </div>
     <div>${image('title.png',t("Titre du tutoriel avec la signature et la descente", "Tutorial title frame with the Grottocenter signature and the descent illustration"))}
       ${note(t("Générique du tutoriel", "Tutorial opening"),
-        t("1 920 × 1 080 à 25 images/s, sans son. La signature E reste fixe. Le fil et le titre apparaissent en une seconde, puis restent à l’écran quatre secondes. Utilisez l’image fixe pour limiter les mouvements ou commencer à parler dès l’ouverture. Réservez une place aux sous-titres.", "1920 × 1080 at 25 fps, silent. Keep E still. Reveal the orange line and title during the first second, then hold for four seconds. Use the still for reduced motion or when speech starts immediately. Leave room for subtitles."))}</div>
-  </div>
-  <div class="photo">${note(t("Photographies documentaires", "Documentary photographs"),
-        t("Pour une cavité ou un événement réel, utilisez une photo autorisée et créditée. Vérifiez le consentement, les indices de localisation et les métadonnées. Légendez la photo et nommez son auteur.", "For a real cave or event, use a credited photograph with permission. Check consent, landmarks and location metadata. Caption what the image shows and name the photographer."))}</div>`)
+        t("1 920 × 1 080 à 25 images/s, sans son. La signature principale reste fixe. Le fil et le titre apparaissent en une seconde, puis restent à l’écran quatre secondes. Utilisez l’image fixe pour limiter les mouvements ou commencer à parler dès l’ouverture. Réservez une place aux sous-titres.", "1920 × 1080 at 25 fps, silent. Keep the primary signature still. Reveal the orange line and title during the first second, then hold for four seconds. Use the still for reduced motion or when speech starts immediately. Leave room for subtitles."))}</div>
+  </div>`)
 
 const rules = t([
   ['Créations originales','La licence <a href="'+cc+'">CC BY-SA 4.0</a> couvre textes, maquettes, modèles, variantes du logo, topos fictives et illustrations autorisées, dans la limite des droits détenus. Conservez les crédits.'],
@@ -251,8 +210,8 @@ add(t("Diffusion", "Publishing"),t("Avant de diffuser", "Before you share"),`
       <ol>
         <li>${t("Vérifiez l’orthographe de Grottocenter, la taille et la zone de protection de la signature et le crédit Wikicaves.", "Check the spelling of Grottocenter, signature size, clear space and Wikicaves credit.")}</li>
         <li>${t("Ouvrez le lien et scannez le code QR. Pour cette campagne, les deux mènent à", "Follow the link and scan the QR code. Both should lead to")} <a href="${site}">grottocenter.org</a>.</li>
-        <li>${t("Imprimez en A3. Vérifiez les contrastes et les traits fins. Les épreuves sont sans fond perdu. Le dessin offre environ 96 ppp en pleine largeur. Consultez l’imprimeur sur la résolution et les fonds perdus avant le tirage.", "Print at A3. Check contrast and fine lines. The poster proofs have no bleed. The drawing supplies about 96 ppi at full width. Ask the printer about resolution and bleed before a print run.")}</li>
-        <li>${t("Projetez les diapos. Du dernier rang, vérifiez les questions, les numéros de station et les types de traits.", "Project the slides and read the questions, station numbers and line styles from the back row.")}</li>
+        <li>${t("Imprimez en A3. Vérifiez les contrastes et les traits fins. Les épreuves sont sans fond perdu. Comptez environ 96 ppp pour la descente et 107 ppp pour les gravures en paysage. Consultez l’imprimeur sur la résolution et les fonds perdus avant le tirage.", "Print at A3. Check contrast and fine lines. The poster proofs have no bleed. Allow about 96 ppi for the descent and 107 ppi for the landscape drawings. Ask the printer about resolution and bleed before a print run.")}</li>
+        <li>${t("Vérifiez que le fil rejoint le « + » et que le pictogramme est centré sur les deux lignes du message.", "Check that the thread reaches the “+” and the icon is centred beside both lines of copy.")}</li>
         <li>${t("Vérifiez les autorisations et joignez les crédits à chaque fichier diffusé. Confirmez la paternité du symbole auprès de Wikicaves avant publication.", "Confirm source permissions and keep credits with every standalone export. Check the emblem attribution against Wikicaves records before release.")}</li>
       </ol>
     </div>
@@ -260,29 +219,30 @@ add(t("Diffusion", "Publishing"),t("Avant de diffuser", "Before you share"),`
       <h3>${t("Crédits de la charte", "Credits for this guide")}</h3>
       <p><a href="${source}">${t("Contributeurs de Grottocenter", "Grottocenter contributors")}</a> · <a href="${cc}">CC BY-SA 4.0</a> ${t("pour la charte, les maquettes et dessins fictifs originaux. Conservez les crédits et indiquez les modifications.", "for the original guide, layouts and fictional drawings. Retain attribution and describe changes when adapting them.")}</p>
       <p><a href="${commons}">${t("Logo Grottocenter vectoriel", "Grottocenter vector logo")}</a> ${t("de Frederic Urien", "by Frederic Urien")}, 2015 · <a href="${cc}">CC BY-SA 4.0</a>. ${t("Le SVG a été optimisé pour le site. Les contributeurs ont ajouté le lettrage et adapté les couleurs et les fonds.", "The site optimised the SVG. Contributors combined it with lettering and adapted colours and backgrounds.")}</p>
-      <p>${t("La descente fictive a été dessinée avec ImageGen. Le faisceau de la lampe a été corrigé. Sur les diapos, le plan est recadré et les stations agrandies.", "The fictional descent is an ImageGen illustration with a corrected headlamp beam. The survey is cropped and its stations enlarged on slides.")}</p>
+      <p>${t("Les gravures fictives ont été créées avec ImageGen. Photos p. 9–11 sous CC BY-SA 3.0, reproduites en JPEG sans recadrage.", "ImageGen created the fictional engravings. Photos on pages 9–11 are uncropped JPEG reproductions under CC BY-SA 3.0.")}</p>
       <p>${t("Pictogrammes de", "Icons from")} <a href="https://github.com/GrottoCenter/grottocenter-front/tree/ef6bc7cc001c2e8a1097507b33ae494fdccac228/packages/web-app/src/assets/icons">grottocenter-front</a>. ${t("AddCircle de Google Material Icons via Material UI. Conservez les notices. Figtree, Oswald et Noto Sans sont sous licence SIL Open Font License.", "AddCircle from Google Material Icons via Material UI. Keep the icon notices. Figtree, Oswald and Noto Sans use the SIL Open Font License.")}</p>
       <p>${t('Sources et mentions à conserver','Source records and notices')}&nbsp;·&nbsp; <b>RIGHTS.md</b>, <b>logo-options/CREDITS.txt</b>, <b>visual-language/icon-notices.txt</b>.</p>
     </div>
   </div>`)
 
 const front = `<main id="p1" class="cover">
-  <div>${logo('E')}
+  <div>${logo('primary')}
     <div class="cover-title"><span class="kicker">${t("Identité visuelle", "Visual identity")} &nbsp; / &nbsp; Version 1</span>
       <h1>${t("Charte<br>graphique", "Brand<br>guide")}${dot}</h1></div>
-    <div class="cover-credit"><p lang="${lang}">${credit}</p><p>${t("Pour relecture par Wikicaves", "For Wikicaves review")} &nbsp; · &nbsp; ${t("22 décembre 2026", "22 December 2026")}</p></div>
+    <div class="cover-credit"><p lang="${lang}">${credit}</p><p>${t("Pour relecture par Wikicaves", "For Wikicaves review")} &nbsp; · &nbsp; ${t("24 décembre 2026", "24 December 2026")}</p></div>
   </div>${descent}
 </main>`
 
-const contents = `<div class="contents">${[pages.slice(0,7),pages.slice(7)].map((items,i)=>`<div>
+const split = Math.ceil(pages.length/2)
+const contents = `<div class="contents">${[pages.slice(0,split),pages.slice(split)].map((items,i)=>`<div>
   ${items.map(({title},j)=>{
-    const n=3+i*7+j
+    const n=3+i*split+j
     return `<a href="#p${n}"><b>${num(n)}</b><span>${title}</span></a>`
   }).join('')}
 </div>`).join('')}</div>
 <div class="start">
-  ${logo('C2')}
-  <p>${t("Utilisez cette charte pour préparer les supports Grottocenter de Wikicaves. Cliquez sur un titre pour ouvrir la page. Le lien en pied de page ramène au sommaire.", "Use this guide to prepare Grottocenter communications for Wikicaves. Select a title to jump to the page, or use the contents link in the footer to return here.")}</p>
+  ${logo('horizontal')}
+  <p>${t("Pour présenter Grottocenter à votre club, commencez par les photographies des pages 9 à 11. Choisissez ensuite une invitation à contribuer à la page 15.", "To introduce Grottocenter at your club, start with the photographs on pages 9 to 11. Then choose one of the invitations to contribute on page 15.")}</p>
 </div>`
 
 pages.unshift({topic:'Grottocenter',title:t('Sommaire','Contents'),body:contents})
@@ -290,7 +250,7 @@ export const count = pages.length + 1
 export const book = front + pages.map(({title,topic,body},i) => `
   <main id="p${i+2}" class="page">
     <header><span class="kicker">${topic}</span><span>${num(i+2)} &nbsp; / &nbsp; ${count}</span></header>
-    <h2>${title}${title.endsWith('?')?'':dot}</h2>
+    <h2>${headline(title)}</h2>
     <div class="content">${body}</div>
     <footer><span>Grottocenter &nbsp; / &nbsp; ${t("Charte graphique v1 &nbsp; · &nbsp; Relecture Wikicaves", "Brand guide v1 &nbsp; · &nbsp; Wikicaves review")}</span><a href="#p2">${t("Sommaire","Contents")}</a></footer>
   </main>`).join('')

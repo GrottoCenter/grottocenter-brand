@@ -2,23 +2,22 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises'
 import {palette} from '../palette.mjs'
 import {svg, signature, stackedSymbolFraction} from '../identity.mjs'
 
-// Widths refer to the unpadded artwork. F includes its own protection.
+// Widths refer to the unpadded artwork. The avatar includes its own protection.
 export const logos = [
-  {id:'E', file:'banner-fr', px:360, mm:75, use:'Primary signature'},
-  {id:'A', file:'../assets/signature-fr', px:455, mm:95, use:'Shallow header'},
-  {id:'B2', file:'centred-fr', px:360, mm:75, use:'Centred cover'},
-  {id:'C2', file:'../assets/grottocenter-horizontal', px:144, mm:32, use:'Compact horizontal'},
-  {id:'D2', file:'stacked', px:120, mm:27, use:'Compact stacked'},
-  {id:'F', file:'avatar-transparent', px:48, mm:12, use:'Square avatar'}
+  {id:'primary', file:'banner-fr', px:360, mm:75},
+  {id:'centred', file:'centred-fr', px:360, mm:75},
+  {id:'horizontal', file:'../assets/grottocenter-horizontal', px:144, mm:32},
+  {id:'stacked', file:'stacked', px:120, mm:27},
+  {id:'avatar', file:'avatar-transparent', px:48, mm:12}
 ]
 
 const inks = {black:'000000', midnight:palette.midnight, white:'FFFFFF'}
 export const modes = [...Object.keys(inks),'on-midnight']
 
 function symbolHeight(id,width) {
-  if (id === 'F') return width/(1+signature.aspect)
-  if (id === 'B2' || id === 'D2') {
-    return width * (id === 'B2' ? .81 : 1) * stackedSymbolFraction / signature.aspect
+  if (id === 'avatar') return width/(1+signature.aspect)
+  if (id === 'centred' || id === 'stacked') {
+    return width * (id === 'centred' ? .81 : 1) * stackedSymbolFraction / signature.aspect
   }
   return 126.36
 }
@@ -43,11 +42,11 @@ export async function makeVariants(page) {
     for (const [mode,ink] of Object.entries(inks)) {
       variants[mode] = original.replace(/fill="#[\da-f]{6}"/gi, 'fill="#'+ink+'"')
     }
-    variants['on-midnight'] = onMidnight(variants.white,logo.id==='F'?0:margin,width,height)
+    variants['on-midnight'] = onMidnight(variants.white,logo.id==='avatar'?0:margin,width,height)
     for (const [mode,source] of Object.entries(variants)) {
       const base = 'variants/'+mode+'/'+logo.id
       await writeFile(base+'.svg',source)
-      const pixels = logo.id==='F' ? 1024 : 2400
+      const pixels = logo.id==='avatar' ? 1024 : 2400
       const panel = mode==='on-midnight'
       const background = panel ? '#'+palette.midnight : 'transparent'
       await page.setContent(`<style>html{background:${background}}body{margin:0}img{display:block}</style><img width="${pixels}" src="data:image/svg+xml,${encodeURIComponent(source)}">`)

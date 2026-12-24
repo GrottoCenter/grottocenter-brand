@@ -1,0 +1,54 @@
+.mission { display:grid; grid-template-columns:422px 1fr; gap:40px; font-size:17px }
+.mission img,.photo-pair img { width:100%; height:auto }
+.mission-lead { font:700 26px/1.26 Noto; letter-spacing:-.025em; border-left:5px solid var(--orange); padding-left:19px; margin-bottom:24px }
+.mission .notes { gap:16px }
+.mission .notes .note+.note { padding-top:16px }
+.mission figcaption,.photo-pair figcaption { margin-top:10px; font-size:15px; color:var(--brown) }
+.photo-pair,.scenes { display:grid; grid-template-columns:1fr 1fr; gap:34px }
+.photo-pair figcaption p { font-size:17px; font-weight:700; color:var(--ink); margin-bottom:5px }
+.photo-pair + .footnote { margin-top:14px; padding-top:12px }
+.scene { display:grid; grid-template-rows:auto 1fr; font-size:18px }
+.scene > div { display:flex; flex-direction:column }
+.scene p { flex:1 }
+.scene img { width:100%; height:270px; margin-bottom:24px }
+.scene:first-child img[src$="descent-v2.png"] { object-position:center 55% }
+.scene strong { display:block; margin-top:15px; border-top:1px solid var(--line); padding-top:14px }
+.scene h3 { font-size:24px; margin-bottom:12px }
+.photo-spread { display:grid; grid-template-columns:370px 1fr; gap:34px }
+.photo-spread img { width:100%; object-fit:contain; height:auto }
+.photo-spread > figure img { max-height:430px; object-position:left }
+.photo-spread > figure figcaption { margin-top:12px }
+.photo-spread > div > figure { display:grid; grid-template-columns:272px 1fr; gap:22px; align-items:center }
+.photo-spread > div > figure + figure { margin-top:18px }
+.photo-spread figcaption { color:var(--brown); font-size:15px }
+.photo-spread figcaption p { font-weight:700; color:var(--ink); margin-bottom:6px; font-size:17px }
+.photo-rule { padding-top:15px; border-top:1px solid var(--line); margin-top:20px; font-size:16px }
+.voice-lead { background:var(--paper); padding:22px 26px; font-size:17px; margin-bottom:14px }
+.voice-lead p { margin-bottom:7px; font-size:25px; font-weight:700; letter-spacing:-.02em }
+.voice-lines > div { display:grid; grid-template-columns:245px 1fr; gap:27px; padding:12px 0; font-size:17px }
+.voice-lines h3 { font-size:19px; margin:0 }
+.voice-lines > div + div { border-top:1px solid var(--line) }
+.voice-lines + .footnote { margin-top:7px; padding-top:12px }
+
+.club-poster { width:1587px; height:1122px; display:grid; grid-template-rows:180px 736px 206px; background:var(--paper) }
+.club-poster header { display:flex; align-items:center; justify-content:space-between; padding-inline:68px; gap:50px }
+.club-poster header img { width:410px }
+.club-poster h1 { font-size:72px; white-space:nowrap; letter-spacing:-.03em }
+.club-poster h1.question { font-size:83px; font-weight:600; text-transform:none; letter-spacing:-.01em }
+.club-poster > img { width:100%; height:736px }
+.club-poster footer { position:relative; padding:0 52px 0 68px; gap:30px }
+.club-poster .art-thread { position:absolute; top:-736px; left:0; pointer-events:none }
+.club-poster footer > :is(.document,.comment,.entrance) { position:absolute; left:68px; top:50%; transform:translateY(-45%); width:80px }
+.club-transmission footer p { font-size:27px }
+.club-transmission footer b { font-size:30px }
+.club-ariane > img { object-position:center bottom }
+.club-poster footer:has(.add-badge) { padding-left:185px }
+.club-poster .trail { position:absolute; left:0; top:-2px; pointer-events:none }
+.club-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px }
+.club-grid figure { min-width:0; font-size:17px }
+.club-grid figure > div { width:317.4px; height:224.4px; overflow:hidden; outline:1px solid var(--line) }
+.club-grid .club-poster { transform:scale(.2); transform-origin:top left }
+.club-grid figcaption { font-size:17px; font-weight:400; margin-top:21px; padding:16px 0 0; border-top:1px solid var(--line) }
+.club-grid h3 { display:flex; align-items:center; gap:11px; margin-bottom:12px }
+.club-grid h3 span { font:700 21px Oswald; color:var(--brown); border-right:3px solid var(--orange); padding-right:11px }
+.club-grid + .footnote { margin-top:28px; padding:18px 22px; background:var(--paper); border:0 }

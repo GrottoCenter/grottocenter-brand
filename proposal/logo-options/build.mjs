@@ -21,7 +21,7 @@ const label = 'Grottocenter — ' + slogan
 const place = (part,x,y,scale) =>
   `<g transform="translate(${x} ${y}) scale(${scale})">${part.art}</g>`
 
-// B and D keep the same proportions whether the slogan is present or absent.
+// Stacked versions keep the same proportions whether the slogan is present or absent.
 function stacked(withSlogan, symbolFraction = stackedSymbolFraction) {
   const width = 1000
   const nameW = withSlogan ? 810 : width
@@ -39,7 +39,7 @@ function stacked(withSlogan, symbolFraction = stackedSymbolFraction) {
 const horizontal = horizontalLogo(symbol,name)
 const banner = horizontalLogo(symbol,name,{line})
 
-// F includes its own light field. A circular crop keeps all three colours.
+// The avatar includes its own light field. A circular crop keeps all three colours.
 const size = 1024
 const scale = size / (symbol.width + symbol.height)
 const avatarArt = place(symbol,(size-symbol.width*scale)/2,(size-symbol.height*scale)/2,scale)
@@ -71,8 +71,8 @@ try {
       await document.fonts.ready
       await Promise.all([...document.images].map(img=>img.decode()))
       for (const {id,px,clear} of entries) {
-        const box = [...document.querySelectorAll('figure')].find(el=>el.querySelector('.key').textContent===id)
-        const panelWidth = id==='F' ? px : Math.ceil(px*(1+2*clear))
+        const box = [...document.querySelectorAll('figure')].find(el=>el.dataset.id===id)
+        const panelWidth = id==='avatar' ? px : Math.ceil(px*(1+2*clear))
         if (+box.dataset.min!==px || +box.dataset.panel!==panelWidth)
           throw Error('Gallery size mismatch for '+id+' (expected '+px+', '+panelWidth+')')
       }
@@ -85,7 +85,7 @@ try {
     await page.locator('main').screenshot({path:'logos.png'})
     await makeGuides(page,logos)
     if (process.argv.includes('--study')) {
-      // Keep the original centred C1 only in the historical comparison.
+      // Keep the original centred baseline only in the historical comparison.
       const left = symbol.width + symbol.height * signature.gap
       const centredScale = 80 / name.height
       const art = symbol.art + '\n' + place(name,left,23.18,centredScale)
@@ -106,8 +106,7 @@ if (!process.env.GROTTO_REVIEW_LANG) {
   zip.file('CREDITS.txt',await readFile('CREDITS.txt'))
   for (const {id,file} of logos) {
     for (const ext of ['svg','png']) {
-      const variant = file.split('/').pop().replace(/^grottocenter-/, '')
-      zip.file(`colour/${id}-grottocenter-${variant}.${ext}`,await readFile(file+'.'+ext))
+      zip.file(`colour/${id}.${ext}`,await readFile(file+'.'+ext))
       for (const mode of modes) {
         const path = `${mode}/${id}.${ext}`
         zip.file(path,await readFile('variants/'+path))
@@ -117,7 +116,7 @@ if (!process.env.GROTTO_REVIEW_LANG) {
   zip.file('logos.pdf',await readFile('logos.pdf'))
   zip.file('usage.pdf',await readFile('usage.pdf'))
   for (const ext of ['svg','png']) {
-    zip.file('colour/F-grottocenter-avatar-ivory.'+ext,await readFile('avatar.'+ext))
+    zip.file('colour/avatar-ivory.'+ext,await readFile('avatar.'+ext))
   }
   await writeFile('grottocenter-logos.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
 }

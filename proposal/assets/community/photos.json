@@ -1,0 +1,68 @@
+[
+  {
+    "id": 145819,
+    "title": "Mine de Charbon : Patrick Schalk réalise la topo de la galerie des Savoyards",
+    "author": "Frédéric Urien",
+    "fileId": 8388,
+    "file": "P1010015.JPG",
+    "source": "https://grottocenter.org/ui/documents/145819",
+    "record": "https://api.grottocenter.org/api/v1/documents/145819",
+    "preview": "https://grottocenter.blob.core.windows.net/documents/thumbnails/large/8580369400758012-P1010015.webp",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": 234679,
+    "title": "Galerie nord de l'Aven du Mas de Cournon",
+    "author": "GGPH",
+    "fileId": 14470,
+    "file": "FX0_9291_DxO2.JPG",
+    "source": "https://grottocenter.org/ui/documents/234679",
+    "record": "https://api.grottocenter.org/api/v1/documents/234679",
+    "preview": "https://grottocenter.blob.core.windows.net/documents/thumbnails/large/7015427270188485-FX0_9291_DxO2.webp",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": 234818,
+    "title": "Salle de la Pérouse",
+    "author": "Bertrand Lupart",
+    "fileId": 14694,
+    "file": "IMG_4545.jpeg",
+    "source": "https://grottocenter.org/ui/documents/234818",
+    "record": "https://api.grottocenter.org/api/v1/documents/234818",
+    "preview": "https://grottocenter.blob.core.windows.net/documents/thumbnails/large/022415236306558173-IMG_4545.webp",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": 234821,
+    "title": "La cascade",
+    "author": "Bertrand Lupart",
+    "fileId": 14697,
+    "file": "IMG_4531.jpeg",
+    "source": "https://grottocenter.org/ui/documents/234821",
+    "record": "https://api.grottocenter.org/api/v1/documents/234821",
+    "preview": "https://grottocenter.blob.core.windows.net/documents/thumbnails/large/30776045054203227-IMG_4531.webp",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": 234386,
+    "title": "Galerie des Normands de Foussoubie",
+    "author": "Paul AUBERTIN",
+    "fileId": 14132,
+    "file": "Galerie des Normands.jpeg",
+    "source": "https://grottocenter.org/ui/documents/234386",
+    "record": "https://api.grottocenter.org/api/v1/documents/234386",
+    "preview": "https://grottocenter.blob.core.windows.net/documents/thumbnails/large/4033873466621408-Galerie_des Normands.webp",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": 234070,
+    "title": "Photos de la source en crue",
+    "author": "Nathan",
+    "fileId": 13791,
+    "file": "Avy crue 20251223JPG.JPG",
+    "source": "https://grottocenter.org/ui/documents/234070",
+    "record": "https://api.grottocenter.org/api/v1/documents/234070",
+    "preview": "https://grottocenter.blob.core.windows.net/documents/thumbnails/large/5928365418142234-Avy_crue 20251223JPG.webp",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]

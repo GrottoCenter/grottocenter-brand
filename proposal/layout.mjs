@@ -1,43 +1,25 @@
-import { lang, t, campaign } from './language.mjs'
-import QRCode from 'qrcode'
 import { palette } from './palette.mjs'
+import { lang, t, campaign } from './language.mjs'
+import { addDocument, posterFooter } from './poster-footer.mjs'
 import { slogan, credit } from './identity.mjs'
 
-const qr = await QRCode.toString('https://grottocenter.org/', {
-  type: 'svg', errorCorrectionLevel:'Q', margin:4, color:{ dark:'#' + palette.ink }
-})
 const image = file => '<img class="art" alt="" src="assets/' + file + '">'
 const primary = `<img class="primary" src="logo-options/banner-fr.svg" lang="${lang}" alt="Grottocenter — ${slogan}">`
-const mark = `<div class="mark" lang="${lang}"><img src="assets/grottocenter.svg" alt="">
-  <div><strong>Grottocenter</strong><small>${slogan}</small></div></div>`
 const attribution = `<div class="credit" lang="${lang}">${credit}</div>`
 const address = `<div class="address">grottocenter.org${attribution}</div>`
 const dot = '<span class="spot">.</span>'
 
 // Align the thread with the rope in the 1122 × 862 crop and the badge below.
-const thread = `<svg class="thread" width="1122" height="155" viewBox="0 0 1122 155" aria-hidden="true">
-  <path d="M568.8 0 C568.8 28 535 34 496 34 H201 C162 34 145 52 145 89 V143" fill="none" stroke="var(--orange)" stroke-width="4.6"/>
+const thread = `<svg class="thread" width="1122" height="158" viewBox="0 0 1122 158" aria-hidden="true">
+  <path d="M568.8 0 C568.8 28 535 34 496 34 H201 C162 34 145 52 145 89 V153" fill="none" stroke="var(--orange)" stroke-width="4.6"/>
 </svg>`
-// EntityCreationIcon in grottocenter-front pairs the document SVG with Material AddCircle.
-// The path is from @mui/icons-material 9.6.0. See visual-language/icon-notices.txt.
-const addDocument = `<div class="document" aria-hidden="true">
-  <img src="visual-language/bibliography.svg" alt="">
-  <svg viewBox="0 0 24 24" fill="var(--orange)">
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z"/>
-  </svg>
-</div>`
 
 export function poster(plan = false) {
   return `<section class="poster${plan ? '' : ' contribution'}" lang="${lang}">
-    <header class="row">${mark}</header>
+    <header class="row">${primary}</header>
     <h1>${campaign.title}${dot}</h1>
     ${plan ? '<img class="art plan" src="assets/survey.svg" alt="">' : image('descent-v2.png') + thread}
-    <footer class="row">
-      ${plan ? '' : addDocument}
-      <div><p>${campaign.question}<br><b>${campaign.action}</b> ${campaign.where}</p>
-      <a href="https://grottocenter.org/">grottocenter.org</a>${attribution}</div>
-      <div class="qr">${qr}</div>
-    </footer>
+    ${posterFooter(campaign.question, campaign.action, plan ? '' : addDocument)}
   </section>`
 }
 
@@ -77,10 +59,10 @@ export const guide = `
   <h2>The name and the slogan${dot}</h2>
   <div class="review">
     <div><div class="stamp" lang="${lang}">${primary}</div>
-      <div class="spec"><h3>E &nbsp; Primary signature</h3>
-      <p class="detail">Use E on covers and title frames. Allow 360 px or 75 mm in width. Leave half the symbol’s height clear on every side. Use the white version on dark backgrounds.</p></div>
+      <div class="spec"><h3>Primary signature</h3>
+      <p class="detail">Use the primary signature on covers, posters and title frames. Allow 360 px or 75 mm in width. Leave half the symbol’s height clear on every side. Use the white version on dark backgrounds.</p></div>
       <div class="spec"><h3>When space runs out</h3>
-      <p class="detail">Use C2 on content slides and A on shallow poster headers. Keep the Wikicaves credit separate, below the address on opening and closing slides.</p>${attribution}</div>
+      <p class="detail">Use the horizontal logo on content slides. Keep the Wikicaves credit separate, below the address on opening and closing slides.</p>${attribution}</div>
     </div>
     <div>
       <div class="swatches">${swatches}</div>
@@ -115,7 +97,7 @@ export const guide = `
       <div class="spec" style="margin-top:25px"><h3>02 &nbsp; Explanation</h3>
       <p class="detail">Show a close-up of the survey with a brown caption. Keep the original legend when using a real cave plan.</p></div>
       <div class="spec"><h3>03 &nbsp; Closing</h3>
-      <p class="detail">Underline the blue web address and pair it with a QR code pointing to the same destination. Repeat the full association credit.</p></div>
+      <p class="detail">Underline the blue web address and pair it with a QR code pointing to the same destination. Place the Wikicaves credit below the address.</p></div>
     </div>
   </div>`) + board(5,'Video title', `
     <h2>Give the title time to settle${dot}</h2>

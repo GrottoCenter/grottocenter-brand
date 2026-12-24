@@ -9,20 +9,22 @@ The first release will give Wikicaves contributors a brand guide, reusable artwo
 | Step | Status | Outcome |
 |---|---|---|
 | 1. Audit | Complete | The [audit](audit/README.md) records existing uses, sources and measurements. |
-| 2. Visual identity | Complete for the proposal | The [proposal](proposal/README.md) defines the palette, typography, slogan and primary signature E. |
+| 2. Visual identity | Complete for the proposal | The [proposal](proposal/README.md) defines the palette, typography, slogan and five named logo layouts. |
 | 3. Logo usage | Complete for the proposal | The [logo guide](proposal/logo-options/usage.pdf) covers colour variants, clear space and minimum sizes. A physical print check is still pending. |
 | 4. Partner credits | Approved for the proposal · 22 December 2026 | Use the [three layouts](proposal/logo-options/partner-options.pdf) for project credits, confirmed support and association business. |
 | 5. Rights and licences | Complete for the proposal · 22 December 2026 | [Sources, credits and licence decisions](RIGHTS.md) recorded. Check final exports and association records before release. |
 | 6. Visual language | Complete for the proposal · 22 December 2026 | [The orange thread of contribution](proposal/visual-language/README.md#the-orange-thread-of-contribution), plan views and profile views, photography, illustration, site icons, grids, hierarchy and motion. |
-| 7. Brand guide v1 | In review · 22 December 2026 | 16-page reference PDFs in [French](proposal/brand-guide/grottocenter-v1-fr.pdf) and [English](proposal/brand-guide/grottocenter-v1-en.pdf) and [review notes](proposal/brand-guide/README.md). |
+| 7. Brand guide v1 | In review · 24 December 2026 | 20-page reference PDFs in [French](proposal/brand-guide/grottocenter-v1-fr.pdf) and [English](proposal/brand-guide/grottocenter-v1-en.pdf) and [review notes](proposal/brand-guide/README.md). |
 | 8. Templates | Planned | Turn the [sample materials](README.md) into reusable templates, starting with slide masters. |
 | 9. Distribution | Planned | Separate approved resources from the proposal and publish a versioned kit with source files, exports, credits and reuse instructions. |
 
 ## Brand guide v1
 
 - [x] Consolidate the rules and worked examples from steps 1–6, including the orange thread of contribution.
-- [x] Review all 16 pages on screen and check PDF navigation and the poster QR codes.
+- [x] Review the initial 16 pages on screen and check PDF navigation and the poster QR codes.
 - [x] Prepare [French](proposal/brand-guide/grottocenter-review-fr.zip) and [English](proposal/brand-guide/grottocenter-review-en.zip) review packages with standalone examples.
+- [x] Add [six documentary photos, original illustrations](proposal/assets/community/README.md) and three landscape posters on club archives, route descriptions and interclub exploration.
+- [ ] Verify consent where people are identifiable and test the three A3 club posters on paper.
 - [ ] Record Wikicaves feedback and approval before marking the guide as approved.
 
 ## Visual language

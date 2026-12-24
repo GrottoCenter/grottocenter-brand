@@ -8,7 +8,7 @@ main:last-child { break-after:auto }
 .page > header,.kicker { font:700 14px/1.3 Noto; text-transform:uppercase; letter-spacing:.13em }
 .kicker { justify-content:flex-start; gap:15px }
 .kicker:before { content:""; width:43px; height:5px; background:var(--orange) }
-.page > h2 { font-size:55px; margin:14px 0 29px; line-height:1.13 }
+.page > h2 { font:700 55px/1.13 Figtree,sans-serif; text-transform:none; margin:14px 0 29px }
 .page > footer { position:absolute; bottom:25px; left:60px; right:60px; font-size:14px; padding-top:11px; border-top:1px solid var(--line); color:var(--brown) }
 .page > footer a { font-weight:700 }
 a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
@@ -32,9 +32,9 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .cover-credit { font-size:20px }
 .cover-credit p+p { color:var(--brown); font-size:15px; margin-top:9px }
 .contents { display:grid; grid-template-columns:1fr 1fr; gap:54px }
-.contents a { display:flex; align-items:center; gap:16px; padding:12px 0; border-top:1px solid var(--line); font-size:18px; font-weight:700 }
+.contents a { display:flex; align-items:center; gap:16px; padding:7px 0; border-top:1px solid var(--line); font-size:17px; font-weight:700 }
 .contents b { font:700 23px/1.2 Oswald; color:var(--brown); min-width:30px }
-.start { display:flex; align-items:center; gap:53px; padding:32px 35px; margin-top:31px; background:var(--paper) }
+.start { display:flex; align-items:center; gap:40px; padding:20px 28px; margin-top:22px; background:var(--paper); font-size:17px }
 .start img { width:260px }
 .identity { display:grid; grid-template-columns:580px 1fr; gap:47px }
 .construction { background:var(--paper); height:340px; display:grid; place-items:center }
@@ -43,12 +43,16 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .safe span { position:absolute; left:47%; top:1px }
 .safe i { position:absolute; left:-31px; top:25.57px; height:51.14px; width:31px; border-block:1px solid var(--blue); font-style:normal; line-height:50px }
 .stripe { margin-top:24px; padding:20px 24px; background:var(--ink); color:white; font-size:17px }
-.catalogue { display:grid; grid-template-columns:1fr 1fr; gap:0 40px }
-.option { display:grid; grid-template-columns:192px 1fr; gap:24px; align-items:center; height:135px; border-top:1px solid var(--line); font-size:16px }
-.option b { display:block; margin-top:5px; color:var(--brown) }
-.option .sample { display:grid; place-items:center }
-.option img { width:100%; max-height:87px; object-fit:contain }
-.option .logo-F img { width:98px }
+.catalogue { display:grid; grid-template-columns:repeat(6,1fr); column-gap:32px }
+.option { grid-column:span 2; border-top:1px solid var(--line); padding:12px 0 14px; font-size:16px }
+.option:nth-child(-n+2) { grid-column:span 3 }
+.option b { display:block; margin-top:4px; color:var(--brown) }
+.option .sample { display:grid; place-items:center; height:82px; margin-bottom:10px }
+.option:nth-child(-n+2) .sample { height:102px }
+.option img { width:195px; max-height:82px; object-fit:contain }
+.option .logo-primary img { width:340px; max-height:100px }
+.option .logo-centred img { width:245px; max-height:100px }
+.option .logo-avatar img { width:82px }
 .small { font-size:16px; border-top:2px solid var(--ink); padding-top:19px; margin-top:13px }
 .small h3 { font-size:18px }
 .modes { display:grid; grid-template-columns:1fr 1fr; gap:24px 38px; font-size:16px }
@@ -83,45 +87,32 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .colour-example { background:var(--paper); padding:17px 22px }
 .colour-example .display { display:block; font-size:34px; margin-bottom:7px }
 .colour-example a { display:inline-block; margin-top:9px; font-weight:700 }
-.specimens { display:grid; grid-template-columns:54% 1fr; gap:0 33px; align-items:center }
-.specimens > div { display:flex; flex-direction:column; justify-content:center; height:137px; border-top:1px solid var(--line) }
-.specimens .note { font-size:16.5px }
-.specimens .live { font:700 67px Figtree; color:var(--midnight); letter-spacing:-.02em }
-.specimens .headline { display:block; font:700 60px/137px Oswald; text-transform:uppercase; letter-spacing:-.035em }
-.specimens .bodytype { display:block; font-size:24px; padding-top:17px }
-.specimens .office { display:block; padding-top:26px; font:25px/1.32 Arial,sans-serif }
-.office b { font:700 33px/1.4 'Arial Narrow',Arial,sans-serif; text-transform:uppercase }
+.specimens { display:grid; grid-template-columns:52% 1fr; column-gap:32px; align-items:center; grid-template-rows:180px 136px 136px }
+.specimens > div { align-self:stretch; align-content:center; border-top:1px solid var(--line) }
+.specimens .note { font-size:17px }
+.specimens .call { font:700 55px/1.2 Oswald,sans-serif; text-transform:uppercase; letter-spacing:-.03em }
+.specimens .ask { font:600 48px/1.2 Oswald,sans-serif; letter-spacing:-.01em; margin-top:10px }
+.specimens .editorial { font:700 43px/1.07 Figtree,sans-serif; letter-spacing:-.025em }
+.specimens .bodytype { font-size:24px; line-height:1.55 }
+.type-platforms { display:grid; grid-template-columns:40% 1fr; gap:28px; padding:16px 21px; font-size:16px; background:var(--paper) }
+.type-platforms b { display:block; margin-bottom:3px }
 
-.thread-page,.posters,.workshop,.rig-page,.plan-page,.media { display:grid; gap:35px }
+.thread-page,.posters,.media { display:grid; gap:35px }
 .thread-page { grid-template-columns:590px 1fr; font-size:17px }
 .detail-crop { width:590px; height:532px }
 .detail-crop .poster { transform:translateY(-302px) scale(.52585) }
 .thread-page .notes,.posters .notes { gap:15px }
 .thread-page .notes .note + .note,.posters .notes .note + .note { padding-top:14px }
-.posters { grid-template-columns:324px 324px 1fr; gap:24px; font-size:16px; background:var(--light); padding:22px; margin-inline:-20px }
+.posters { grid-template-columns:324px 1fr; gap:44px; font-size:18px; align-items:center }
 .mini { height:458.17px }
 .mini .poster { transform:scale(.28877) }
 .posters h3 { font-size:19px }
-.workshop,.rig-page { grid-template-columns:640px 1fr; font-size:17px; align-items:center }
-.checklist,.rig-example { width:640px; height:360px }
-.sheet .lesson { transform:scale(.4) }
-.symbols { display:grid; grid-template-columns:380px repeat(4,1fr); align-items:center; gap:14px; padding-top:24px; margin-top:34px; border-top:1px solid var(--line); font-size:16px }
-.symbols > div:not(:first-child) { text-align:center }
-.symbols img { margin:0 auto 6px }
-.plan-page { grid-template-columns:1fr 414px; gap:52px }
-.plan-page img { width:414px; height:auto }
-.lead { font-size:20px; margin-bottom:22px }
-.key-row { display:grid; grid-template-columns:75px 1fr; align-items:center; gap:20px; font-size:17px; border-top:1px solid var(--line); padding:16px 0 }
-.key-row h3 { font-size:19px }
-.rig-page { padding:32px 20px; background:var(--light); margin-inline:-20px }
-.rig-page .notes { gap:16px }
-.rig-page .note+.note { padding-top:15px }
-.media { grid-template-columns:1fr 1fr; font-size:16px; gap:41px }
-.media img { width:100%; height:208px; object-position:50% 54%; margin-bottom:20px }
-.media > div + div img { object-fit:contain; background:var(--light) }
-.media .note+.note { margin-top:14px }
-.photo { margin-top:20px; border-top:1px solid var(--line); padding-top:15px; font-size:16px }
-.media h3,.photo h3 { font-size:19px; margin-bottom:5px }
+.media { grid-template-columns:1.04fr 1fr; font-size:17px; gap:42px }
+.media img { width:100%; height:auto; margin-bottom:20px }
+.media .notes { gap:19px }
+.media h3 { font-size:20px }
+.media .notes .note:first-child { padding:18px 20px; background:var(--paper); border-left:4px solid var(--orange) }
+.media .notes .note:nth-child(2) { border:0; padding:0 }
 .rules .note { display:grid; grid-template-columns:252px 1fr; gap:24px; padding:15px 0; border-top:1px solid var(--line); font-size:17px }
 .rules h3 { font-size:19px }
 .example-credit { font-size:16px; padding:21px 26px; background:var(--paper); margin-top:17px }
@@ -139,14 +130,6 @@ html:lang(fr) .page > h2 {font-size:51px}
 html:lang(fr) .option h3 {font-size:19px}
 html:lang(fr) .contents a {font-size:17px}
 html:lang(fr) .last {font-size:16px}
-html:lang(fr) .media,html:lang(fr) .rules .note {font-size:15.5px}
-html:lang(en) .specimens .headline {font-size:55px}
-.profile-types {font-size:17px; margin-top:17px}
-.profile-types + .footnote {margin-top:13px; padding-top:12px}
+html:lang(fr) .rules .note {font-size:15.5px}
 
 html:lang(fr) .identity .notes {font-size:17px;gap:14px}
-.rig-page {padding-block:20px; font-size:16px}
-.rig-page .notes {gap:12px}
-.rig-page .note+.note {padding-top:12px}
-.profile-types {margin-top:12px}
-.profile-types + .footnote {font-size:15px; margin-top:10px; padding-top:10px}
