@@ -36,6 +36,8 @@ The centred signature and stacked logo use the same centred symbol at 42% of the
 
 **Horizontal spacing.** In the primary signature and horizontal logo, leave a gap of one quarter of the symbol’s height between its right edge and the visible left edge of the G. The slogan spans the full width of the primary signature.
 
+The [wordmark](assets/wordmark.svg) joins the two t’s with one straight crossbar. The [lettering study](lettrage/lettrage.pdf) shows the original and the selected drawing at menu size. Use the supplied artwork for the logo.
+
 For live text, set **Grottocenter** in Figtree Bold (700) with −0.02 em letter spacing. Set the slogan in Noto Sans Regular. Use midnight blue for both. In the compact 18 px menu trial, Figtree at weight 650 with normal spacing kept the name close to its original width. The [interactive study](wordmark-trials.html) records the alternatives. The website is maintained separately.
 
 The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.txt) is the SIL Open Font License 1.1. The [OFL FAQ](https://openfontlicense.org/ofl-faq/) covers logos and graphics. No font credit is required on the artwork. When redistributing the font files, include their copyright notice and licence.

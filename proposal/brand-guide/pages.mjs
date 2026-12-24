@@ -129,7 +129,7 @@ add(t("Couleurs et typographie", "Colour and type"),t("La typographie en pratiqu
       t("Sur les affiches, privilégiez les minuscules en demi-gras (600). Réservez les capitales en gras (700) aux accroches fortes. Dans un grand titre, le point final ou le point d’interrogation peut reprendre l’orange du fil.", "On posters, use sentence case in semibold (600). Reserve bold capitals (700) for short, emphatic headlines. In a large heading, the full stop or question mark can pick up the orange of the rope."))}
     <div class="editorial">${t("Par les spéléos,<br>pour les spéléos", "By cavers,<br>for cavers")}${dot}</div>
     ${note("Figtree · 700",
-      t("Pour les titres de la plaquette et des publications, reprenez la police du nom Grottocenter. Pour le logo, utilisez la signature fournie.", "Use the typeface of the Grottocenter name for headings in guides and publications. Use the supplied artwork for the logo."))}
+      t("Composez les titres en Figtree gras. Dans le logo, les deux « t » partagent une traverse droite. Utilisez la signature fournie.", "Set editorial headings in Figtree Bold. The two t’s in the logo share a straight crossbar. Use the supplied logo artwork."))}
     <div class="bodytype">${campaign.question}<br><b>${campaign.action}</b></div>
     ${note(t("Noto Sans · 400 et 700", "Noto Sans · 400 and 700"),
       t("Composez les textes, légendes et fiches techniques en 400 et les actions en gras. La ponctuation garde la couleur du texte.", "Use regular type (400) for body text, captions and technical sheets. Keep punctuation the same colour as the text. Use bold for an action or a key detail."))}

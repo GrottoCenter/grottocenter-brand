@@ -68,7 +68,7 @@ function usage(logos) {
   </article>`).join('')
   return `<main>${header(t('Guide du logo','Logo guide')+' &nbsp; · &nbsp; 01 / 02')}
     <h1>${t(`Signature principale`, `Primary signature`)}</h1>
-    <p>${t(`Utilisez cette signature sur les affiches et couvertures, en début et fin de présentation et dans les génériques. Gardez le slogan sur toute la largeur.`, `Use this signature on posters, covers, opening and closing slides, and video titles. Keep the slogan across the full width of the logo.`)}</p>
+    <p>${t(`Les deux « t » du logo partagent une traverse droite. Utilisez le fichier fourni et conservez le slogan sur toute la largeur.`, `The two t’s in the logo share a straight crossbar. Use the supplied artwork and keep the slogan across the full width.`)}</p>
     <div class="row">
       <div class="diagram"><div class="boundary" style="padding:${gap}px">
         <img src="banner-fr.svg" width="500" alt="Grottocenter">

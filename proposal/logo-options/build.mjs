@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url'
 import {chromium} from 'playwright-core'
 import {open} from 'fontkit'
 import JSZip from 'jszip'
-import {horizontalLogo, outline, signature, slogan, stackedSymbolFraction, svg, tracking} from '../identity.mjs'
+import {horizontalLogo, outline, signature, slogan, stackedSymbolFraction, svg, wordmarkOutline} from '../identity.mjs'
 import {palette} from '../palette.mjs'
 import {compareLayouts} from './compare.mjs'
 import {logos, makeVariants, modes} from './variants.mjs'
@@ -13,7 +13,7 @@ import {makeGuides} from './guides.mjs'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const font = (family, weight) =>
   open(`../node_modules/@fontsource/${family}/files/${family}-latin-${weight}-normal.woff2`)
-const name = outline(await font('figtree', 700), 'Grottocenter', tracking)
+const name = wordmarkOutline(await font('figtree', 700))
 const line = outline(await font('noto-sans', 400), slogan)
 const original = await readFile('../assets/grottocenter.svg', 'utf8')
 const symbol = {width:195.56, height:126.36, art:original.slice(original.indexOf('<path'), original.indexOf('</svg>'))}

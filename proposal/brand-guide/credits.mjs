@@ -8,8 +8,8 @@ export function credits(lang) {
   const fr = lang === 'fr'
   const name = fr ? 'Contributeurs de Grottocenter' : 'Grottocenter contributors'
   const logo = fr
-    ? '« Logo Grottocenter vectoriel » de Frederic Urien, 2015. SVG optimisé pour le site. Les contributeurs ont adapté le lettrage, traduit le slogan et décliné les couleurs et les fonds.'
-    : 'Grottocenter vector logo by Frederic Urien, 2015. SVG optimised for the site. Contributors adapted the lettering, translated the slogan and created colour and background variants.'
+    ? '« Logo Grottocenter vectoriel » de Frederic Urien, 2015. SVG optimisé pour le site. Les contributeurs ont relié les deux « t » par une traverse droite, traduit le slogan et décliné les couleurs et les fonds.'
+    : 'Grottocenter vector logo by Frederic Urien, 2015. SVG optimised for the site. Contributors joined the two t’s with a straight crossbar, translated the slogan and created colour and background variants.'
   const materials = fr
     ? `# Grottocenter · Relecture Wikicaves
 
