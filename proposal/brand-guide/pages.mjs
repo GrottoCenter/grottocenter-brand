@@ -79,6 +79,9 @@ add(t("Identité", "Identity"),t("Fonds et déclinaisons", "Backgrounds and artw
   <p class="footnote"><b>${t("Formats", "File choice")}</b> &nbsp; ${t("Utilisez le SVG pour des contours nets à toute taille. Les PNG mesurent 2 400 px de large, ou 1 024 px pour l’avatar.", "Use SVG for sharp edges at any size. The PNG alternatives are 2,400 px wide, or 1,024 px for the avatar.")}</p>`)
 
 add(t("Identité", "Identity"),t("Wikicaves et partenaires", "Wikicaves and partners"),`
+  <p class="credit-rule">${t(
+    `Sur fond clair, le crédit Wikicaves reprend le <strong>bleu nuit du logo (#${palette.midnight})</strong> pour souligner le lien institutionnel entre Grottocenter et l’association. Sur fond sombre, écrivez le crédit en blanc.`,
+    `On light backgrounds, use the logo’s <strong>midnight blue (#${palette.midnight})</strong> for the Wikicaves credit to show that Wikicaves is the association behind Grottocenter. On dark backgrounds, set the credit in white.`)}</p>
   <div class="roles">
     <div class="byline" lang="${lang}">${logo('primary')}<div>${t("Un projet de<br>l’association", "A project of")}<strong>Wikicaves</strong></div></div>
     ${note(t("Crédit du projet", "Project credit"),
