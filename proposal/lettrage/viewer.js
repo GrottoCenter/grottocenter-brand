@@ -28,7 +28,7 @@ for(const button of document.querySelectorAll('.try')) button.onclick=()=>{
  $('#format').focus({preventScroll:true})
 }
 $('.tools').onchange=show
-$('#reset').onclick=()=>{ $('#ground').value='paper'; $('#format').value='logo'; set('bar') }
+$('#reset').onclick=()=>{ $('#ground').value='paper'; $('#format').value='logo'; set($('input[name=tt][checked]').value) }
 $('#save').onclick=()=>{
  const link=document.createElement('a')
  const svg=artwork(selected()).replace('</svg>',credit+'</svg>')

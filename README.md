@@ -42,7 +42,7 @@ Use the [site SVG](proposal/assets/grottocenter.svg) as the master for new mater
 
 The [communication palette](proposal/README.md#colour) uses the blue from the base of the emblem for links and web addresses. Technical drawings follow their own legend. The [palette review](audit/palette.md) and [blue review](audit/blue.md) record the measurements and subsequent corrections.
 
-Use the **primary signature** for posters, covers, opening and closing slides, and video titles. The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B` with a single straight crossbar across the two t’s. Use the supplied artwork for the logo. The French slogan runs below the symbol and name. On posters, centre “Un projet de l’association Wikicaves” below grottocenter.org next to the QR code. Keep the question and bold invitation together on the left.
+Use the **primary signature** for posters, covers, opening and closing slides, and video titles. The [Grottocenter wordmark](proposal/assets/wordmark.svg) uses Figtree Bold in midnight blue `#09212B` with an arch between the two t’s. Use the supplied artwork for the logo. The French slogan runs below the symbol and name. On posters, centre “Un projet de l’association Wikicaves” below grottocenter.org next to the QR code. Keep the question and bold invitation together on the left.
 
 [Logo gallery](proposal/logo-options/index.html) · [One-page overview](proposal/logo-options/logos.pdf) · [Minimum sizes, clear space and A4 print proof](proposal/logo-options/usage.pdf) · [Download the logo kit](proposal/logo-options/grottocenter-logos.zip)
 

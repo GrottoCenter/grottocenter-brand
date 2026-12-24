@@ -72,7 +72,8 @@ const mix={tt:'vault',soft:true}
 const all=[]
 for(const tt of ['plain','bar','vault'])for(const g of [false,true])for(const o of [false,true])for(const soft of [false,true]) all.push({tt,g,o,soft})
 const id=({tt='plain',g=false,o=false,soft=false})=>[tt,g?'g':'',o?'o':'',soft?'soft':''].filter(Boolean).join('-')
-if (word({tt:'bar'}) !== (await source('assets/wordmark.svg')).replaceAll('\r','')) throw Error('The released wordmark differs from the straight crossbar study')
+const selectedMark = {tt:'vault'}
+if (word(selectedMark) !== (await source('assets/wordmark.svg')).replaceAll('\r','')) throw Error('The released wordmark differs from the vaulted double t study')
 const variants = Object.fromEntries(all.map(opt=>[id(opt),{word:word(opt),logo:logo(opt)}]))
 const buildTag=(a,b)=>'<span class="over">'+a+'</span><span>'+b+'</span>'
 const heading=(page,topic)=>'<header>'+buildTag('Grottocenter &nbsp; / &nbsp; Lettrage',topic+' &nbsp; · &nbsp; '+page+' / 02')+'</header>'
@@ -92,8 +93,8 @@ const overview=`<main class="sheet overview">
 </main>`
 const finalists=[
  ['Lettrage initial',{},'Les deux traverses sont séparées.'],
- ['Traverse commune',{tt:'bar'},'La version retenue relie les deux « t » par une barre droite.'],
- ['Double « t » en voûte',{tt:'vault'},'Essai avec une courbe sous la traverse.']
+ ['Traverse commune',{tt:'bar'},'Une barre droite relie les deux « t ».'],
+ ['Double « t » en voûte',selectedMark,'La courbe sous la traverse évoque un passage.']
 ]
 const proofs=`<main class="sheet proofs">
   ${heading('02','Mise en situation')}
@@ -104,8 +105,8 @@ const proofs=`<main class="sheet proofs">
     <div class="sizes"><span>185 px</span><div style="width:185px">${logo(opts)}</div>
     <span>144 px</span><div style="width:144px">${logo(opts)}</div></div>
   </article>`).join('')}</div>
-  <div class="inverse">${logo({tt:'bar'}).replaceAll(/fill="#[a-f0-9]{6}"/gi,'fill="#ffffff"')}
-    <div><h2>Version retenue</h2><p>Seule la traverse droite commune aux deux « t » est retenue. L’emblème, le « G », les « o » et les terminaisons conservent leur dessin d’origine.</p></div>
+  <div class="inverse">${logo(selectedMark).replaceAll(/fill="#[a-f0-9]{6}"/gi,'fill="#ffffff"')}
+    <div><h2>Version retenue</h2><p>Les deux « t » forment une voûte sous la traverse commune. L’emblème, le « G », les « o » et les terminaisons conservent leur dessin d’origine.</p></div>
   </div>
   ${footer}
 </main>`
@@ -119,7 +120,7 @@ const experiments=`<main class="interactive">
     <label>Fond <select id="ground"><option value="paper">Ivoire</option><option value="white">Blanc</option><option value="night">Bleu nuit</option></select></label></div>
     <div id="canvas">
       <div class="current"><span>Avant</span><div id="origin">${logo({})}</div></div>
-      <div class="candidate"><span id="label">Traverse commune</span><div id="candidate">${logo({tt:'bar'})}</div></div>
+      <div class="candidate"><span id="label">Double « t » en voûte</span><div id="candidate">${logo(selectedMark)}</div></div>
     </div>
     <div class="mini"><span>En menu · 185 px</span><div id="mini"></div><span>Au minimum · 144 px</span><div id="tiny"></div></div>
   </div>
@@ -127,8 +128,8 @@ const experiments=`<main class="interactive">
     <h2>Composer le nom<em>.</em></h2>
     <fieldset><legend>Double « t »</legend>
      <label><input type="radio" name="tt" value="plain">Deux lettres séparées</label>
-     <label><input type="radio" name="tt" value="bar" checked>Traverse commune</label>
-     <label><input type="radio" name="tt" value="vault">Voûte</label>
+     <label><input type="radio" name="tt" value="bar">Traverse commune</label>
+     <label><input type="radio" name="tt" value="vault" checked>Voûte</label>
     </fieldset>
     <fieldset><legend>Autres retouches</legend>
       <label><input type="checkbox" id="g">G à base droite</label>

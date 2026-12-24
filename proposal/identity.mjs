@@ -27,10 +27,11 @@ export function horizontalLogo(symbol, name, {fraction = .80, line} = {}) {
   return svg(width, lineY + line.height * lineScale, banner, 'Grottocenter — ' + slogan)
 }
 
-// The two t's share one straight crossbar. This outline is specific to the
+// The two t's form an arch under their shared crossbar. This outline is specific to the
 // Grottocenter name in Figtree Bold, in the font's original design units.
 const doubleT = 'M260 -12Q95 -12 95 146V388H14V500H95V656H227V500H463V656H595V500H720V388H595'
-  + 'V175Q595 110 650 110Q672 110 697 128L743 29Q691 -12 631 -12Q463 -12 463 146V388H227'
+  + 'V175Q595 110 650 110Q672 110 697 128L743 29Q691 -12 631 -12Q463 -12 463 146V288'
+  + 'C463 354 420 388 345 388C270 388 227 354 227 288'
   + 'V175Q227 110 279 110Q300 110 320 125L361 26Q317 -12 260 -12Z'
 
 export function wordmarkOutline(font) {
