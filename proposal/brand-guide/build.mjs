@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import { book, count } from './pages.mjs'
 import { checkPosterFooters } from '../poster-footer.mjs'
-import { posters } from './community.mjs'
+import { campaignKeys, campaignTitle, posters } from './community.mjs'
 import { colourVariables } from '../palette.mjs'
 
 const output = name => fileURLToPath(new URL(name, import.meta.url))
@@ -49,7 +49,7 @@ try {
     }
     const photos = document.querySelectorAll(':is(.mission,.photo-pair,.photo-spread) figure img[src$=".webp"]')
     if (new Set([...photos].map(photo=>photo.src)).size!==6) errors.push('Missing photos')
-    if(document.querySelectorAll('.club-grid figure').length!==3) errors.push('Expected three campaigns')
+    if(document.querySelectorAll('#p15 .club-grid figure').length!==4) errors.push('Expected four campaigns on page 15')
     if(document.querySelectorAll('.scenes .scene').length!==4) errors.push('Expected four illustrations')
     if(document.querySelectorAll('.contents a').length!==count-2) errors.push('Incomplete contents')
     if (document.querySelector('[lang]:not([lang="'+lang+'"])')) errors.push('Mixed document language')
@@ -95,8 +95,8 @@ try {
   await previewStyle.evaluate(el=>el.remove())
   await page.setViewportSize({width:1587,height:1122})
   await page.addStyleTag({content:'@page {size:420mm 297mm; margin:0}'})
-  await page.evaluate(async html=>{
-    document.title=`Grottocenter · ${document.documentElement.lang==='fr'?'Trois invitations à contribuer':'Three ways to contribute'}`
+  await page.evaluate(async ({html,title})=>{
+    document.title='Grottocenter · '+title
     document.body.innerHTML=html
     await Promise.all([...document.images].map(img=>img.decode()))
     await document.fonts.ready
@@ -104,20 +104,21 @@ try {
       if(poster.scrollWidth>poster.clientWidth+1)
         throw Error('Poster overflow '+poster.innerText)
     }
-  },posters.join(''))
+  },{html:posters.join(''),title:campaignTitle})
+  await page.waitForLoadState('networkidle')
   await page.evaluate(checkPosterFooters)
   await page.pdf({path:output(`campaigns-${lang}.pdf`),printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
-  // Proof of the three final layouts, including the artwork and footer crops.
-  await page.setViewportSize({width:2461,height:601})
+  // Match the reading order of the four invitations on page 15.
+  await page.setViewportSize({width:1647,height:1182})
   await page.addStyleTag({content:`
-    body { display:grid; grid-template-columns:repeat(3,793.5px); grid-auto-rows:561px;
+    body { display:grid; grid-template-columns:repeat(2,793.5px); grid-auto-rows:561px;
            gap:20px; padding:20px; background:#e5e8ea }
     .club-poster { transform-origin:top left; transform:scale(.5) }
   `})
   await page.screenshot({path:output(`affiches-${lang}.png`)})
   await page.setViewportSize({width:1587,height:1122})
   await page.addStyleTag({content:'body{display:block;padding:0}.club-poster{transform:none}'})
-  for (const key of ['transmission','ariane','exploration']) {
+  for (const key of campaignKeys) {
     await page.evaluate(key=>{
       for (const poster of document.querySelectorAll('.club-poster'))
         poster.style.display=poster.classList.contains('club-'+key)?'grid':'none'

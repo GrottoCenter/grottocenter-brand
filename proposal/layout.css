@@ -40,7 +40,7 @@ section:last-child { break-after:auto }
 .row { display:flex; align-items:center; justify-content:space-between }
 .tag { display:flex; align-items:center; gap:16px; font-size:19px; font-weight:700; letter-spacing:.14em; text-transform:uppercase }
 .tag:before { content:''; width:46px; height:5px; background:var(--orange) }
-.credit { color:var(--ink); font-size:20px; font-weight:400; margin-top:12px }
+.credit { color:var(--midnight); font-size:20px; font-weight:400; margin-top:12px }
 .spot { color:var(--orange) }
 .poster { background:var(--paper); width:1122px; height:1586.6667px; color:var(--ink) }
 .poster header { position:absolute; left:66px; right:66px; top:34px; border-bottom:2px solid #5d403780; padding-bottom:30px }
@@ -52,7 +52,7 @@ section:last-child { break-after:auto }
 .poster-footer b { display:block; font-size:39px; letter-spacing:-.02em }
 .poster-source { margin-left:auto; text-align:center }
 .poster-source a { color:var(--blue); font:bold 41px/1.2 Noto,sans-serif; text-decoration:underline; text-underline-offset:.15em }
-.poster-source small { display:block; margin-top:8px; font-size:21px; color:var(--brown) }
+.poster-source small { display:block; margin-top:8px; font-size:21px; color:var(--midnight) }
 .poster-footer .qr { flex:none; width:160px; background:white }
 .poster { --footer-top:1257px }
 .poster footer { position:absolute; inset:var(--footer-top) 66px 0; gap:24px; font-size:27px; letter-spacing:-.02em }

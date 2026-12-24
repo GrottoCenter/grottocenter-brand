@@ -106,7 +106,7 @@ add(t("Couleurs et typographie", "Colour and type"),t("Le rôle des couleurs", "
   <div class="support-colours">
     ${colour('brown',t("Brun", "Brown"),t("Légendes, textes secondaires et contours des parois.", "Captions, secondary text and cave wall outlines."))}
     ${colour('blue',t("Bleu", "Blue"),t("Liens et adresses soulignés sur fond clair.", "Underlined links and web addresses on light backgrounds."))}
-    ${colour('midnight',t("Bleu nuit", "Midnight blue"),t("Nom et slogan du logo, fond des signatures blanches.", "Name and slogan in the logo, background for white logos."))}
+    ${colour('midnight',t("Bleu nuit", "Midnight blue"),t("Nom, slogan et crédit Wikicaves. Fond des logos blancs.", "Name, slogan and Wikicaves credit. Background for white logos."))}
   </div>
   <div class="palette-notes">
     <div class="colour-example">
@@ -195,8 +195,8 @@ add(t("Diffusion", "Publishing"),t("Avant de diffuser", "Before you share"),`
       <ol>
         <li>${t("Vérifiez l’orthographe de Grottocenter, la taille et la zone de protection de la signature et le crédit Wikicaves.", "Check the spelling of Grottocenter, signature size, clear space and Wikicaves credit.")}</li>
         <li>${t("Ouvrez le lien et scannez le code QR. Pour cette campagne, les deux mènent à", "Follow the link and scan the QR code. Both should lead to")} <a href="${site}">grottocenter.org</a>.</li>
-        <li>${t("Imprimez en A3. Vérifiez les contrastes et les traits fins. Les épreuves sont sans fond perdu. Comptez environ 96 ppp pour la descente et 107 ppp pour les gravures en paysage. Consultez l’imprimeur sur la résolution et les fonds perdus avant le tirage.", "Print at A3. Check contrast and fine lines. The poster proofs have no bleed. Allow about 96 ppi for the descent and 107 ppi for the landscape drawings. Ask the printer about resolution and bleed before a print run.")}</li>
-        <li>${t("Vérifiez que le fil rejoint le « + » et que le pictogramme est centré sur les deux lignes du message.", "Check that the thread reaches the “+” and the icon is centred beside both lines of copy.")}</li>
+        <li>${t("Imprimez en A3. Vérifiez les contrastes et les traits fins. Les épreuves sont sans fond perdu. Comptez environ 96 ppp pour la descente et 107 à 111 ppp pour les gravures en paysage. Consultez l’imprimeur sur la résolution et les fonds perdus avant le tirage.", "Print at A3. Check contrast and fine lines. The poster proofs have no bleed. Allow about 96 ppi for the descent and 107 to 111 ppi for the landscape drawings. Ask the printer about resolution and bleed before a print run.")}</li>
+        <li>${t("Vérifiez que le fil rejoint le pictogramme. Sur l’affiche A, il mène à la bulle au-dessus de l’ordinateur. Sur les autres affiches, centrez le pictogramme à côté du message.", "Check that the thread reaches the icon. On poster A, it leads to the comment bubble above the laptop. On the other posters, centre the icon beside both lines of copy.")}</li>
         <li>${t("Vérifiez les autorisations et joignez les crédits à chaque fichier diffusé. Confirmez la paternité du symbole auprès de Wikicaves avant publication.", "Confirm source permissions and keep credits with every standalone export. Check the emblem attribution against Wikicaves records before release.")}</li>
       </ol>
     </div>

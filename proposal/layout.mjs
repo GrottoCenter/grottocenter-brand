@@ -67,7 +67,7 @@ export const guide = `
     <div>
       <div class="swatches">${swatches}</div>
       <div class="spec"><h3>Two blues, two roles</h3>
-      <p class="detail">Use midnight blue for the name and slogan. Use the emblem’s blue for addresses and underline links.</p></div>
+      <p class="detail">Use midnight blue for the name, slogan and Wikicaves credit. Use the emblem’s blue for addresses and underline links.</p></div>
       <div class="spec"><h3>Type for each setting</h3>
       <p class="detail">Pair Oswald Bold with Noto Sans. Use Arial Narrow and Arial for editable slide text.</p></div>
     </div>

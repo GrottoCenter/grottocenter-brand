@@ -36,6 +36,9 @@
 .club-poster h1 { font-size:72px; white-space:nowrap; letter-spacing:-.03em }
 .club-poster h1.question { font-size:83px; font-weight:600; text-transform:none; letter-spacing:-.01em }
 .club-poster > img { width:100%; height:736px }
+.journey { position:relative; height:736px }
+.journey .print,.journey .scene-overlay { width:100%; height:100%; position:absolute; inset:0; object-fit:fill }
+.journey .scene-overlay { overflow:visible; font-family:Noto; fill:var(--ink) }
 .club-poster footer { position:relative; padding:0 52px 0 68px; gap:30px }
 .club-poster .art-thread { position:absolute; top:-736px; left:0; pointer-events:none }
 .club-poster footer > :is(.document,.comment,.entrance) { position:absolute; left:68px; top:50%; transform:translateY(-45%); width:80px }
@@ -44,11 +47,10 @@
 .club-ariane > img { object-position:center bottom }
 .club-poster footer:has(.add-badge) { padding-left:185px }
 .club-poster .trail { position:absolute; left:0; top:-2px; pointer-events:none }
-.club-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px }
-.club-grid figure { min-width:0; font-size:17px }
-.club-grid figure > div { width:317.4px; height:224.4px; overflow:hidden; outline:1px solid var(--line) }
-.club-grid .club-poster { transform:scale(.2); transform-origin:top left }
-.club-grid figcaption { font-size:17px; font-weight:400; margin-top:21px; padding:16px 0 0; border-top:1px solid var(--line) }
-.club-grid h3 { display:flex; align-items:center; gap:11px; margin-bottom:12px }
-.club-grid h3 span { font:700 21px Oswald; color:var(--brown); border-right:3px solid var(--orange); padding-right:11px }
-.club-grid + .footnote { margin-top:28px; padding:18px 22px; background:var(--paper); border:0 }
+.club-grid { --scale:.165; display:grid; grid-template-columns:1fr 1fr; gap:48px 32px; padding-top:14px }
+.club-grid figure { display:grid; grid-template-columns:auto 1fr; gap:17px; min-width:0 }
+.club-grid figure > div { width:calc(1587px * var(--scale)); height:calc(1122px * var(--scale)); overflow:hidden; outline:1px solid var(--line) }
+.club-grid .club-poster { transform:scale(var(--scale)); transform-origin:top left }
+.club-grid figcaption { font-size:16px; line-height:1.32; padding-top:9px; border-top:1px solid var(--line) }
+.club-grid h3 { font-size:18px; margin-bottom:10px }
+.club-grid h3 span { font:700 19px Oswald; color:var(--brown); border-right:3px solid var(--orange); padding-right:7px; margin-right:4px }

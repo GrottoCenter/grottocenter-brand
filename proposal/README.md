@@ -44,6 +44,8 @@ The [Figtree licence](https://github.com/erikdkennedy/figtree/blob/master/OFL.tx
 
 ## Credits and partners
 
+Set the Wikicaves credit in the same midnight blue as the Grottocenter name on light backgrounds. Use white on dark backgrounds.
+
 On every poster, keep the question and bold invitation on the left. Centre “Un projet de l’association Wikicaves” below the blue, underlined grottocenter.org address beside the QR code. On video titles and opening and closing slides, the credit also follows the address. The guide cover carries the credit above the date.
 
 The [three layouts](logo-options/partner-options.pdf) were approved for this proposal on 22 December 2026. They use typeset names and are kept outside the logo kit. Check permission separately for any partner logos.
@@ -82,9 +84,9 @@ Add these colours only for the roles below.
 
 | Colour | sRGB | Use |
 |---|---|---|
-| Brown | `#5D4037` | Captions, poster credits, secondary text, grid and cave walls |
+| Brown | `#5D4037` | Captions, secondary text, grid and cave walls |
 | Blue | `#056598` | Web addresses and underlined links on light backgrounds |
-| Midnight blue | `#09212B` | Grottocenter name and slogan, background for white logos |
+| Midnight blue | `#09212B` | Grottocenter name and slogan, Wikicaves credit, background for white logos |
 
 Midnight blue has a contrast ratio of 15.41∶1 on ivory and 16.61∶1 on white. The emblem retains its original three colours.
 

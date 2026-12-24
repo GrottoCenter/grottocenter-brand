@@ -56,7 +56,7 @@ export async function makeDeck(primary, plan, qr, compact) {
   // PptxGenJS assigns a slide-specific relationship ID to each hyperlink.
   const address = () => ({bold:true, color:blue, hyperlink:{url:'https://grottocenter.org/'}})
   text(cover,'grottocenter.org',.76,6.02,5.8,.58,28,address())
-  text(cover,credit,.76,6.68,5.8,.3,14)
+  text(cover,credit,.76,6.68,5.8,.3,14,{color:palette.midnight})
 
   const content=slide()
   content.addImage({data:plan,x:7.9,y:.54,w:5.12,h:6.08,altText:t("Plan fictif. Les triangles rouges marquent les stations, les tirets relient les stations et les traits fins indiquent les visées vers les parois.", "Fictional plan view. Red triangles mark stations, dashes connect them and fine lines show wall measurements.")})
@@ -78,7 +78,7 @@ export async function makeDeck(primary, plan, qr, compact) {
   heading(closing,t(['AJOUTEZ','VOTRE PLAN.'],['ADD YOUR','SURVEY.']),2.4,58,7.4)
   text(closing,t("Retrouvez la fiche de la cavité sur", "Find the cave page on"),.76,4.78,7.75,.52,22)
   text(closing,'grottocenter.org',.76,5.41,7.7,.67,33,address())
-  text(closing,credit,.76,6.32,7.7,.35,16)
+  text(closing,credit,.76,6.32,7.7,.35,16,{color:palette.midnight})
   rule(closing,.76,2.1,.65)
   closing.addImage({data:qr,x:8.55,y:1.9,w:3.85,h:3.85,altText:t("Accéder à grottocenter.org", "Visit grottocenter.org")})
   await writeDeck(pptx)

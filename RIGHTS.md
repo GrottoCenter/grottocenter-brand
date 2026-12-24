@@ -53,7 +53,7 @@ Check the source document page before reuse, even when only a crop, thumbnail or
 
 The [six documentary photographs](proposal/assets/community/README.md) retain **CC BY-SA 3.0**. Original titles and individual attributions appear on pages 9–11, with record and licence links. The [manifest](proposal/assets/community/photos.json) identifies the files. The sources are Grottocenter’s large WebP previews. The guide embeds JPEG copies without cropping or retouching. Recheck consent for any identifiable person and location sensitivity before public distribution.
 
-The club and field scenes are fictional ImageGen drawings. In the three posters, the orange line connects a pencil, a phone or a laser sight to the corresponding contribution icon. Keep the [prompts and creative credits](proposal/assets/community/PROMPTS.md) with the sources. The A3 landscape campaigns crop the drawings slightly. Credit Grottocenter contributors for the layouts, text and illustration work under CC BY-SA 4.0 to the extent of rights held. Include the emblem credit above.
+The club and field scenes are fictional ImageGen drawings. In the four posters, the orange line connects the scene to a contribution icon. On poster A it becomes the rope between the phone and the comment above the laptop. Keep the [prompts and creative credits](proposal/assets/community/PROMPTS.md) with the sources. Poster A uses the full panoramic illustration. The other A3 landscape posters crop the drawings slightly. Credit Grottocenter contributors for the layouts, text and illustration work under CC BY-SA 4.0 to the extent of rights held. Include the emblem credit above.
 
 ## Asset register
 

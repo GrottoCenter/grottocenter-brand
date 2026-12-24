@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { t, lang } from '../language.mjs'
 import { slogan } from '../identity.mjs'
+import { journey } from './journey.mjs'
 import { addBadge, addDocument, addEntrance, posterFooter } from '../poster-footer.mjs'
 
 const photos = JSON.parse(readFileSync(new URL('../assets/community/photos.json', import.meta.url)))
@@ -51,7 +52,11 @@ export const headline = title => title.endsWith('?')
   ? title.slice(0,-1) + '<span class="spot">?</span>'
   : title + '<span class="spot">.</span>'
 
+export const campaignTitle = t("Quatre invitations à contribuer", "Four ways to contribute")
 const campaigns = [
+  ['sortie',t("D’une sortie à l’autre", "From one trip to the next"),
+    t("Les notes des autres vous ont été utiles ?", "Did other cavers’ notes help you?"),
+    t("Complétez la fiche pour la prochaine équipe.", "Update the record for the next team."), journey],
   ['transmission',t("Faites vivre vos archives", "Bring your archives to life"),
     t("Une topo dort au local du club ?", "A survey gathering dust at the club?"),
     t("Avec l’accord des auteurs, publiez-la sur Grottocenter.", "With the authors’ permission, post it on Grottocenter.")],
@@ -62,7 +67,7 @@ const campaigns = [
     t("Où reprendre l’exploration ?", "Where should the next team pick up?"),
     t("Partagez vos rapports, plans et relevés.", "Share your reports, maps and survey data.")]
 ]
-export function clubPoster(key, title, question, action, artwork = art(key)) {
+function clubPoster(key, title, question, action, artwork = art(key)) {
   return `<section class="club-poster club-${key}">
   <header><img src="logo-options/banner-fr.svg" alt="Grottocenter — ${slogan}">
     <h1${title.endsWith('?')?' class="question"':''}>${headline(title)}</h1></header>
@@ -70,6 +75,7 @@ export function clubPoster(key, title, question, action, artwork = art(key)) {
   ${posterFooter(question,action,icons[key])}
 </section>`
 }
+export const campaignKeys = campaigns.map(([key])=>key)
 export const posters = campaigns.map(args=>clubPoster(...args))
 
 const text = (heading,copy) => `<div class="note"><h3>${heading}</h3><p>${copy}</p></div>`
@@ -136,13 +142,16 @@ export function communityPages(add) {
       ${text(t("Entre pays","Across borders"),t("Vous traduisez une fiche ? Gardez le nom local de la cavité, les unités de mesure et le lien vers la source.", "Translating a record? Keep the local cave name, units of measurement and a link to the source."))}
     </div>
     <p class="footnote">${t("En français, vouvoyez les lecteurs. Utilisez les mots du club, comme « topo ». Développez les sigles pour les partenaires et adaptez les exemples à chaque langue.", "Speak directly to cavers. Use the terms they use at their club. Expand abbreviations for partners and adapt the examples to each language.")}</p>`)
-  const invitations = [
-    [t("Transmettre", "Pass on knowledge"),t("Une topo oubliée au local peut servir à toute une communauté. Le fil part du crayon et rejoint le document.", "A survey in the club archives can help other cavers. The thread runs from the pencil to the document icon.")],
-    [t("Préciser un passage", "Clarify the route"),t("À la bifurcation, quel repère a manqué à l’équipe ? Le fil relie le téléphone à la bulle de commentaire.", "A moment of doubt at a junction is a reason to contribute. The thread links the phone to the comment bubble.")],
-    [t("Explorer entre clubs", "Explore together"),t("Deux clubs explorent le même réseau. La visée du télémètre se prolonge jusqu’au pictogramme de l’entrée.", "Two clubs are exploring the same cave system. The thread connects the laser target to the entrance icon.")]
-  ]
-  add(t("Campagne","Campaign"),t("Trois invitations à contribuer", "Three ways to contribute"),`
-    <div class="club-grid">${posters.map((poster,i)=>`<figure><div>${poster}</div>
-      <figcaption><h3><span>${'ABC'[i]}</span>${invitations[i][0]}</h3><p>${invitations[i][1]}</p></figcaption></figure>`).join('')}</div>
-    <p class="footnote">${t("C · Sur la topo interactive de Grottocenter, une équipe associe son rapport d’exploration au dernier point atteint. Les clubs comparent leurs relevés et choisissent ensemble la prochaine galerie à explorer.", "C · On Grottocenter’s interactive survey, one team links its exploration report to the last point it reached. The clubs compare their survey data and decide which passage to explore next.")}</p>`)
+  const invitations = {
+    sortie:[t("Étoffer une fiche", "Update a record"),t("Le binôme consulte la fiche avant de partir. Au retour, il signale que le passage bas était en eau.", "The pair check the cave record before setting out. Afterwards, they report that the low passage was flooded.")],
+    transmission:[t("Transmettre", "Share club archives"),t("Une topo oubliée au local peut servir à d’autres. Le fil part du crayon et rejoint le document.", "A survey in the club archives can help other cavers. The thread runs from the pencil to the document icon.")],
+    ariane:[t("Préciser un passage", "Clarify the route"),t("À la bifurcation, quel repère a manqué ? Le fil relie le téléphone à la bulle de commentaire.", "Which landmark would have helped at the junction? The thread links the phone to the comment bubble.")],
+    exploration:[t("Explorer entre clubs", "Explore together"),t("Deux clubs explorent le même réseau et mettent en commun leurs comptes rendus sur la topographie interactive de Grottocenter. Le fil relie la visée laser à l’icône d’entrée.", "Two clubs explore the same cave system and share their trip reports on Grottocenter’s interactive survey. The laser line leads to the entrance icon.")]
+  }
+  add(t("Campagne","Campaign"),campaignTitle,`
+    <div class="club-grid">${posters.map((poster,i)=>{
+      const [title,copy] = invitations[campaignKeys[i]]
+      return `<figure><div>${poster}</div>
+        <figcaption><h3><span>${'ABCD'[i]}.</span> ${title}</h3><p>${copy}</p></figcaption></figure>`
+    }).join('')}</div>`)
 }

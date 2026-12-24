@@ -1,4 +1,5 @@
 import { credits } from './credits.mjs'
+import { campaignKeys } from './community.mjs'
 import { cp, mkdir, mkdtemp, readdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -36,7 +37,7 @@ async function build(lang) {
     const campaigns = `campaigns-${lang}.pdf`
     for (const f of [guide,campaigns,`affiches-${lang}.png`,`preview-${lang}.png`,`palette-${lang}.png`,`typography-${lang}.png`,
                      `thread-${lang}.png`,`imagery-${lang}.png`,
-                     ...['transmission','ariane','exploration'].flatMap(key=>[`${key}-${lang}.png`,`${key}-${lang}.pdf`])])
+                     ...campaignKeys.flatMap(key=>[`${key}-${lang}.png`,`${key}-${lang}.pdf`])])
       await cp(join(temp,'brand-guide',f),join(output,f))
     if (full || refresh) {
       const archive = join(output,`grottocenter-review-${lang}.zip`)

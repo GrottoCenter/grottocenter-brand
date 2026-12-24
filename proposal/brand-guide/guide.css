@@ -29,7 +29,7 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .cover > img { width:100%; height:793px }
 .cover > div > img { width:416px }
 .cover-title h1 { margin-top:19px; font-size:134px; line-height:.99; letter-spacing:-.04em }
-.cover-credit { font-size:20px }
+.cover-credit { color:var(--midnight); font-size:20px }
 .cover-credit p+p { color:var(--brown); font-size:15px; margin-top:9px }
 .contents { display:grid; grid-template-columns:1fr 1fr; gap:54px }
 .contents a { display:flex; align-items:center; gap:16px; padding:7px 0; border-top:1px solid var(--line); font-size:17px; font-weight:700 }
@@ -66,6 +66,7 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .roles { display:grid; grid-template-columns:574px 1fr; gap:19px 36px; align-items:center; font-size:17px }
 .byline { background:var(--paper); display:flex; align-items:center; justify-content:space-between; height:147px; padding:0 32px; font-size:16px }
 .byline img { width:300px }
+.byline:not(.dark,.host) { color:var(--midnight) }
 .byline strong { display:block; font-size:21px }
 .byline.dark { background:var(--midnight); flex-direction:column; gap:18px; justify-content:center; text-align:center; font-size:14px }
 .byline.dark img { width:265px }

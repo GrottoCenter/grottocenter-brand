@@ -13,9 +13,9 @@ See the [roadmap to the first release](ROADMAP.md) for completed work, open deci
 
 [Contents and rebuild instructions](proposal/brand-guide/README.md)
 
-[Three A3 club posters in French](proposal/brand-guide/campaigns-fr.pdf) · [English edition](proposal/brand-guide/campaigns-en.pdf) · [Artwork and photo credits](proposal/assets/community/README.md)
+[Four A3 club posters in French](proposal/brand-guide/campaigns-fr.pdf) · [English edition](proposal/brand-guide/campaigns-en.pdf) · [Artwork and photo credits](proposal/assets/community/README.md)
 
-Pages 9–11 feature six documentary photographs from Grottocenter with individual CC BY-SA 3.0 credits. Four illustrations follow on pages 12–13. The [three invitations on page 15](proposal/brand-guide/grottocenter-v1-en.pdf#page=15) cover sharing club archives, clarifying a passage after a trip and exploring together across clubs.
+Pages 9–11 feature six documentary photographs from Grottocenter with individual CC BY-SA 3.0 credits. Four illustrations follow on pages 12–13. The [four invitations on page 15](proposal/brand-guide/grottocenter-v1-en.pdf#page=15) cover updating a cave record, sharing club archives, clarifying a passage after a trip and exploring together across clubs.
 
 The A4 landscape guide is ready for Wikicaves review. Use the contents on page 2 to find a logo, prepare a poster or slide, read the example drawings or check credits before sharing.
 

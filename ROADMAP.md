@@ -23,8 +23,8 @@ The first release will give Wikicaves contributors a brand guide, reusable artwo
 - [x] Consolidate the rules and worked examples from steps 1–6, including the orange thread of contribution.
 - [x] Review the initial 16 pages on screen and check PDF navigation and the poster QR codes.
 - [x] Prepare [French](proposal/brand-guide/grottocenter-review-fr.zip) and [English](proposal/brand-guide/grottocenter-review-en.zip) review packages with standalone examples.
-- [x] Add [six documentary photos, original illustrations](proposal/assets/community/README.md) and three landscape posters on club archives, route descriptions and interclub exploration.
-- [ ] Verify consent where people are identifiable and test the three A3 club posters on paper.
+- [x] Add [six documentary photos, original illustrations](proposal/assets/community/README.md) and four landscape posters on cave records, club archives, route descriptions and interclub exploration.
+- [ ] Verify consent where people are identifiable and test the four A3 club posters on paper.
 - [ ] Record Wikicaves feedback and approval before marking the guide as approved.
 
 ## Visual language

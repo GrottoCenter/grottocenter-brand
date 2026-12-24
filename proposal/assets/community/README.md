@@ -1,6 +1,6 @@
 # Par les spéléos, pour les spéléos
 
-[Charte, pages 9 à 15](../../brand-guide/grottocenter-v1-fr.pdf#page=9) · [Trois affiches A3](../../brand-guide/campaigns-fr.pdf) · [English guide](../../brand-guide/grottocenter-v1-en.pdf#page=9) · [English posters](../../brand-guide/campaigns-en.pdf)
+[Charte, pages 9 à 15](../../brand-guide/grottocenter-v1-fr.pdf#page=9) · [Quatre affiches A3](../../brand-guide/campaigns-fr.pdf) · [English guide](../../brand-guide/grottocenter-v1-en.pdf#page=9) · [English posters](../../brand-guide/campaigns-en.pdf)
 
 L’équipe qui retourne dans une cavité connue peut décrire un passage, actualiser la fiche d’équipement ou dater une observation. À chaque illustration, associez une seule invitation à contribuer. Sur une topo ou une photographie documentaire, gardez le fil orange en dehors de l’image.
 
@@ -10,12 +10,15 @@ L’équipe qui retourne dans une cavité connue peut décrire un passage, actua
 |---|---|---|
 | [Parcourir](../descent-v2.png) | Descente dans un puits | Maintenir le faisceau, la corde et le casque. |
 | [Consulter la fiche hors ligne](visit-v2.png) | Fiche enregistrée sur le téléphone avant la sortie | Cadrer le téléphone et les deux galeries. |
-| [Affiche B](ariane.png) | Fil d’Ariane à la bifurcation | Aligner le bas du dessin avec le fil qui rejoint la bulle de commentaire. |
-| [Affiche C](exploration-v2.png) | Relevé interclubs | Garder les kits, le carnet et la visée entière. Relier le point visé sur la roche au « + » de l’entrée. |
-| [Transmettre](transmission.png) | Archives du club | Garder les deux personnes et le crayon. Sur l’affiche A, relier la pointe au « + » du document. |
+| [Affiche A · Étoffer une fiche](sortie.png) | D’une sortie à l’autre, version 8 | Garder le panorama entier. Le [fil et les écrans](../../brand-guide/journey.mjs) relient la fiche du téléphone au commentaire sur l’ordinateur. |
+| [Affiche B · Transmettre](transmission.png) | Archives du club | Garder les deux personnes et le crayon. Relier la pointe au « + » du document. |
+| [Affiche C · Préciser un passage](ariane.png) | Fil d’Ariane à la bifurcation | Aligner le bas du dessin avec le fil qui rejoint la bulle de commentaire. |
+| [Affiche D · Explorer entre clubs](exploration-v2.png) | Relevé interclubs | Garder les kits, le carnet et la visée entière. Relier le point visé sur la roche au « + » de l’entrée. |
 | [Observer](observe.png) | Biospéléologie | Garder la loupe, la roche et la surface intacte du plan d’eau. |
 
-Contributeurs de Grottocenter · [Source](https://github.com/GrottoCenter/grottocenter-brand) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) pour les droits détenus. Scènes fictives réalisées avec ImageGen. [Prompts et retouches](PROMPTS.md) · [Descente existante](../illustration.md). Les affiches reprennent des recadrages. Les écrans, relevés et dessins n’ont aucune valeur technique.
+Sur l’affiche [D’une sortie à l’autre](../../brand-guide/sortie-fr.pdf), le gouffre des Pins, le temps d’approche et le commentaire sont fictifs.
+
+Contributeurs de Grottocenter · [Source](https://github.com/GrottoCenter/grottocenter-brand) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) pour les droits détenus. Scènes fictives réalisées avec ImageGen. [Prompts et retouches](PROMPTS.md) · [Descente existante](../illustration.md). Les affiches B à D reprennent des recadrages. Les écrans, relevés et dessins n’ont aucune valeur technique.
 
 Le triptyque et les études sur la préparation, le retour de sortie et la fiche d’équipement sont conservés à part. Ils ne figurent plus dans la charte.
 
