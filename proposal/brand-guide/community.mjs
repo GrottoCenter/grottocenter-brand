@@ -76,7 +76,7 @@ const text = (heading,copy) => `<div class="note"><h3>${heading}</h3><p>${copy}<
 const scene = (key,title,copy,invite) => `<div class="scene">${art(key)}
   <div><h3>${title}</h3><p>${copy}</p><strong>${invite}</strong></div></div>`
 
-function photo(id,caption,creditOnly=false) {
+export function photo(id,caption,creditOnly=false) {
   const {author,title,source,licence}=photos.find(p=>p.id===id)
   return `<figure><img src="assets/community/${id}.webp" alt="${caption}"><figcaption>
     ${creditOnly?'':'<p>'+caption+'</p>'}<a href="${source}">${title}</a><br>${author} · <a href="${licence}deed.${lang}">CC BY-SA 3.0</a>

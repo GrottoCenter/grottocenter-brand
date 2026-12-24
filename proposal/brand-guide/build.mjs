@@ -47,7 +47,8 @@ try {
       if (title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) + 1)
         errors.push('Wrapped heading '+title.textContent)
     }
-    if(document.querySelectorAll('figure img[src$=".webp"]').length!==6) errors.push('Missing photos')
+    const photos = document.querySelectorAll(':is(.mission,.photo-pair,.photo-spread) figure img[src$=".webp"]')
+    if (new Set([...photos].map(photo=>photo.src)).size!==6) errors.push('Missing photos')
     if(document.querySelectorAll('.club-grid figure').length!==3) errors.push('Expected three campaigns')
     if(document.querySelectorAll('.scenes .scene').length!==4) errors.push('Expected four illustrations')
     if(document.querySelectorAll('.contents a').length!==count-2) errors.push('Incomplete contents')
@@ -77,6 +78,8 @@ try {
   await page.pdf({path:output(`grottocenter-v1-${lang}.pdf`),printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
   await page.locator('main:has(.core-colours)').screenshot({path:output(`palette-${lang}.png`)})
   await page.locator('main:has(.specimens)').screenshot({path:output(`typography-${lang}.png`)})
+  await page.locator('main:has(.thread-page)').screenshot({path:output(`thread-${lang}.png`)})
+  await page.locator('main:has(.media)').screenshot({path:output(`imagery-${lang}.png`)})
   // Keep the preview on a pale grey field to separate the page edges.
   await page.setViewportSize({width:1420,height:1030})
   await page.evaluate(()=>{

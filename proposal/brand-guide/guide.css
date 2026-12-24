@@ -97,21 +97,23 @@ a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em }
 .type-platforms { display:grid; grid-template-columns:40% 1fr; gap:28px; padding:16px 21px; font-size:16px; background:var(--paper) }
 .type-platforms b { display:block; margin-bottom:3px }
 
-.thread-page,.posters,.media { display:grid; gap:35px }
-.thread-page { grid-template-columns:590px 1fr; font-size:17px }
-.detail-crop { width:590px; height:532px }
-.detail-crop .poster { transform:translateY(-302px) scale(.52585) }
-.thread-page .notes,.posters .notes { gap:15px }
-.thread-page .notes .note + .note,.posters .notes .note + .note { padding-top:14px }
-.posters { grid-template-columns:324px 1fr; gap:44px; font-size:18px; align-items:center }
-.mini { height:458.17px }
-.mini .poster { transform:scale(.28877) }
-.posters h3 { font-size:19px }
-.media { grid-template-columns:1.04fr 1fr; font-size:17px; gap:42px }
-.media img { width:100%; height:auto; margin-bottom:20px }
-.media .notes { gap:19px }
-.media h3 { font-size:20px }
-.media .notes .note:first-child { padding:18px 20px; background:var(--paper); border-left:4px solid var(--orange) }
+.thread-page,.media { display:grid; gap:40px; font-size:17px }
+.thread-page { grid-template-columns:380px 1fr }
+.mini { height:537.37px }
+.mini .poster { transform:scale(.33868) }
+.thread-page .notes { gap:10px; justify-content:space-between }
+.thread-page h3,.media h3 { font-size:20px }
+.thread-page .notes .note + .note { padding-top:13px }
+.thread-page .topo-note { border-left:4px solid var(--orange); padding-left:15px; font-size:16px }
+.detail-crop { width:582px; height:167px }
+.detail-crop .poster { transform:translateY(-619px) scale(.51872) }
+.media { grid-template-columns:1fr 365px; gap:50px; font-size:18px }
+.media img { width:100%; height:auto }
+.media figcaption { display:flex; flex-wrap:wrap; gap:4px; margin-top:11px; color:var(--brown); font-size:15px }
+.media figcaption br { display:none }
+.media figcaption a:first-child:after { content:' ·'; color:var(--brown); display:inline-block; padding-left:4px }
+.media .notes { gap:26px }
+.media .notes .note:first-child { padding:21px 23px; background:var(--paper); border-left:4px solid var(--orange) }
 .media .notes .note:nth-child(2) { border:0; padding:0 }
 .rules .note { display:grid; grid-template-columns:252px 1fr; gap:24px; padding:15px 0; border-top:1px solid var(--line); font-size:17px }
 .rules h3 { font-size:19px }

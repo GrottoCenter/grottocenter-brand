@@ -2,7 +2,7 @@ import { lang, t, campaign, uses as logoUses } from '../language.mjs'
 import { logos } from '../logo-options/variants.mjs'
 import { credit, slogan } from '../identity.mjs'
 import { palette } from '../palette.mjs'
-import { communityPages, headline, questionTitle } from './community.mjs'
+import { communityPages, headline, photo, questionTitle } from './community.mjs'
 import { poster } from '../layout.mjs'
 
 const source = 'https://github.com/GrottoCenter/grottocenter-brand'
@@ -143,33 +143,20 @@ communityPages(add)
 
 add(t("Campagne", "Campaign"),t("Le fil orange de la contribution", "The orange thread of contribution"),`
   <div class="thread-page">
-    ${sheet('detail-crop',poster())}
-    <div class="notes">
-      ${note(t("Depuis la grotte", "Start underground"),
-        t("La corde guide le regard dans le puits. Prolongez-la sur la page si elle mène naturellement à une action.", "The rope gives the eye a route through the shaft. Continue it onto the page when it leads naturally to an action."))}
-      ${note(t("De la topo au partage", "Ask, then invite"),
-        t("Demandez au lecteur s’il a topographié une grotte. Centrez le pictogramme sur les deux lignes du message. Le fil rejoint le « + » en haut à droite.", "Ask readers if they have surveyed a cave. Centre the icon beside both lines of copy. The thread meets the “+” in the top right corner."))}
-      ${note(t("Les repères du site", "Match the site"),
-        t("Le « + » ajoute un document, un commentaire ou une entrée. Le maillon associe un document existant. Laissez le code QR dégagé.", "Use “+” to add a document, comment or entrance. Use the link icon for an existing document. Keep the text and QR code clear."))}
-      ${note(t("Sur une topo", "Let the drawing speak"),
-        t("La légende donne leur sens aux traits orange. Gardez le fil de la contribution en dehors du dessin technique.", "On a technical plan, let the legend define the orange marks. Keep the promotional line outside the drawing."))}
-    </div>
-  </div>`)
-
-add(t("Campagne", "Campaign"),t("L’affiche de la descente", "The descent poster"),`
-  <div class="posters">
     ${sheet('mini',poster())}
     <div class="notes">
-      ${note(t("Rencontres spéléos", "Caving events"),
-        t("La descente attire le regard. À gauche, posez la question puis indiquez l’action en gras. À droite, centrez le crédit Wikicaves sous l’adresse, près du code QR.", "Use the descent to draw attention to the invitation. On the left, follow the question with the action in bold. On the right, centre the Wikicaves credit under the address beside the QR code."))}
-      ${note(t("Six colonnes", "Six columns"),
-        t("Placez la signature principale en haut. Marges de 17,5 mm et gouttières de 6,35 mm. L’image va jusqu’aux bords.", "Place the primary signature at the top. Allow 17.5 mm side margins and 6.35 mm gutters. Run the image to both edges."))}
-      ${note(t("Au format A3", "At full size"),
-        t("Comptez environ 88 pt pour le titre, 20 pt pour la question, 26 pt pour l’action et 14 pt pour le crédit. Testez le code QR sur papier.", "Set the heading at about 88 pt, the question at 20 pt, the action at 26 pt and the credit at 14 pt. Check the QR code on the print."))}
+      ${note(t("De la grotte à Grottocenter", "From the cave to Grottocenter"),
+        t("Le fil relie un geste sous terre à une contribution sur le site. Prolongez un trait de l’illustration jusqu’à l’action proposée. Ici, la corde sort du puits et rejoint le « + » du document.", "The thread links a trip underground to a contribution on the site. Extend a line from the illustration to the action you suggest. Here, the rope leads to the “+” on the document icon."))}
+      ${sheet('detail-crop',poster())}
+      ${note(t("De la topo au partage", "From survey to sharing"),
+        t("Posez une question, puis mettez l’action en gras. Centrez le pictogramme sur les deux lignes. Placez le crédit Wikicaves sous l’adresse et laissez le code QR dégagé.", "Ask a question, then set the action in bold. Centre the icon beside both lines. On the right, place the Wikicaves credit under the address and leave the QR code clear."))}
+      ${note(t("Les repères du site", "Icons from the site"),
+        t("Le « + » ajoute un document, un commentaire ou une entrée. Le maillon associe un document existant.", "The “+” adds a document, comment or entrance. The link icon connects an existing document."))}
+      <p class="topo-note">${t("<b>Sur une topo</b>, gardez le fil en dehors du dessin technique.", "<b>On a survey</b>, keep the thread outside the technical drawing.")}</p>
     </div>
   </div>`)
 
-add(t("Images et mouvement", "Images and motion"),t("Montrer le monde souterrain", "Showing the underground"),`
+add(t("Images", "Imagery"),t("Montrer le monde souterrain", "Showing the underground"),`
   <div class="media">
     <div class="notes">
       ${note(t("En priorité, la photographie documentaire", "Choose documentary photography first"),
@@ -179,9 +166,7 @@ add(t("Images et mouvement", "Images and motion"),t("Montrer le monde souterrain
       ${note(t("Images générées par IA", "AI imagery"),
         t("Seuls les dessins et schémas illustratifs sont autorisés. Aucune image photoréaliste générée par IA, y compris en fond, en miniature ou en vidéo.", "Only illustrative drawings and diagrams are permitted. Never use photorealistic AI imagery, including backgrounds, thumbnails and video frames."))}
     </div>
-    <div>${image('title.png',t("Titre du tutoriel avec la signature et la descente", "Tutorial title frame with the Grottocenter signature and the descent illustration"))}
-      ${note(t("Générique du tutoriel", "Tutorial opening"),
-        t("1 920 × 1 080 à 25 images/s, sans son. La signature principale reste fixe. Le fil et le titre apparaissent en une seconde, puis restent à l’écran quatre secondes. Utilisez l’image fixe pour limiter les mouvements ou commencer à parler dès l’ouverture. Réservez une place aux sous-titres.", "1920 × 1080 at 25 fps, silent. Keep the primary signature still. Reveal the orange line and title during the first second, then hold for four seconds. Use the still for reduced motion or when speech starts immediately. Leave room for subtitles."))}</div>
+    ${photo(234821,t("Un spéléo observe une cascade souterraine.", "A caver watches an underground waterfall."),true)}
   </div>`)
 
 const rules = t([

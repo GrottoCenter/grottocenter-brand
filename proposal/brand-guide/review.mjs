@@ -35,6 +35,7 @@ async function build(lang) {
     const guide = `grottocenter-v1-${lang}.pdf`
     const campaigns = `campaigns-${lang}.pdf`
     for (const f of [guide,campaigns,`affiches-${lang}.png`,`preview-${lang}.png`,`palette-${lang}.png`,`typography-${lang}.png`,
+                     `thread-${lang}.png`,`imagery-${lang}.png`,
                      ...['transmission','ariane','exploration'].flatMap(key=>[`${key}-${lang}.png`,`${key}-${lang}.pdf`])])
       await cp(join(temp,'brand-guide',f),join(output,f))
     if (full || refresh) {
